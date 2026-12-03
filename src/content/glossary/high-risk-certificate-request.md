@@ -6,11 +6,10 @@ recommended_definition: |
 recommended_source: "BR"
 sources:
   - source: "BR"
-    version: "v2.2.7"
+    version: "v2.2.7（已於 v2.3.2 刪除）"
     term_zh: "高風險憑證申請"
     definition: |
       指憑證機構（CA）依內部準則及所維護的資料庫內容，將某一憑證申請標示為須額外審查之申請。相關準則及資料庫收錄容易遭用於網路釣魚或其他詐欺用途之主體名稱、曾出現於遭拒絕之憑證申請或已撤銷憑證的主體名稱、被列在 Miller Smiles Phishing List 或 Google Safe Browsing List 中之網域名稱，或 CA 依其自身風險減輕準則所識別之名稱。
-    ref: "/server-cert-br/1-6-1/"
   - source: "HiPKICA"
     version: "v1.2"
     term_zh: "高風險憑證請求"
