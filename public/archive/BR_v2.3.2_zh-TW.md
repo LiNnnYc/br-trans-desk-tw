@@ -102,15 +102,15 @@
 
 **讀者須知（Notice to Readers）**
 
-公開信賴 TLS 伺服器憑證簽發與管理之憑證政策（Certificate Policy，CP）描述憑證機構（Certification Authority，CA）簽發公開信賴 TLS 伺服器憑證所應符合之要求的一部分內容。本文件具有兩個目的：明定《基本要求》（Baseline Requirements）內容以及針對 CA 在其憑證實務作業基準（Certification Practice Statement，CPS）中宜包含的內容提供指引與要求。除非另有明確說明，否則本文件要求規定僅適用於 2012-07-01（本文件的原始生效日（effective date））或之後發生的相關事件。
+公開信賴 TLS 伺服器憑證簽發與管理之憑證政策（Certificate Policy，CP）描述憑證機構（Certification Authority，CA）簽發公開信賴 TLS 伺服器憑證所應符合之要求的一部分內容。本文件具有兩個目的：明定《基本要求》（Baseline Requirements）內容以及針對 CA 在其憑證實務作業基準（Certification Practice Statement，CPS）中宜包含的內容提供指引與要求。除非另有明確說明，否則《基本要求》的規定僅適用於 2012-07-01（《基本要求》的原始生效日（effective date））或之後發生的相關事件。
 
-本文件並未涵蓋簽發與管理公開信賴 TLS 伺服器憑證過程中所涉及的全部議題。為了依循 [RFC 3647](https://datatracker.ietf.org/doc/html/rfc3647) 規範，且利於與其他憑證政策（CP）及憑證實務作業基準（CPS）進行比對（例如用於政策對應（policy mapping）），本文件包含 [RFC 3647](https://datatracker.ietf.org/doc/html/rfc3647) 架構之所有章節。然而，CA/Browser Forum 並非在所有空白章節中皆以「不作規定」（no stipulation）註解開頭，而是將此類章節先保持空白，直到做出「不作規定」的決定為止。CA/Browser Forum 得不定期更新本文件要求規定，以因應現有及新興的網路安全（online security）威脅。具體而言，預計未來版本將針對受委託作業（delegated functions）包含更正式且全面的稽核要求（audit requirements）。
+《基本要求》並未涵蓋簽發與管理公開信賴 TLS 伺服器憑證過程中所涉及的全部議題。為了依循 [RFC 3647](https://datatracker.ietf.org/doc/html/rfc3647) 規範，且利於與其他憑證政策（CP）及憑證實務作業基準（CPS）進行比對（例如用於政策對應（policy mapping）），本文件包含 [RFC 3647](https://datatracker.ietf.org/doc/html/rfc3647) 架構之所有章節。然而，CA/Browser Forum 並非在所有空白章節中皆以「不作規定」（no stipulation）註解開頭，而是將此類章節先保持空白，直到做出「不作規定」的決定為止。CA/Browser Forum 得不定期更新《基本要求》的規定，以因應現有及新興的網路安全（online security）威脅。具體而言，預計未來版本將針對受委託作業（delegated functions）包含更正式且全面的稽核要求（audit requirements）。
 
-本文件要求規定僅針對用於鑑別（authenticating）可透過網際網路（Internet）存取之伺服器的憑證。針對程式碼簽章（code signing）、S/MIME、時戳（time-stamping）、VoIP、IM、Web 服務（Web services）等類似要求，可能會在未來版本中涵蓋。
+《基本要求》的規定僅針對用於鑑別（authenticating）可透過網際網路（Internet）存取之伺服器的憑證。針對程式碼簽章（code signing）、S/MIME、時戳（time-stamping）、VoIP、IM、Web 服務（Web services）等類似要求，可能會在未來版本中涵蓋。
 
-本文件要求規定不涉及企業（enterprises）僅供內部用途（internal purposes）而自行營運的公開金鑰基礎建設（Public Key Infrastructure，PKI），及其所進行的憑證簽發或管理，且其根憑證（Root Certificate）未經任何應用軟體供應商（Application Software Supplier）配發。
+《基本要求》的規定不涉及企業（enterprises）僅供內部用途（internal purposes）而自行營運的公開金鑰基礎建設（Public Key Infrastructure，PKI），及其所進行的憑證簽發或管理，且其根憑證（Root Certificate）未經任何應用軟體供應商（Application Software Supplier）配發。
 
-本文件要求規定適用憑證信賴鏈（chain of trust）中的所有憑證機構（Certification Authorities）。這些要求應從根憑證機構（Root Certification Authority）向下傳遞至各級的下屬憑證機構（Subordinate Certification Authorities）。
+《基本要求》的規定適用憑證信賴鏈（chain of trust）中的所有憑證機構（Certification Authorities）。這些要求應從根憑證機構（Root Certification Authority）向下傳遞至各級的下屬憑證機構（Subordinate Certification Authorities）。
 
 <a id="12-document-name-and-identification"></a>
 
@@ -243,7 +243,7 @@
 | 2.2.1 | SC091 | 新增使用持久性 DCV TXT 紀錄之 IP 位址 DNS 驗證方法 | 2025-11-13 | 2025-12-16 |
 | 2.2.2 | SC090 | 逐步淘汰剩餘的電子郵件、電話驗證與「crossover」驗證方法 | 2025-11-20 | 2026-01-12 |
 | 2.2.3 | SC094 | 電子郵件 DCV 方法之 DNSSEC 豁免 | 2026-01-15 | 2026-02-16 |
-| 2.2.4 | SC096 | 豁免 DNSSEC 驗證記錄的要求 | 2026-01-14 | 2026-02-17 |
+| 2.2.4 | SC096 | DNSSEC 驗證記錄要求的豁免條款 | 2026-01-14 | 2026-02-17 |
 | 2.2.5 | SC097 | 淘汰所有還在使用 SHA-1 簽章的憑證與 CRL | 2026-02-24 | 2026-02-25 |
 | 2.2.6 | SC095 | 2025 整理 | 2026-02-27 | 2026-03-31 |
 | 2.2.7 | SC099 | 改進驗證方法的記錄方式 | 2026-04-18 | 2026-05-19 |
@@ -263,7 +263,7 @@
 | -- | - | -------- |
 | 2025-01-15 | [4.9.9](#499-on-line-revocationstatus-checking-availability) | 用戶憑證（Subscriber Certificate）的 OCSP 回應**應（MUST）**於簽發後 15 分鐘內可用。 |
 | 2025-01-15 | [3.2.2.4](#3224-validation-of-domain-authorization-or-control) | CA **不得（MUST NOT）**依賴 HTTPS 網站來識別網域名稱聯絡人（Domain Contact）資訊。CA **應（MUST）**依賴 IANA 來源識別網域名稱聯絡人資訊。 |
-| 2025-03-15 | [4.3.1.2](#4312-linting-of-to-be-signed-certificate-content) | CA **應（SHALL）**實施 Linting 流程，以測試待簽發憑證（to-be-issued Certificate）與本文件之間的技術符合性。 |
+| 2025-03-15 | [4.3.1.2](#4312-linting-of-to-be-signed-certificate-content) | CA **應（SHALL）**實施 Linting 流程，以測試待簽發憑證（to-be-issued Certificate）與《基本要求》規定之間的技術符合性。 |
 | 2025-03-15 | [8.7](#87-self-audits) | CA **宜（SHOULD）**採用 Linting 流程，對內部稽核（Self-Audits）所選定之樣本集中的已簽發憑證進行技術準確度測試。 |
 | 2025-03-15 | [3.2.2.9](#3229-multi-perspective-issuance-corroboration) | CA **應（MUST）**在指定的情況下，從多個網路視角（Network Perspectives）佐證網域驗證（Domain Validation）與 CAA 檢查的結果。 |
 | 2025-07-15 | [3.2.2.4](#3224-validation-of-domain-authorization-or-control) | CA **不得（MUST NOT）**依賴第 3.2.2.4.2 節與第 3.2.2.4.15 節的方法來簽發用戶憑證。 |
@@ -314,10 +314,10 @@ CA/Browser Forum 係一自願性組織（voluntary organization），由憑證�
 
 1. 於受委託作業適用時，應符合[第 5.3.1 節](#531-qualifications-experience-and-clearance-requirements)所規定之資格要求；
 2. 依[第 5.5.2 節](#552-retention-period-for-archive)保留文件；
-3. 遵守本文件中其他適用於受委託作業之規定；以及
+3. 遵守《基本要求》中其他適用於受委託作業之規定；以及
 4. 遵循\
    a. CA 的憑證政策（CP）／憑證實務作業基準（CPS），或\
-   b. 受委任第三方之作業基準，且 CA 已驗證其遵循本文件要求。
+   b. 受委任第三方之作業基準，且 CA 已驗證其遵循《基本要求》的規定。
 
 CA **得（MAY）**指定企業註冊中心（Enterprise RA）驗證其所屬組織提出的憑證申請。
 
@@ -346,7 +346,7 @@ CA **應（SHALL）**透過契約要求該企業註冊中心遵守上述限制�
 
 #### 1.3.5 其他參與者
 
-曾參與本文件制定之其他團體包括 AICPA／CICA 之「WebTrust for Certification Authorities」工作小組與 ETSI ESI。此等團體的參與並不代表其對最終成果之背書、推薦或認可。
+曾參與《基本要求》制定之其他團體包括 AICPA／CICA 之「WebTrust for Certification Authorities」工作小組與 ETSI ESI。此等團體的參與並不代表其對最終成果之背書、推薦或認可。
 
 <a id="14-certificate-usage"></a>
 
@@ -356,7 +356,7 @@ CA **應（SHALL）**透過契約要求該企業註冊中心遵守上述限制�
 
 #### 1.4.1 憑證適用範圍
 
-本文件之主要目的為促進安全且有效之電子通訊，並回應使用者對憑證可信度之疑慮。本文件亦提供使用者相關資訊，協助其於信賴憑證時做出適當判斷。
+《基本要求》之主要目的為促進安全且有效之電子通訊，並回應使用者對憑證可信度之疑慮。《基本要求》亦提供使用者相關資訊，協助其於信賴憑證時做出適當判斷。
 
 <a id="142-prohibited-certificate-uses"></a>
 
@@ -420,7 +420,7 @@ CA/Browser Forum《網路與憑證系統安全要求》（Network and Certificat
 
 **稽核期間（Audit Period）**：於一段期間之稽核（period-of-time audit）中，稽核者於其委任案件中所涵蓋之作業首日（開始）至最後一日（結束）之期間。（此期間不等同稽核者在憑證機構實地稽核期間。）稽核期間之涵蓋規則與最長期限見[第 8.1 節](#81-frequency-or-circumstances-of-assessment)。
 
-**稽核報告（Audit Report）**：由合格稽核業者（Qualified Auditor）所出具之報告，用以說明被稽核實體之流程與控管措施是否遵循本文件要求規定的強制性規定之意見。
+**稽核報告（Audit Report）**：由合格稽核業者（Qualified Auditor）所出具之報告，用以說明被稽核實體之流程與控管措施是否遵循《基本要求》規定的強制性規定之意見。
 
 **經授權網域名稱（ADN, Authorization Domain Name）**：係指用以對指定之完全吻合網域名稱（FQDN）或萬用網域名稱（Wildcard Domain Name）執行網域授權或控管權驗證之 FQDN。
 
@@ -512,7 +512,7 @@ CA/Browser Forum《網路與憑證系統安全要求》（Network and Certificat
 
 **法人（Legal Entity）**：於一國法律制度中具合法地位之社團、公司、合夥、獨資、信託、政府機關或其他實體。
 
-**Linting（語法檢查）**：針對預簽憑證（[RFC 6962](https://datatracker.ietf.org/doc/html/rfc6962)）、憑證、憑證廢止清冊（CRL）或線上憑證狀態協定（OCSP）回應等已完成數位簽章之資料，或待簽章的資料物件，例如 `tbsCertificate`（如 [RFC 5280, 第 4.1.1.1 節](https://datatracker.ietf.org/doc/html/rfc5280#section-4.1.1.1) 所述），檢查其內容是否符合本文件所定義之剖繪及要求的流程。
+**Linting（語法檢查）**：針對預簽憑證（[RFC 6962](https://datatracker.ietf.org/doc/html/rfc6962)）、憑證、憑證廢止清冊（CRL）或線上憑證狀態協定（OCSP）回應等已完成數位簽章之資料，或待簽章的資料物件，例如 `tbsCertificate`（如 [RFC 5280, 第 4.1.1.1 節](https://datatracker.ietf.org/doc/html/rfc5280#section-4.1.1.1) 所述），檢查其內容是否符合《基本要求》所定義之剖繪及要求的流程。
 
 **多視角簽發佐證（Multi-Perspective Issuance Corroboration）**：於憑證簽發前，由其他網路視角（Network Perspectives）佐證主要網路視角（Primary Network Perspective）在網域驗證及 CAA 檢查時所做判定之流程。
 
@@ -627,7 +627,7 @@ CA/Browser Forum《網路與憑證系統安全要求》（Network and Certificat
 
 **受技術約束的下屬憑證機構憑證（Technically Constrained Subordinate CA Certificate）**：指依本文件相關憑證剖繪（Certificate Profile）之規定，使用 Extended Key Usage 及／或 Name Constraints 擴充欄位之組合，限制該下屬憑證機構（CA）憑證簽發用戶憑證或其他下屬 CA 憑證之範圍。
 
-**使用條款（Terms of Use）**：當申請者／用戶為憑證機構（CA）之關係企業或 CA 本身時，用以規範依本文件要求規定簽發之憑證的保管與允許用途。
+**使用條款（Terms of Use）**：當申請者／用戶為憑證機構（CA）之關係企業或 CA 本身時，用以規範依《基本要求》規定簽發之憑證的保管與允許用途。
 
 **測試憑證（Test Certificate）**：本詞已不再《基本要求》中使用。
 
@@ -639,7 +639,7 @@ CA/Browser Forum《網路與憑證系統安全要求》（Network and Certificat
 
 **有效憑證（Valid Certificate）**：通過 [RFC 5280](https://datatracker.ietf.org/doc/html/rfc5280) 所規定之驗證程序的憑證。
 
-**驗證專員（Validation Specialist）**：執行本文件所規定之資訊驗證作業的人員。
+**驗證專員（Validation Specialist）**：執行《基本要求》所規定之資訊驗證作業的人員。
 
 **有效期（Validity Period）**：節錄自 [RFC 5280](https://datatracker.ietf.org/doc/html/rfc5280)：「自 `notBefore` 至 `notAfter`（含）之期間。」
 
@@ -768,7 +768,7 @@ X.509，ITU-T 建議書 X.509 (08/2005) | ISO/IEC 9594-8:2005，資訊技術 –
 
 #### 1.6.4 慣例
 
-本文件中的關鍵字「**應（MUST）**」、「**不得（MUST NOT）**」、「**必要（REQUIRED）**」、「**應（SHALL）**」、「**不得（SHALL NOT）**」、「**宜（SHOULD）**」、「**不宜（SHOULD NOT）**」、「**建議（RECOMMENDED）**」、「**得（MAY）**」及「**選用（OPTIONAL）**」應依據 [RFC 2119](https://datatracker.ietf.org/doc/html/rfc2119) 解釋。
+《基本要求》內容的關鍵字「**應（MUST）**」、「**不得（MUST NOT）**」、「**必要（REQUIRED）**」、「**應（SHALL）**」、「**不得（SHALL NOT）**」、「**宜（SHOULD）**」、「**不宜（SHOULD NOT）**」、「**建議（RECOMMENDED）**」、「**得（MAY）**」及「**選用（OPTIONAL）**」應依據 [RFC 2119](https://datatracker.ietf.org/doc/html/rfc2119) 解釋。
 
 按照慣例，本文件在列出生效要求（例如日期）時省略時間與時區。除非另有明確說明，否則日期與相關時間應為 00:00:00 UTC。
 
@@ -788,11 +788,11 @@ X.509，ITU-T 建議書 X.509 (08/2005) | ISO/IEC 9594-8:2005，資訊技術 –
 
 CA **應（SHALL）**透過適當且易於存取的線上管道（online means），提供每週 7 天、每天 24 小時（24x7）之憑證政策（CP）及／或憑證實務作業基準（CPS）的公開揭露。CA **應（SHALL）**於 CA 所選稽核架構（audit scheme）的要求範圍內，對外公開其 CA 業務作業基準（CA business practices）（參見[第 8.4 節](#84-topics-covered-by-assessment)）。
 
-CA **應（SHALL）**制定、實施、落實憑證政策（CP）及／或憑證實務作業基準（CPS），且至少每 366 日更新一次；其內容詳細描述 CA 如何實作最新版之本文件要求規定。
+CA **應（SHALL）**制定、實施、落實憑證政策（CP）及／或憑證實務作業基準（CPS），且至少每 366 日更新一次；其內容詳細描述 CA 如何實作最新版之《基本要求》規定。
 
 憑證政策（CP）及／或憑證實務作業基準（CPS）**應（MUST）**依據 [RFC 3647](https://datatracker.ietf.org/doc/html/rfc3647) 規定之架構撰寫，且**應（MUST）**包含 [RFC 3647](https://datatracker.ietf.org/doc/html/rfc3647) 要求的所有內容。
 
-CA **應（SHALL）**公開實行（give effect to）本文件要求規定，並聲明（represent）其將遵守最新版本之規定。CA **得（MAY）**將本文件要求規定直接納入（incorporating）其憑證政策（CP）及／或憑證實務作業基準（CPS），或採用如下之聲明條款以引用方式（by reference）納入其中以滿足要求（該條款**應（MUST）**包含本《基本要求》官方版本之連結）：
+CA **應（SHALL）**公開實行（give effect to）《基本要求》規定，並聲明（represent）其將遵守最新版本之規定。CA **得（MAY）**將《基本要求》規定直接納入（incorporating）其憑證政策（CP）及／或憑證實務作業基準（CPS），或採用如下之聲明條款以引用方式（by reference）納入其中以滿足要求（該條款**應（MUST）**包含《基本要求》官方版本之連結）：
 
 <div class="sample-clause">
 
@@ -917,7 +917,7 @@ CA **宜（SHOULD）**建立代理伺服器（Proxy Servers）檢查流程，以
 
 ##### 3.2.2.4 網域授權或控管權之驗證
 
-於 2026-11-15 之前，CA **應（SHALL）**遵守本文件第 3.2.2.4 節（及其各小節）*或*《公開信賴 TLS 伺服器憑證簽發與管理之基本要求》（Baseline Requirements for the Issuance and Management of Publicly-Trusted TLS Server Certificates）第 2.2.7 版第 3.2.2.4 節。自 2026-11-15 起，CA **應（SHALL）**遵守本文件第 3.2.2.4 節。
+於 2026-11-15 之前，CA **應（SHALL）**遵守《基本要求》第 3.2.2.4 節（及其各小節）*或*《公開信賴 TLS 伺服器憑證簽發與管理之基本要求》（Baseline Requirements for the Issuance and Management of Publicly-Trusted TLS Server Certificates）第 2.2.7 版第 3.2.2.4 節。自 2026-11-15 起，CA **應（SHALL）**遵守《基本要求》第 3.2.2.4 節。
 
 本節定義憑證機構（Certification Authority，CA）驗證申請者（Applicant）的網域所有權或控管權之允許流程與程序。
 
@@ -1476,9 +1476,9 @@ CA **得（MAY）**重複使用 CAA 紀錄檢查符合法定數量要求的佐�
   - 對每個網路邊界控制（防火牆、交換器、路由器、閘道器或其他網路控制設備或系統）配置規則，使其僅允許經識別為其運作所需之服務、通訊協定、連接埠和通訊之流量通過。
   - 依賴符合下列條件之網路供應服務（例如：網際網路服務供應商）：（1）採用基於 Secure Inter-Domain Routing（SIDR，安全網域間路由；[RFC 6480](https://datatracker.ietf.org/doc/html/rfc6480)）安全架構的機制，例如 BGP 路由前綴來源驗證（BGP Prefix Origin Validation；[RFC 6811](https://datatracker.ietf.org/doc/html/rfc6811)），（2）採用其他非 RPKI 的路由洩漏防範機制（例如 [RFC 9234](https://datatracker.ietf.org/doc/html/rfc9234)），以及（3）導入 [BCP 194](https://datatracker.ietf.org/doc/html/bcp194) 所述的當前最佳實務。此外，雖然**建議（RECOMMENDED）**在正常運作情況下，執行多視角簽發佐證的網路視角應透過一個或多個依 [RFC 6811](https://datatracker.ietf.org/doc/html/rfc6811) 規範，過濾經 RPKI 驗證為無效之 BGP 路由的網路來轉送所有網際網路流量，但這屬於**非強制要求（NOT REQUIRED）**。
 
-除以上要求外，執行多視角簽發佐證的運算系統，被視為不屬於本文件[第 8 節](#8-compliance-audit-and-other-assessments)所述之稽核範圍。
+除以上要求外，執行多視角簽發佐證的運算系統，被視為不屬於《基本要求》[第 8 節](#8-compliance-audit-and-other-assessments)所述之稽核範圍。
 
-若上述任何要求（considerations）是由受委任第三方（Delegated Third Party）執行，CA **得（MAY）**自受委任第三方取得合理證明，以查明並確信上述一項或多項要求已獲得遵從。作為[第 1.3.2 節](#132-registration-authorities)之例外，受委任第三方無須為了符合上述各項要求，而納入本文件[第 8 節](#8-compliance-audit-and-other-assessments)所述之稽核範圍。
+若上述任何要求（considerations）是由受委任第三方（Delegated Third Party）執行，CA **得（MAY）**自受委任第三方取得合理證明，以查明並確信上述一項或多項要求已獲得遵從。作為[第 1.3.2 節](#132-registration-authorities)之例外，受委任第三方無須為了符合上述各項要求，而納入《基本要求》[第 8 節](#8-compliance-audit-and-other-assessments)所述之稽核範圍。
 
 分階段實施時程：
 
@@ -1564,9 +1564,9 @@ CA **得（MAY）**使用[第 3.2.2.1 節](#3221-identity)所列之來源，確�
 
 2. 已簽署之用戶協議（Subscriber Agreement）或使用條款（Terms of Use），可以是電子形式。
 
-CA **宜（SHOULD）**取得其認定為符合本文件要求規定所需之任何其他文件。
+CA **宜（SHOULD）**取得其認定為符合《基本要求》規定所需之任何其他文件。
 
-在簽發憑證前，CA **應（SHALL）**向申請者取得依 CA 規定格式提出，且遵循本文件要求規定之憑證申請。同一份憑證申請**得（MAY）**作為簽發多張憑證給同一申請者之依據，但應符合[第 4.2.1 節](#421-performing-identification-and-authentication-functions)規定之時效與更新要求，且每張憑證應由適當之申請者代表（Applicant Representative）代表申請者簽署一份現行有效的憑證申請書作為依據。憑證申請書**得（MAY）**以電子形式製作、提出及／或簽署。
+在簽發憑證前，CA **應（SHALL）**向申請者取得依 CA 規定格式提出，且遵循《基本要求》規定之憑證申請。同一份憑證申請**得（MAY）**作為簽發多張憑證給同一申請者之依據，但應符合[第 4.2.1 節](#421-performing-identification-and-authentication-functions)規定之時效與更新要求，且每張憑證應由適當之申請者代表（Applicant Representative）代表申請者簽署一份現行有效的憑證申請書作為依據。憑證申請書**得（MAY）**以電子形式製作、提出及／或簽署。
 
 憑證申請**應（MUST）**包含由申請者或其代表提出之憑證簽發請求，以及由申請者或其代表對所載之所有資訊均屬正確之聲明。
 
@@ -1578,7 +1578,7 @@ CA **宜（SHOULD）**取得其認定為符合本文件要求規定所需之任�
 
 #### 4.2.1 執行識別與鑑別作業
 
-憑證申請**得（MAY）**包含擬記載於憑證中之所有與申請者（Applicant）相關的事實資料，以及憑證機構（Certification Authority，CA）為了遵循本文件要求規定及其憑證政策（Certificate Policy，CP）及／或憑證實務作業基準（Certification Practice Statement，CPS）而有必要向申請者取得之其他資訊。若憑證申請未包含全部所需的申請者資訊，CA **應（SHALL）**向申請者取得其餘所需資訊，或先從可靠且獨立的第三方資料來源取得該資訊，再向申請者確認其內容。CA **應（SHALL）**建立並遵從書面程序，以驗證申請者要求記載於憑證中的所有資料。
+憑證申請**得（MAY）**包含擬記載於憑證中之所有與申請者（Applicant）相關的事實資料，以及憑證機構（Certification Authority，CA）為了遵循《基本要求》規定及其憑證政策（Certificate Policy，CP）及／或憑證實務作業基準（Certification Practice Statement，CPS）而有必要向申請者取得之其他資訊。若憑證申請未包含全部所需的申請者資訊，CA **應（SHALL）**向申請者取得其餘所需資訊，或先從可靠且獨立的第三方資料來源取得該資訊，再向申請者確認其內容。CA **應（SHALL）**建立並遵從書面程序，以驗證申請者要求記載於憑證中的所有資料。
 
 申請者資訊**應（MUST）**包括（但不限於）至少一個將記載於憑證 `subjectAltName` 擴充欄位中的完全吻合網域名稱（Fully-Qualified Domain Name，FQDN）或 IP 位址（IP Address）。
 
@@ -1665,7 +1665,7 @@ CA **應（MUST）**以書面文件記錄因 CAA 紀錄而中止的憑證簽發�
 - 對於使用 ACME 協定提出的憑證申請，CA **得（MAY）**允許 `accounturi` 參數指定主要組織帳號（「父帳號」（Parent Account））。作為 RFC 8657 第 3 節之明確例外，若且唯若（if and only if）CA 確保下列各項均成立，CA **得（MAY）**簽發由另一帳號（「下屬 ACME 帳號」（Subordinate ACME Account））所申請之憑證：
   1. CA 維護一份內部且可供稽核之對應關係，將下屬 ACME 帳號繫結至 `accounturi` 所指定的父帳號。
   2. CA 已透過密碼學方式或管理程序驗證，父帳號已明確授權下屬 ACME 帳號依此對應關係取得憑證。
-  3. CA 於本文件所規定之標準資料保存期限內，保存足以證明此項授權及對應關係的稽核紀錄。
+  3. CA 於《基本要求》所規定之標準資料保存期限內，保存足以證明此項授權及對應關係的稽核紀錄。
 - 若 CA 支援未登記於 [IANA ACME Validation Methods registry](https://www.iana.org/assignments/acme/acme.xhtml#acme-validation-methods) 的網域驗證方法，CA **應（MUST）**解析並處理由字串「ca-tbr-」與《基本要求》第 3.2.2.4 節之小節編號所串接而成的 `validationmethods` 標籤，例如「ca-tbr-7」代表《基本要求》第 3.2.2.4.7 節所述之 DNS 方法。若 CA 使用可由不同標籤表示的機制執行網域驗證（例如「http-01」與「ca-tbr-19」），CA **宜（SHOULD）**將其中任一標籤視為授權簽發憑證的驗證方法。
 - `validationmethods` 標籤的規範表示形式為小寫字母。但 CA **得（MAY）**以不區分大小寫（case insensitive）之方式比對標籤。若 CA 確實採用不區分大小寫的標籤比對方式，此項實務作業**應（MUST）**記載於其憑證政策（CP）及／或憑證實務作業基準（CPS）中。
 
@@ -1760,7 +1760,7 @@ CA **應（MUST）**以書面文件記錄因 CAA 紀錄而中止的憑證簽發�
 
 ##### 4.3.1.2 待簽章憑證內容之 Linting（語法檢查）
 
-由於實作符合本文件要求規定的憑證剖繪（Certificate Profiles）具有相當複雜性，憑證機構（Certification Authority，CA）於簽章每個待簽章物件前，實作 Linting 流程以檢查其技術符合性，被視為最佳實務。當預簽憑證（Precertificate）已完成 Linting 時，若 CA 具備技術控管措施，可依據 [RFC 6962 第 3.2 節](https://datatracker.ietf.org/doc/html/rfc6962#section-3.2) 所述方式驗證待簽章憑證與待簽章預簽憑證之間的對應關係，則相對應待簽章憑證無須進行 Linting。
+由於實作符合《基本要求》規定的憑證剖繪（Certificate Profiles）具有相當複雜性，憑證機構（Certification Authority，CA）於簽章每個待簽章物件前，實作 Linting 流程以檢查其技術符合性，被視為最佳實務。當預簽憑證（Precertificate）已完成 Linting 時，若 CA 具備技術控管措施，可依據 [RFC 6962 第 3.2 節](https://datatracker.ietf.org/doc/html/rfc6962#section-3.2) 所述方式驗證待簽章憑證與待簽章預簽憑證之間的對應關係，則相對應待簽章憑證無須進行 Linting。
 
 自 2025-03-15 起，CA **應（SHALL）**實作此類 Linting 流程。
 
@@ -2012,11 +2012,11 @@ CA **得（MAY）**實作自有的憑證 Linting 工具，但 CA **宜（SHOULD�
 
 11. CA 獲悉憑證所載之資訊發生重大變更（CRLReason #9，privilegeWithdrawn）；
 
-12. CA 獲悉該憑證未依據本文件要求規定、CA 的憑證政策（Certificate Policy，CP）或憑證實務作業基準（Certification Practice Statement，CPS）（CRLReason #4，superseded）簽發；
+12. CA 獲悉該憑證未依據《基本要求》規定、CA 的憑證政策（Certificate Policy，CP）或憑證實務作業基準（Certification Practice Statement，CPS）（CRLReason #4，superseded）簽發；
 
 13. CA 判定或獲悉憑證所載之任何資訊有誤（CRLReason #9，privilegeWithdrawn）；
 
-14. CA 依《基本要求》簽發憑證之權利到期、遭撤銷或終止，除非 CA 已作好安排以持續維護 CRL/OCSP 儲存庫（CRLReason 為「unspecified (0)」，因此 CRL 中不會包含 reasonCode 擴充欄位）；
+14. CA 依《基本要求》規定簽發憑證之權利到期、遭撤銷或終止，除非 CA 已作好安排以持續維護 CRL/OCSP 儲存庫（CRLReason 為「unspecified (0)」，因此 CRL 中不會包含 reasonCode 擴充欄位）；
 
 15. 依 CA 的憑證政策（CP）及／或憑證實務作業基準（CPS），因本文件第 4.9.1.1 節未另行規定之原因而必須廢止憑證（CRLReason 為「unspecified (0)」，因此 CRL 中不會包含 reasonCode 擴充欄位）；或
 
@@ -2042,7 +2042,7 @@ CA **得（MAY）**實作自有的憑證 Linting 工具，但 CA **宜（SHOULD�
 
 7. 簽發憑證機構或下屬憑證機構因任何原因停止營運，且未安排其他 CA 為憑證提供廢止狀態服務；
 
-8. 簽發憑證機構或下屬憑證機構依《基本要求》簽發憑證之權利到期、遭撤銷或終止，除非簽發憑證機構已作好安排以持續維護 CRL/OCSP 儲存庫；或
+8. 簽發憑證機構或下屬憑證機構依《基本要求》規定簽發憑證之權利到期、遭撤銷或終止，除非簽發憑證機構已作好安排以持續維護 CRL/OCSP 儲存庫；或
 
 9. 依簽發憑證機構的憑證政策（CP）及／或憑證實務作業基準（CPS），必須廢止該憑證。
 
@@ -2376,13 +2376,13 @@ CA 的安全計畫**應（MUST）**包括每年執行之風險評估（Risk Asse
 
 #### 5.3.3 教育訓練要求與程序
 
-憑證機構（Certification Authority，CA）**應（SHALL）**對所有執行資訊驗證職責之人員提供技能訓練，其內容應涵蓋基本公開金鑰基礎建設（Public Key Infrastructure，PKI）知識、鑑別與審查之政策及程序（包括 CA 的憑證政策（Certificate Policy，CP）及／或憑證實務作業基準（Certification Practice Statement，CPS））、資訊驗證流程中的常見威脅（包括網路釣魚及其他社交工程手法），以及本文件要求規定。
+憑證機構（Certification Authority，CA）**應（SHALL）**對所有執行資訊驗證職責之人員提供技能訓練，其內容應涵蓋基本公開金鑰基礎建設（Public Key Infrastructure，PKI）知識、鑑別與審查之政策及程序（包括 CA 的憑證政策（Certificate Policy，CP）及／或憑證實務作業基準（Certification Practice Statement，CPS））、資訊驗證流程中的常見威脅（包括網路釣魚及其他社交工程手法），以及《基本要求》規定。
 
 CA **應（SHALL）**保存此類教育訓練之記錄，並確保受委任執行驗證專員（Validation Specialist）職責之人員，維持足以妥善履行該等職責之技能水準。
 
 CA **應（SHALL）**於允許驗證專員執行任務前，留存文件證明驗證專員均已具備執行該任務所需之技能。
 
-CA **應（SHALL）**要求所有驗證專員通過由 CA 辦理、內容涵蓋本文件所列資訊驗證要求之測驗。
+CA **應（SHALL）**要求所有驗證專員通過由 CA 辦理、內容涵蓋《基本要求》所列資訊驗證要求的測驗。
 
 <a id="534-retraining-frequency-and-requirements"></a>
 
@@ -2416,7 +2416,7 @@ CA **應（SHALL）**要求所有驗證專員通過由 CA 辦理、內容涵蓋�
 
 #### 5.4.1 應記錄之事件類型
 
-憑證機構（Certification Authority，CA）及每個受委任第三方（Delegated Third Party）**應（SHALL）**記錄其憑證系統（Certificate System）、憑證管理系統（Certificate Management System）、根憑證機構系統（Root CA System）及受委任第三方系統（Delegated Third Party Systems）之安全有關的事件。CA 及每個受委任第三方**應（SHALL）**記錄其處理憑證申請及簽發憑證所採取之措施，包括與該憑證申請相關而產生之所有資訊、所接收之文件、處理之時間與日期，以及參與之人員。CA **應（SHALL）**提供此類紀錄供其合格稽核業者（Qualified Auditor）查核，作為 CA 遵循本文件要求規定之證明。
+憑證機構（Certification Authority，CA）及每個受委任第三方（Delegated Third Party）**應（SHALL）**記錄其憑證系統（Certificate System）、憑證管理系統（Certificate Management System）、根憑證機構系統（Root CA System）及受委任第三方系統（Delegated Third Party Systems）之安全有關的事件。CA 及每個受委任第三方**應（SHALL）**記錄其處理憑證申請及簽發憑證所採取之措施，包括與該憑證申請相關而產生之所有資訊、所接收之文件、處理之時間與日期，以及參與之人員。CA **應（SHALL）**提供此類紀錄供其合格稽核業者（Qualified Auditor）查核，作為 CA 遵循《基本要求》規定之證明。
 
 CA **應（SHALL）**至少記錄下列事件：
 
@@ -2440,7 +2440,7 @@ CA **應（SHALL）**至少記錄下列事件：
 
    1. 憑證申請、憑證展期與金鑰更換請求，以及廢止；
 
-   2. 本文件及 CA 憑證實務作業基準（Certification Practice Statement，CPS）所規定之所有驗證活動。自 2026-07-15 起，紀錄**應（MUST）**至少包含：
+   2. 《基本要求》及 CA 憑證實務作業基準（Certification Practice Statement，CPS）所規定之所有驗證活動。自 2026-07-15 起，紀錄**應（MUST）**至少包含：
       1. 受驗證之資訊（例如所申請的完全吻合網域名稱（FQDN）或組織名稱）；
       2. 所使用之經授權網域名稱（ADN）（若適用，且所使用之經授權網域名稱（ADN）與所申請的 FQDN 不相同）；以及
       3. 所使用之驗證方法（例如《基本要求》的章節編號或 ACME 驗證方法於 IANA 登記之名稱（registered label））；
@@ -2516,7 +2516,7 @@ CA **應（SHALL）**至少記錄下列事件：
 
 3. 安全事件紀錄（如[第 5.4.1 節](#541-types-of-events-recorded)第（3）項所規定），以事件發生為起算點。
 
-**注意**：本文件僅規定最低保留期限，CA **得（MAY）**視需求選擇較長之保留期限，以利日後調查可能發生、需回溯檢視過往稽核紀錄之安全事故或其他類型事故。
+**注意**：《基本要求》僅規定最低保留期限，CA **得（MAY）**視需求選擇較長之保留期限，以利日後調查可能發生、需回溯檢視過往稽核紀錄之安全事故或其他類型事故。
 
 <a id="544-protection-of-audit-log"></a>
 
@@ -2576,7 +2576,7 @@ CA **應（SHALL）**至少記錄下列事件：
    1. 此類紀錄及文件最後一次作為憑證申請及憑證之驗證、簽發或廢止之依據；或
    2. 依據此類紀錄及文件簽發之用戶憑證到期。
 
-**注意**：本文件僅規定最低保留期限，CA **得（MAY）**視需求選擇較長之保留期限，以利日後調查可能發生、需回溯檢視過往已歸檔紀錄之安全事故或其他類型事故。
+**注意**：《基本要求》僅規定最低保留期限，CA **得（MAY）**視需求選擇較長之保留期限，以利日後調查可能發生、需回溯檢視過往已歸檔紀錄之安全事故或其他類型事故。
 
 <a id="553-protection-of-archive"></a>
 
@@ -2656,7 +2656,7 @@ CA **應（SHALL）**至少記錄下列事件：
 
 各憑證機構**應（MUST）**具備大規模廢止計畫，且自 2025-12-01 起，**應（SHALL）**於其憑證實務作業基準（CPS）或合併式 CP/CPS 的第 5.7.1 節中聲明，其已建立並持續維護一套針對大規模廢止事件之完整且可執行的計畫，並每年對該大規模廢止計畫進行演練，將演練所得之經驗教訓回饋至該計畫，以持續提升其應對大規模廢止事件之整備能力。
 
-憑證機構（Certification Authority，CA）的大規模廢止計畫**應（MUST）**包括明確界定、可執行且完整之程序，以確保大規模憑證廢止的情境下，能做出迅速、一致且可靠之回應。CA 無須對外公開其大規模廢止計畫或程序，但**應（MUST）**於其稽核人員要求時，提供該等計畫及程序供查核。CA **應（SHALL）**每年測試、審查及更新其計畫及該等程序。CA 的大規模廢止計畫**得（MAY）**整合至 CA 的事故應變計畫、業務持續性計畫、災變復原計畫或其他類似計畫或程序中，前提是大規模廢止事件之應變條款仍應清楚可識別，且符合本節要求規定。
+憑證機構（Certification Authority，CA）的大規模廢止計畫**應（MUST）**包括明確界定、可執行且完整之程序，以確保大規模憑證廢止的情境下，能做出迅速、一致且可靠之回應。CA 無須對外公開其大規模廢止計畫或程序，但**應（MUST）**於其稽核人員要求時，提供該等計畫及程序供查核。CA **應（SHALL）**每年測試、審查及更新其計畫及該等程序。CA 的大規模廢止計畫**得（MAY）**整合至 CA 的事故應變計畫、業務持續性計畫、災變復原計畫或其他類似計畫及程序中，前提是規範大規模廢止事件之條款仍保持清晰可辨，且符合本節要求。
 
 大規模廢止事件應變條款**應（MUST）**包括：
 
@@ -2978,7 +2978,7 @@ CA **得（MAY）**於每次更新 Linting 軟體時，對其所有未到期且�
 
 憑證機構（Certification Authority，CA）**應（SHALL）**符合[第 6.1.5 節](#615-key-sizes)（金鑰長度）及[第 6.1.6 節](#616-public-key-parameters-generation-and-quality-checking)（公開金鑰參數之產製與品質檢查）所規定之技術要求。
 
-CA **應（SHALL）**依本文件所規定之剖繪（profile）簽發憑證。
+CA **應（SHALL）**依《基本要求》所規定之剖繪（profile）簽發憑證。
 
 <a id="711-version-numbers"></a>
 
@@ -3796,7 +3796,7 @@ CA **不得（SHALL NOT）**包含額外名稱（例如額外的 `GeneralName`�
 | `iPAddress` | Y | 該項目**應（MUST）**包含 CA 已透過[第 3.2.2.5 節](#3225-authentication-for-an-ip-address)所規定之方法，確認申請者控管權或已獲授權使用 IPv4 或 IPv6 位址。該項目**不得（MUST NOT）**包含保留 IP 位址（Reserved IP Address）。 |
 | `registeredID` | N | - |
 
-**注意**：作為 [RFC 5280](https://datatracker.ietf.org/doc/html/rfc5280) 之明確例外，P-Labels 可不符合 IDNA 2003。本文件允許包含不符合 IDNA 2003 之 P-Labels，以支援各項 IDNA 標準之改進，包括支援較新版本之 Unicode 字元範圍（character repertoire）。
+**注意**：作為 [RFC 5280](https://datatracker.ietf.org/doc/html/rfc5280) 之明確例外，P-Labels 可不符合 IDNA 2003。《基本要求》允許包含不符合 IDNA 2003 之 P-Labels，以支援各項 IDNA 標準之改進，包括支援較新版本之 Unicode 字元範圍（character repertoire）。
 
 <a id="7128-ocsp-responder-certificate-profile"></a>
 
@@ -4448,7 +4448,7 @@ CA **應（SHALL）**根據所使用之簽章金鑰選用適當的簽章演算�
 - 每個 `RelativeDistinguishedName` **應（MUST）**包含僅有一個 `AttributeTypeAndValue`。
 - 每個 `RelativeDistinguishedName`（若存在）在 `RDNSequence` 中的排列順序，與其於[第 7.1.4.2 節](#7142-subject-attribute-encoding)之出現順序一致。
   - 例如，包含成對之 `countryName` `AttributeTypeAndValue` 的 `RelativeDistinguishedName`，**應（MUST）**在 `RDNSequence` 中排列於包含 `stateOrProvinceName` `AttributeTypeAndValue` 的 `RelativeDistinguishedName` 之前。
-- 每個 `Name` 中，任一特定之 `AttributeTypeAndValue` **不得（MUST NOT）**在所有 `RelativeDistinguishedName` 中出現超過一次，除非本文件明確允許。
+- 每個 `Name` 中，任一特定之 `AttributeTypeAndValue` **不得（MUST NOT）**在所有 `RelativeDistinguishedName` 中出現超過一次，除非《基本要求》明確允許。
 
 **注意**：[第 7.1.2.2.2 節](#71222-cross-certified-subordinate-ca-naming)針對簽發[交互認證之下屬憑證機構憑證](#7122-cross-certified-subordinate-ca-certificate-profile)（Cross-Certified Subordinate CA Certificate），訂有上述 `Name` 編碼要求之例外規定，詳如該節所述。
 
@@ -4528,7 +4528,7 @@ CA **應（SHALL）**根據所使用之簽章金鑰選用適當的簽章演算�
 
 ##### 7.1.6.1 保留憑證政策識別碼（Reserved Certificate Policy Identifiers）
 
-下列憑證政策識別碼（Certificate Policy identifiers）保留供 CA 使用，作為宣告憑證遵循本文件要求規定之一種選用方式。
+下列憑證政策識別碼（Certificate Policy identifiers）保留供 CA 使用，作為一種宣告憑證遵循《基本要求》規定之選用方式。
 
 `{joint-iso-itu-t(2) international-organizations(23) ca-browser-forum(140) certificate-policies(1) baseline-requirements(2) domain-validated(1)} (2.23.140.1.2.1)`
 
@@ -4554,7 +4554,7 @@ CA **應（SHALL）**根據所使用之簽章金鑰選用適當的簽章演算�
 
 ### 7.2 憑證廢止清冊（CRL）剖繪
 
-於 2024-03-15 之前，憑證機構（Certification Authority，CA）**應（SHALL）**依本文件指定之剖繪，或依《公開信賴憑證簽發與管理之基本要求》（Baseline Requirements for the Issuance and Management of Publicly-Trusted Certificates）第 1.8.7 版指定之剖繪簽發憑證廢止清冊（Certificate Revocation List，CRL）。自 2024-03-15 起，CA **應（SHALL）**依本文件指定之剖繪簽發 CRL。
+於 2024-03-15 之前，憑證機構（Certification Authority，CA）**應（SHALL）**依《基本要求》指定之剖繪，或依《公開信賴憑證簽發與管理之基本要求》（Baseline Requirements for the Issuance and Management of Publicly-Trusted Certificates）第 1.8.7 版指定之剖繪簽發憑證廢止清冊（Certificate Revocation List，CRL）。自 2024-03-15 起，CA **應（SHALL）**依《基本要求》指定之剖繪簽發 CRL。
 
 若 CA 聲明其遵循本《基本要求》規定，則其所簽發之所有 CRL **應（MUST）**遵循下列 CRL 剖繪；該剖繪引用 [RFC 5280](https://datatracker.ietf.org/doc/html/rfc5280) 之相關規定，並以其為基礎衍生。除非另有明確說明，除本文件所規定之規範性要求外，[RFC 5280](https://datatracker.ietf.org/doc/html/rfc5280) 所定之所有規範性要求亦適用。CA **宜（SHOULD）**參閱 [RFC 5280 附錄 B](https://datatracker.ietf.org/doc/html/rfc5280#appendix-B)，以瞭解其他應注意事項。
 
@@ -4609,7 +4609,7 @@ CA **不得（MUST NOT）**簽發間接 CRL（indirect CRL）（即 CRL 簽發�
 | `revocationDate` | **應（MUST）**| 通常為執行廢止作業的日期及時間。允許倒填日期（backdating）之情形，詳見本表下方注意內容。|
 | `crlEntryExtensions` | * | 其他要求詳見「crlEntryExtensions 元件」表格 |
 
-**注意**：若確定憑證的私密金鑰（Private Key）在該憑證的 CRL 條目所載之廢止日期前即已遭破解（compromise），CA **宜（SHOULD）**更新該 CRL 條目中的廢止日期。倒填 `revocationDate` 欄位屬於 [RFC 5280 第 5.3.2 節](https://datatracker.ietf.org/doc/html/rfc5280#section-5.3.2) 所述最佳實務之例外；然而，本節要求指定使用 `revocationDate` 欄位，以支援將該欄位所載日期視為憑證首次被認定已遭破解之日期的 TLS 實作。
+**注意**：若確定憑證的私密金鑰（Private Key）在該憑證的 CRL 條目所載之廢止日期前即已遭破解（compromise），CA **宜（SHOULD）**更新該 CRL 條目中的廢止日期。倒填 `revocationDate` 欄位屬於 [RFC 5280 第 5.3.2 節](https://datatracker.ietf.org/doc/html/rfc5280#section-5.3.2) 所述最佳實務之例外；然而，《基本要求》指定使用 `revocationDate` 欄位，以支援將該欄位所載日期視為憑證首次被認定已遭破解之日期的 TLS 實作。
 
 表：crlEntryExtensions 元件
 
@@ -4771,13 +4771,13 @@ CA **應（MUST）**於稽核期間結束後 3 個月內公開其稽核報告。
 
 ### 8.7 內部稽核（Self-Audit）
 
-於憑證機構（Certification Authority，CA）簽發憑證期間，CA **應（SHALL）**監督其憑證政策（CP）、憑證實務作業基準（CPS）及本文件要求規定之遵循情形，並至少每季自前次內部稽核樣本抽取範圍之後立即起算之期間內所簽發之憑證中，隨機抽取一張憑證或至少 3% 數量之憑證（以數量較多者為準）作為樣本進行一次內部稽核（Self-Audit），以嚴格管控其服務品質。
+於憑證機構（Certification Authority，CA）簽發憑證期間，CA **應（SHALL）**監督其憑證政策（CP）、憑證實務作業基準（CPS）及《基本要求》規定之遵循情形，並至少每季自前次內部稽核樣本抽取範圍之後立即起算之期間內所簽發之憑證中，隨機抽取一張憑證或至少 3% 數量之憑證（以數量較多者為準）作為樣本進行一次內部稽核（Self-Audit），以嚴格管控其服務品質。
 
 自 2025-03-15 起，CA **宜（SHOULD）**採用 Linting 流程，對選定之樣本集中的憑證進行技術準確度驗證，並與先前對同一張憑證所進行之 Linting 作業相互獨立。
 
-除每年接受符合[第 8.4 節](#84-topics-covered-by-assessment)所定準則之稽核的受委任第三方外，CA **應（SHALL）**由其所僱用之驗證專員（Validation Specialist），持續按季自前次樣本抽取範圍之後的受委任第三方所驗證之憑證中，隨機抽取至少一張憑證或 3% 數量之憑證（以數量較多者為準）作為樣本進行稽核，以嚴格管控由受委任第三方簽發，或含有經受委任第三方驗證之資訊的憑證之服務品質。CA **應（SHALL）**審查每一個受委任第三方之實務作業及程序，以確保該受委任第三方遵循本文件要求規定及相關憑證政策（CP）及／或憑證實務作業基準（CPS）。
+除每年接受符合[第 8.4 節](#84-topics-covered-by-assessment)所定準則之稽核的受委任第三方外，CA **應（SHALL）**由其所僱用之驗證專員（Validation Specialist），持續按季自前次樣本抽取範圍之後的受委任第三方所驗證之憑證中，隨機抽取至少一張憑證或 3% 數量之憑證（以數量較多者為準）作為樣本進行稽核，以嚴格管控由受委任第三方簽發，或含有經受委任第三方驗證之資訊的憑證之服務品質。CA **應（SHALL）**審查每一個受委任第三方之實務作業及程序，以確保該受委任第三方遵循《基本要求》規定及相關憑證政策（CP）及／或憑證實務作業基準（CPS）。
 
-CA **應（SHALL）**每年對每一個受委任第三方遵循本文件要求規定之情形進行內部稽核。
+CA **應（SHALL）**每年對每一個受委任第三方遵循《基本要求》規定之情形進行內部稽核。
 
 於受技術約束之下屬憑證機構（Technically Constrained Subordinate CA）簽發憑證期間，簽章該下屬憑證機構憑證之 CA **應（SHALL）**監督該 CA 之憑證政策（CP）及該下屬憑證機構之憑證實務作業基準（CPS）的遵循情形。該 CA 應至少每季自前次稽核樣本抽取範圍之後立即起算之期間內該下屬憑證機構所簽發之憑證中，隨機抽取一張憑證或至少 3% 數量之憑證（以數量較多者為準）作為樣本，以確保所有適用之憑證政策（CP）均獲遵循。
 
@@ -4891,7 +4891,7 @@ CA **應（SHALL）**每年對每一個受委任第三方遵循本文件要求�
 2. 與根憑證機構（Root CA）締結契約，約定將該根憑證機構之根憑證納入其所發行軟體的所有應用軟體供應商（Application Software Supplier）；及
 3. 合理信賴有效憑證的所有信賴憑證者（Relying Party）。
 
-CA 向憑證受益人聲明及擔保，在憑證有效期內，CA 於簽發及管理該憑證時，遵循本文件要求規定及其憑證政策（CP）及／或憑證實務作業基準（CPS）。
+CA 向憑證受益人聲明及擔保，在憑證有效期內，CA 於簽發及管理該憑證時，遵循《基本要求》規定及其憑證政策（CP）及／或憑證實務作業基準（CPS）。
 
 憑證擔保具體包括（但不限於）下列各項：
 
@@ -4919,13 +4919,13 @@ CA 向憑證受益人聲明及擔保，在憑證有效期內，CA 於簽發及�
    ii. 於簽發憑證時遵從該程序；及\
    iii. 於 CA 之憑證政策（CP）及／或憑證實務作業基準（CPS）中準確描述該程序；
 
-5. **用戶協議**：若 CA 與用戶非屬關係企業（Affiliate），則用戶與 CA 均為符合本文件要求規定之合法有效及可執行用戶協議的當事方；若 CA 與用戶隸屬同一實體或互為關係企業，則由申請者代表確認使用條款；
+5. **用戶協議**：若 CA 與用戶非屬關係企業（Affiliate），則用戶與 CA 均為符合《基本要求》規定之合法有效及可執行用戶協議的當事方；若 CA 與用戶隸屬同一實體或互為關係企業，則由申請者代表確認使用條款；
 
 6. **狀態**：CA 維護一個每週 7 天、每天 24 小時（24x7）均可公開存取之儲存庫（Repository），提供所有未到期憑證之最新狀態（有效或已廢止）資訊；及
 
-7. **廢止**：CA 將基於本文件所定之任一事由廢止憑證。
+7. **廢止**：CA 將基於《基本要求》所定之任一事由廢止憑證。
 
-根憑證機構（Root CA）**應（SHALL）**對下屬憑證機構（Subordinate CA）之履行及擔保、下屬憑證機構對本文件要求規定之遵循，以及下屬憑證機構依本文件要求規定所負之一切責任及賠償義務負責，如同根憑證機構即為簽發該等憑證的下屬憑證機構。
+根憑證機構（Root CA）**應（SHALL）**對下屬憑證機構（Subordinate CA）之履行及擔保、下屬憑證機構對《基本要求》規定之遵循，以及下屬憑證機構依《基本要求》規定所負之一切責任及賠償義務負責，如同根憑證機構即為簽發該等憑證的下屬憑證機構。
 
 <a id="962-ra-representations-and-warranties"></a>
 
@@ -4983,19 +4983,19 @@ CA **應（SHALL）**建立程序，確保每份用戶協議或使用條款均�
 
 ### 9.8 責任限制
 
-對於委託他方執行之任務，憑證機構（Certification Authority，CA）與任何受委任第三方（Delegated Third Party）**得（MAY）**以契約自行約定彼此間之責任分配，但 CA **應（SHALL）**就所有當事人依本文件要求規定之履行負完全責任，視同該等任務未委託他方執行。
+對於委託他方執行之任務，憑證機構（Certification Authority，CA）與任何受委任第三方（Delegated Third Party）**得（MAY）**以契約自行約定彼此間之責任分配，但 CA **應（SHALL）**就所有當事人依《基本要求》規定之履行負完全責任，視同該等任務未委託他方執行。
 
-若 CA 於簽發及管理憑證時已遵循本文件要求規定及其憑證政策（CP）及／或憑證實務作業基準（CPS），CA **得（MAY）**針對因使用或信賴該憑證所遭受，且超出 CA 的憑證政策（CP）及／或憑證實務作業基準（CPS）所定範圍之任何損失，對憑證受益人或任何其他第三方主張免責。
+若 CA 於簽發及管理憑證時已遵循《基本要求》規定及其憑證政策（CP）及／或憑證實務作業基準（CPS），CA **得（MAY）**針對因使用或信賴該憑證所遭受，且超出 CA 的憑證政策（CP）及／或憑證實務作業基準（CPS）所定範圍之任何損失，對憑證受益人或任何其他第三方主張免責。
 
-若 CA 於簽發或管理憑證時未遵循本文件要求規定及其憑證政策（CP）及／或憑證實務作業基準（CPS），CA **得（MAY）**以其所選擇之任何適當方式，針對因使用或信賴該憑證所遭受之一切請求、損失或損害，不論其所涉訴因或法律理論為何，尋求限制其對用戶及信賴憑證者（Relying Party）所負之責任。
+若 CA 於簽發或管理憑證時未遵循《基本要求》規定及其憑證政策（CP）及／或憑證實務作業基準（CPS），CA **得（MAY）**以其所選擇之任何適當方式，針對因使用或信賴該憑證所遭受之一切請求、損失或損害，不論其所涉訴因或法律理論為何，尋求限制其對用戶及信賴憑證者（Relying Party）所負之責任範圍。
 
-若 CA 選擇限制其未遵循本文件要求規定或其憑證政策（CP）及／或憑證實務作業基準（CPS）簽發或管理憑證之責任，CA **應（SHALL）**將該等責任限制納入其憑證政策（CP）及／或憑證實務作業基準（CPS）。
+若 CA 選擇限制其未遵循《基本要求》規定或其憑證政策（CP）及／或憑證實務作業基準（CPS）的簽發或管理憑證之所負責任，CA **應（SHALL）**將該等責任限制範圍納入其憑證政策（CP）及／或憑證實務作業基準（CPS）。
 
 <a id="99-indemnities"></a>
 
 ### 9.9 賠償
 
-儘管憑證機構（Certification Authority，CA）對用戶及信賴憑證者（Relying Party）之責任有所限制，CA 瞭解並確認，與根憑證機構（Root CA）訂有根憑證配發協議之應用軟體供應商（Application Software Supplier），並不承擔 CA 依本文件要求規定所負之任何義務或潛在責任，亦不承擔因憑證之簽發或維護，或信賴憑證者及其他人信賴該等憑證，而可能產生之任何義務或潛在責任。因此，除 CA 為政府機關之情形外，CA **應（SHALL）**就各應用軟體供應商因 CA 所簽發之憑證而遭受之一切請求、損害及損失，不論其所涉訴因或法律理論為何，均應協助該應用軟體供應商進行答辯、予以賠償並使其免受損害。惟應用軟體供應商因 CA 所簽發之憑證而遭受之任何請求、損害或損失，係由該應用軟體供應商的軟體直接造成下列情形，則不適用前述規定：將仍屬有效之憑證顯示為不受信賴；或將下列憑證顯示為受信賴：（1）已過期之憑證；或（2）已廢止之憑證（但僅限於 CA 當時已在線上提供該憑證的廢止狀態，而該應用軟體未檢查狀態或忽略憑證已廢止之狀態指示的情形）。
+儘管憑證機構（Certification Authority，CA）對用戶及信賴憑證者（Relying Party）所負之責任有所限制，CA 瞭解並確認，與根憑證機構（Root CA）訂有根憑證配發協議之應用軟體供應商（Application Software Supplier），並不承擔 CA 依《基本要求》規定所負之任何義務或潛在責任，亦不承擔因憑證之簽發或維護，或信賴憑證者及其他人信賴該等憑證，可能產生之任何義務或潛在責任。因此，除 CA 本身為政府機關之外，CA **應（SHALL）**就各應用軟體供應商因 CA 所簽發之憑證而遭受之一切請求、損害及損失，不論其所涉訴因或法律理論為何，均應協助該應用軟體供應商進行答辯、予以賠償並使其免受損害。惟應用軟體供應商因 CA 所簽發之憑證而遭受之任何請求、損害或損失，係由該應用軟體供應商之軟體直接造成的下列情形，則不適用前述規定：一、將仍屬有效之憑證顯示為不受信賴。二、或將下列憑證顯示為受信賴：（1）已過期之憑證；或（2）已廢止之憑證（但僅限於 CA 當時已在線上提供該憑證的廢止狀態，且該應用軟體未檢查其狀態或忽略其所指示之廢止狀態的情形）。
 
 <a id="910-term-and-termination"></a>
 
@@ -5063,11 +5063,11 @@ CA **應（SHALL）**建立程序，確保每份用戶協議或使用條款均�
 
 #### 9.16.3 可分割性
 
-若本文件要求規定與憑證機構（Certification Authority，CA）營運或簽發憑證所在地之任何法律、法規或政府命令（以下統稱「法律」）發生衝突，CA **得（MAY）**對任何發生衝突的要求進行必要之最小限度修改，以使該要求規定在其所在地合法有效。此規定僅適用於受該法律規範之營運或憑證簽發。在此情形下，CA **應（SHALL）**立即（且於使用修改後之要求規定簽發憑證之前）在其憑證實務作業基準（CPS）第 9.16.3 節中，詳細載明致使 CA 須依本節修改本文件要求規定之法律，以及 CA 對本文件要求規定所實施之具體修改。
+若《基本要求》規定與憑證機構（Certification Authority，CA）營運或簽發憑證所在地之任何法律、法規或政府命令（以下統稱「法律」）發生衝突，CA **得（MAY）**對任何發生衝突的規定進行必要之最小限度修改，以使該要求規定在其所在地合法有效。此規定僅適用於受該法律規範之營運或憑證簽發。在此情形下，CA **應（SHALL）**立即（且於使用修改後之《基本要求》規定簽發憑證之前）在其憑證實務作業基準（CPS）第 9.16.3 節中，詳細載明導致 CA 須依本節修改《基本要求》規定之法律，以及 CA 對《基本要求》規定所實施之具體修改。
 
-CA **應（MUST）**亦（於使用修改後之要求規定簽發憑證之前）傳送訊息至 <questions@cabforum.org>，並確認該訊息已張貼於公開郵件列表（Public Mailing List）中，且已於 <https://cabforum.org/pipermail/public/> 所提供之公開郵件歸檔區（Public Mail Archives）建立索引（或 CA/Browser Forum 另行指定之其他電子郵件地址與連結），藉此將其憑證實務作業基準（CPS）中新增之相關資訊通知 CA/Browser Forum，以供 CA/Browser Forum 據以考量對《基本要求》進行相對應修訂之可能性。
+CA **應（MUST）**亦（於使用修改後之《基本要求》規定簽發憑證之前）傳送訊息至 <questions@cabforum.org>，並確認該訊息已張貼於公開郵件列表（Public Mailing List）中，且已於 <https://cabforum.org/pipermail/public/> 所提供之公開郵件歸檔區（Public Mail Archives）建立索引（或 CA/Browser Forum 另行指定之其他電子郵件地址與連結），藉此將其憑證實務作業基準（CPS）中所新增之相關資訊通知 CA/Browser Forum，以供 CA/Browser Forum 據此評估對《基本要求》進行相對應修訂之可能性。
 
-依本節對 CA 實務作業所允許之任何修改，**應（MUST）**於該法律不再適用時，或《基本要求》經修改而得以同時遵循本文件要求規定及該法律時，停止採行。CA **應（MUST）**於 90 日內適當變更其實務作業、修改其憑證實務作業基準（CPS），並依上述方式通知 CA/Browser Forum。
+依據本節對 CA 實務作業所做的任何修改，**應（MUST）**於該法律不再適用時，或《基本要求》經修訂而得以同時遵循《基本要求》規定及該法律時，停止採行。CA **應（MUST）**於 90 日內適當變更其實務作業、修改其憑證實務作業基準（CPS），並依上述方式通知 CA/Browser Forum。
 
 <a id="9164-enforcement-attorneys-fees-and-waiver-of-rights"></a>
 
@@ -5190,7 +5190,7 @@ DNS TXT 紀錄**應（MUST）**置於待驗證網域名稱的「`_validation-con
 
 ## 註腳
 
-[^eku_ca]: 雖然 [RFC 5280 第 4.2.1.12 節](https://datatracker.ietf.org/doc/html/rfc5280#section-4.2.1.12) 指出，此擴充欄位通常僅出現於終端個體憑證，但本文件利用此擴充欄位以限制 CA 憑證（根憑證除外）的適用範圍；藉由此種限制，可進一步保護信賴憑證者（Relying Party），且此做法已由多家應用軟體供應商實作。
+[^eku_ca]: 雖然 [RFC 5280 第 4.2.1.12 節](https://datatracker.ietf.org/doc/html/rfc5280#section-4.2.1.12) 指出，此擴充欄位通常僅出現於終端個體憑證，但《基本要求》利用此擴充欄位以限制 CA 憑證（根憑證除外）的適用範圍；藉由此種限制，可進一步保護信賴憑證者（Relying Party），且此做法已由多家應用軟體供應商實作。
 
 [^name_constraints]: 有關此擴充欄位之進一步要求，包括是否標記為關鍵（critical）的相關要求，參見[第 7.1.2.10.8 節](#712108-ca-certificate-name-constraints)。
 
