@@ -36,6 +36,7 @@ export const brVersions: BrVersionEntry[] = [
     date: '2026-10-04',
     ballot: 'SC104',
     translatedAt: '2026-10-04',
+    gitTag: 'br-v2.3.1',
     archive: 'BR_v2.3.1_zh-TW',
   },
   {
