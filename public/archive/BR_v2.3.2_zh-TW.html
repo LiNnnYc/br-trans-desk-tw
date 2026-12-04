@@ -40,7 +40,7 @@
         CA/Browser Forum<br>《Baseline Requirements for the Issuance and Management of Publicly-Trusted TLS Server Certificates》<br>非官方繁體中文翻譯 — 全文（含附錄）
       </h1>
       <p style="margin-top:0.75rem; font-size:0.875rem; color:#475569; line-height:1.8;">
-        對應原文版本 <code>2.3.2</code>　·　產出日期 2026-12-04　·　本文件僅含中文翻譯，未附英文原文。
+        對應原文版本 <code>2.3.2</code>　·　產出日期 2026-12-05　·　本文件僅含中文翻譯，未附英文原文。
       </p>
       <p class="export-notice" style="margin-top:1rem;">
         ⚠️ 「<a href="https://tls.brdesk.tw" target="_blank" rel="noopener noreferrer">BR 翻譯小站</a>」提供 Web PKI 相關文件的非官方繁體中文翻譯，由社群維護貢獻。<br>
@@ -4000,9 +4000,9 @@
 
 <p>各憑證機構<strong>應（MUST）</strong>具備大規模廢止計畫，且自 2025-12-01 起，<strong>應（SHALL）</strong>於其憑證實務作業基準（CPS）或合併式 CP/CPS 的第 5.7.1 節中聲明，其已建立並持續維護一套針對大規模廢止事件之完整且可執行的計畫，並每年對該大規模廢止計畫進行演練，將演練所得之經驗教訓回饋至該計畫，以持續提升其應對大規模廢止事件之整備能力。</p>
 
-<p>憑證機構（Certification Authority，CA）的大規模廢止計畫<strong>應（MUST）</strong>包括明確界定、可執行且完整之程序，以確保大規模憑證廢止的情境下，能做出迅速、一致且可靠之回應。CA 無須對外公開其大規模廢止計畫或程序，但<strong>應（MUST）</strong>於其稽核人員要求時，提供該等計畫及程序供查核。CA <strong>應（SHALL）</strong>每年測試、審查及更新其計畫及該等程序。CA 的大規模廢止計畫<strong>得（MAY）</strong>整合至 CA 的事故應變計畫、業務持續性計畫、災變復原計畫或其他類似計畫及程序中，前提是規範大規模廢止事件之條款仍保持清晰可辨，且符合本節要求。</p>
+<p>憑證機構（Certification Authority，CA）的大規模廢止計畫<strong>應（MUST）</strong>包括明確界定、可執行且完整之程序，以確保大規模憑證廢止的情境下，能做出迅速、一致且可靠之回應。CA 無須對外公開其大規模廢止計畫或程序，但<strong>應（MUST）</strong>於其稽核人員要求時，提供該等計畫及程序供查核。CA <strong>應（SHALL）</strong>每年測試、審查及更新其計畫及該等程序。CA 的大規模廢止計畫<strong>得（MAY）</strong>整合至 CA 的事故應變計畫、業務持續性計畫、災變復原計畫或其他類似計畫及程序中，前提是規範大規模廢止事件的應變條款仍保持清晰可辨，且符合本節要求。</p>
 
-<p>大規模廢止事件應變條款<strong>應（MUST）</strong>包括：</p>
+<p>大規模廢止的應變條款<strong>應（MUST）</strong>包括：</p>
 
 <ol>
 <li>啟動要件——根據 CA 的風險剖繪（risk profile）、簽發量及營運能力，設定啟動大規模廢止計畫之具體、客觀且可衡量的門檻條件；</li>
@@ -9218,7 +9218,7 @@ CA <strong>不得（SHALL NOT）</strong>使用其他演算法（例如 <code>id
 原文 ↗
 </a> </span> </h3> <div class="clause-body">
 
-<p>對於委託他方執行之任務，憑證機構（Certification Authority，CA）與任何受委任第三方（Delegated Third Party）<strong>得（MAY）</strong>以契約自行約定彼此間之責任分配，但 CA <strong>應（SHALL）</strong>就所有當事人依《基本要求》規定之履行負完全責任，視同該等任務未委託他方執行。</p>
+<p>對於委託他方執行之任務，憑證機構（Certification Authority，CA）與任何受委任第三方（Delegated Third Party）<strong>得（MAY）</strong>以契約自行約定彼此間之責任分配，但 CA <strong>應（SHALL）</strong>就所有當事人依《基本要求》規定之履行負完全責任，視同該等任務未委託第三方執行。</p>
 
 <p>若 CA 於簽發及管理憑證時已遵循《基本要求》規定及其憑證政策（CP）及／或憑證實務作業基準（CPS），CA <strong>得（MAY）</strong>針對因使用或信賴該憑證所遭受，且超出 CA 的憑證政策（CP）及／或憑證實務作業基準（CPS）所定範圍之任何損失，對憑證受益人或任何其他第三方主張免責。</p>
 
@@ -9229,7 +9229,7 @@ CA <strong>不得（SHALL NOT）</strong>使用其他演算法（例如 <code>id
 原文 ↗
 </a> </span> </h3> <div class="clause-body">
 
-<p>儘管憑證機構（Certification Authority，CA）對用戶及信賴憑證者（Relying Party）所負之責任有所限制，CA 瞭解並確認，與根憑證機構（Root CA）訂有根憑證配發協議之應用軟體供應商（Application Software Supplier），並不承擔 CA 依《基本要求》規定所負之任何義務或潛在責任，亦不承擔因憑證之簽發或維護，或信賴憑證者及其他人信賴該等憑證，可能產生之任何義務或潛在責任。因此，除 CA 本身為政府機關之外，CA <strong>應（SHALL）</strong>就各應用軟體供應商因 CA 所簽發之憑證而遭受之一切請求、損害及損失，不論其所涉訴因或法律理論為何，均應協助該應用軟體供應商進行答辯、予以賠償並使其免受損害。惟應用軟體供應商因 CA 所簽發之憑證而遭受之任何請求、損害或損失，係由該應用軟體供應商之軟體直接造成的下列情形，則不適用前述規定：一、將仍屬有效之憑證顯示為不受信賴。二、或將下列憑證顯示為受信賴：（1）已過期之憑證；或（2）已廢止之憑證（但僅限於 CA 當時已在線上提供該憑證的廢止狀態，且該應用軟體未檢查其狀態或忽略其所指示之廢止狀態的情形）。</p></div> </section>
+<p>儘管憑證機構（Certification Authority，CA）對用戶及信賴憑證者（Relying Party）所負之責任有所限制，CA 瞭解並確認，與根憑證機構（Root CA）訂有根憑證配發協議之應用軟體供應商（Application Software Supplier），並不承擔 CA 依《基本要求》規定所負之任何義務或潛在責任，亦不承擔因憑證之簽發或維護，或信賴憑證者及其他人信賴該等憑證，可能產生之任何義務或潛在責任。因此，除 CA 本身為政府機關的情形外，CA <strong>應（SHALL）</strong>就各應用軟體供應商因 CA 所簽發之憑證而遭受的一切請求、損害及損失，不論其所涉訴因或法律理論為何，均應協助該應用軟體供應商進行答辯、予以賠償並使其免受損害。惟應用軟體供應商因 CA 所簽發之憑證而遭受的任何請求、損害或損失，係由該應用軟體供應商之軟體直接造成的下列情形，則不適用前述規定：一、將仍屬有效之憑證顯示為不受信賴。二、或將下列憑證顯示為受信賴：（1）已過期之憑證；或（2）已廢止之憑證（但僅限於 CA 當時已在線上提供該憑證的廢止狀態，且該應用軟體未檢查其狀態或忽略其所指示之廢止狀態的情形）。</p></div> </section>
 <section id="sec-9-10" data-anchor-target="" class="full-text-section"> <h3 id="910-term-and-termination" class="font-serif-tc text-slate-900 leading-tight scroll-mt-20 text-xl sm:text-2xl font-bold mt-12">  9.10 <span>本文件之有效期與終止</span>  <a href="#910-term-and-termination" class="ml-2 inline-flex align-middle text-bs-secondary hover:text-bs-primary transition" aria-label="9.10 本節錨點連結" title="本節錨點連結"> <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"> <path d="M4.715 6.542 3.343 7.914a3 3 0 1 0 4.243 4.243l1.828-1.829A3 3 0 0 0 8.586 5.5L8 6.086a1 1 0 0 0-.154.199 2 2 0 0 1 .861 3.337L6.88 11.45a2 2 0 1 1-2.83-2.83l.793-.792a4 4 0 0 1-.128-1.287z"></path> <path d="M6.586 4.672A3 3 0 0 0 7.414 9.5l.775-.776a2 2 0 0 1-.896-3.346L9.12 3.55a2 2 0 1 1 2.83 2.83l-.793.792c.112.42.155.855.128 1.287l1.372-1.372a3 3 0 1 0-4.243-4.243z"></path> </svg> </a> <span class="ml-2 inline-flex items-center align-middle text-xs font-normal"> <a href="https://cabforum.org/working-groups/server/baseline-requirements/requirements/#910-term-and-termination" target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded border border-slate-300 px-1.5 py-0.5 text-slate-600 opacity-60 transition hover:opacity-100 hover:border-bs-primary hover:text-bs-secondary" aria-label="9.10 cabforum.org 原文" title="cabforum.org 原文">
 原文 ↗
 </a> </span> </h3> <div class="clause-body"></div> </section>
@@ -9435,7 +9435,7 @@ CA <strong>不得（SHALL NOT）</strong>使用其他演算法（例如 <code>id
 
     <footer class="export-foot">
       <p>⚠️ 本文件為非官方繁體中文翻譯，發生爭議時以原文內容為準。翻譯內容不構成法律意見。</p>
-      <p>本檔案由「<a href="https://tls.brdesk.tw" target="_blank" rel="noopener noreferrer">BR 翻譯小站</a>」於 2026-12-04 產出，僅含英文原文的翻譯內容。即時翻譯、後續修訂與其他內容，請以「<a href="https://tls.brdesk.tw" target="_blank" rel="noopener noreferrer">BR 翻譯小站</a>」網站為準。</p>
+      <p>本檔案由「<a href="https://tls.brdesk.tw" target="_blank" rel="noopener noreferrer">BR 翻譯小站</a>」於 2026-12-05 產出，僅含英文原文的翻譯內容。即時翻譯、後續修訂與其他內容，請以「<a href="https://tls.brdesk.tw" target="_blank" rel="noopener noreferrer">BR 翻譯小站</a>」網站為準。</p>
     </footer>
   </div>
 </div>
