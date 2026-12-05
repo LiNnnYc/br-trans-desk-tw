@@ -98,7 +98,7 @@
 
 ### 1.1 概要
 
-本文件描述了一套整合技術、協定、身分查核（identity-proofing）、生命週期管理（lifecycle management）以及稽核要求（auditing requirements）之規範，這些要素皆為簽發（issuance）與管理公開信賴 TLS 伺服器憑證（Publicly-Trusted TLS Server Certificates）所必要（但非充分）之條件；憑證（Certificates）之所以受到信賴，是由於其對應之根憑證（Root Certificate）已內建於廣泛使用的應用軟體（application software）中。除非作為信賴憑證者（Relying Party）的應用軟體供應商（Application Software Suppliers）採納並強制執行本文件要求規定，否則這些要求對於憑證機構（Certification Authority，CA）並不具強制性。
+本文件描述了一套整合技術、協定、身分查核（identity-proofing）、生命週期管理（lifecycle management）以及稽核要求（auditing requirements）之規範，這些要素皆為簽發（issuance）與管理公開信賴 TLS 伺服器憑證（Publicly-Trusted TLS Server Certificates）所必要（但非充分）之條件；憑證（Certificates）之所以受到信賴，是由於其對應之根憑證（Root Certificate）已內建於廣泛使用的應用軟體（application software）中。除非作為信賴憑證者（Relying Party）的應用軟體供應商（Application Software Suppliers）採納並強制執行《基本要求》規定，否則這些要求對於憑證機構（Certification Authority，CA）並不具強制性。
 
 **讀者須知（Notice to Readers）**
 
@@ -595,7 +595,7 @@ CA/Browser Forum《網路與憑證系統安全要求》（Network and Certificat
 
 **所要求的網站內容（Required Website Content）**：指隨機值或請求符記其中之一，連同由憑證機構指定，用以識別用戶唯一性之額外資訊。
 
-**Requirements**：指本文件所載之《基本要求》（Baseline Requirements）；下文視語境以「本文件」（指文件本體）或「本文件要求規定」（指其規範內容）稱之。
+**Requirements**：指本文件所載之《基本要求》（Baseline Requirements）；下文視語境以「《基本要求》」（指文件本體）或「《基本要求》規定」（指其規範內容）稱之。
 
 **保留 IP 位址（Reserved IP Address）**：下列 IANA 登錄表所列位址區塊（Address Block）中之任一 IPv4 或 IPv6 位址：
 
@@ -1628,7 +1628,7 @@ CA **得（MAY）**在任何其他時間檢查 CAA 紀錄。
 
 若 CA 處理 CAA 紀錄完成後要簽發憑證，**應（MUST）**在 CAA 紀錄的 TTL（Time to Live）設定值或 8 小時內（以時間較長者為準）簽發憑證。
 
-RFC 8659 要求 CA「除非 CA 判定下列任一情況成立，否則**不得（MUST NOT）**簽發憑證（1）憑證申請符合適用的 CAA 資源記錄集（CAA Resource Record Set，CAA RRset）；或（2）適用相關憑證政策（CP）或憑證實務作業基準（CPS）所規定之例外情況。」。對於依據本《基本要求》規定所簽發之憑證，CA **不得（MUST NOT）**援用其 CP 或 CPS 所規定之任何例外情況，除非該例外情況為以下情形之一：
+RFC 8659 要求 CA「除非 CA 判定下列任一情況成立，否則**不得（MUST NOT）**簽發憑證（1）憑證申請符合適用的 CAA 資源記錄集（CAA Resource Record Set，CAA RRset）；或（2）適用相關憑證政策（CP）或憑證實務作業基準（CPS）所規定之例外情況。」。對於依據《基本要求》規定所簽發之憑證，CA **不得（MUST NOT）**援用其 CP 或 CPS 所規定之任何例外情況，除非該例外情況為以下情形之一：
 
 - 已產生憑證透明度預簽憑證（Certificate Transparency Precertificate，參見[第 7.1.2.9 節](#7129-precertificate-profile)）、且該預簽憑證登錄於至少兩個公開記錄系統，以及在簽發預簽憑證時已完成 CAA 檢查之憑證，無須再次執行 CAA 檢查。
 
@@ -2990,7 +2990,7 @@ CA **應（SHALL）**依《基本要求》所規定之剖繪（profile）簽發�
 
 #### 7.1.2 憑證內容與擴充欄位
 
-若憑證機構（Certification Authority，CA）聲明其遵循本《基本要求》規定，則其所簽發之所有憑證**應（MUST）**遵循下列其中一種憑證剖繪（Certificate Profiles）；該等憑證剖繪引用 [RFC 5280](https://datatracker.ietf.org/doc/html/rfc5280) 之相關規定，並以其為基礎衍生。除非另有明確說明，除本文件所規定之規範性要求外，[RFC 5280](https://datatracker.ietf.org/doc/html/rfc5280) 所定之所有規範性要求亦適用。CA **宜（SHOULD）**參閱 [RFC 5280 附錄 B](https://datatracker.ietf.org/doc/html/rfc5280#appendix-B)，以瞭解其他應注意事項。
+若憑證機構（Certification Authority，CA）聲明其遵循《基本要求》規定，則其所簽發之所有憑證**應（MUST）**遵循下列其中一種憑證剖繪（Certificate Profiles）；該等憑證剖繪引用 [RFC 5280](https://datatracker.ietf.org/doc/html/rfc5280) 之相關規定，並以其為基礎衍生。除非另有明確說明，除本文件所規定之規範性要求外，[RFC 5280](https://datatracker.ietf.org/doc/html/rfc5280) 所定之所有規範性要求亦適用。CA **宜（SHOULD）**參閱 [RFC 5280 附錄 B](https://datatracker.ietf.org/doc/html/rfc5280#appendix-B)，以瞭解其他應注意事項。
 
 - 憑證機構（CA）憑證
   - [第 7.1.2.1 節](#7121-root-ca-certificate-profile)－根憑證機構（Root CA）憑證剖繪
@@ -3077,7 +3077,7 @@ CA **應（SHALL）**依《基本要求》所規定之剖繪（profile）簽發�
 
 當簽發之 CA 憑證與一張或多張現有 CA 憑證（無論為根憑證機構（Root CA）憑證或下屬憑證機構（Subordinate CA）憑證）具有相同之主體名稱（Subject Name）及主體公開金鑰資訊（Subject Public Key Information）時，**得（MAY）**使用本憑證剖繪。
 
-於簽發交互認證之下屬憑證機構（Cross-Certified Subordinate CA）憑證前，簽發憑證機構（Issuing CA）**應（MUST）**確認一張或多張既有 CA 憑證受本《基本要求》規範，且於簽發時係遵循當時有效版本之《基本要求》所簽發。
+於簽發交互認證之下屬憑證機構（Cross-Certified Subordinate CA）憑證前，簽發憑證機構（Issuing CA）**應（MUST）**確認一張或多張既有 CA 憑證受《基本要求》規範，且於簽發時係遵循當時有效版本之《基本要求》所簽發。
 
 | **欄位** | **說明** |
 | ---- | ------ |
@@ -3941,7 +3941,7 @@ OCSP 回應伺服器憑證**不得（MUST NOT）**為 CA 憑證。簽發憑證�
 
 預簽憑證一經簽章，信賴憑證者可將其視為 CA 對其簽發相對應有效憑證之意圖所做出的具有約束力之承諾，或更常見的是，視為相對應有效憑證已存在。有效憑證是否與預簽憑證相對應，是依據經 [RFC 6962 第 3.2 節](https://datatracker.ietf.org/doc/html/rfc6962#section-3.2) 所定義之流程轉換後的 `tbsCertificate` 內容值判定。
 
-本剖繪描述將憑證轉換為預簽憑證時，所允許之轉換。CA **不得（MUST NOT）**簽發預簽憑證，除非其願意簽發相對應有效憑證，無論其是否已簽發該相對應有效憑證。同樣地，CA **不得（MUST NOT）**簽發預簽憑證，除非相對應有效憑證遵循本《基本要求》規定，無論 CA 是否簽章該相對應有效憑證。
+本剖繪描述將憑證轉換為預簽憑證時，所允許之轉換。CA **不得（MUST NOT）**簽發預簽憑證，除非其願意簽發相對應有效憑證，無論其是否已簽發該相對應有效憑證。同樣地，CA **不得（MUST NOT）**簽發預簽憑證，除非相對應有效憑證遵循《基本要求》規定，無論 CA 是否簽章該相對應有效憑證。
 
 預簽憑證可直接由簽發憑證機構（Issuing CA）簽發；若預簽憑證是於 2026-03-15 之前簽發，亦可由[第 7.1.2.4 節](#7124-technically-constrained-precertificate-signing-ca-certificate-profile)所定義的受技術約束之預簽憑證簽章憑證機構（Signing CA）簽發。若預簽憑證是由預簽憑證簽章憑證機構簽發，則除預簽憑證 poison 擴充欄位及已簽章憑證時間戳記清單（SCT 清單）擴充欄位外，預簽憑證之 issuer 欄位及 `authorityKeyIdentifier` 擴充欄位（若存在）亦可與有效憑證不同，如下所述。
 
@@ -4033,7 +4033,7 @@ OCSP 回應伺服器憑證**不得（MUST NOT）**為 CA 憑證。簽發憑證�
 | `authorityCertIssuer` | **不得（MUST NOT）**存在 |
 | `authorityCertSerialNumber` | **不得（MUST NOT）**存在 |
 
-**注意**：[RFC 6962](https://datatracker.ietf.org/doc/html/rfc6962) 描述如何轉換預簽憑證中的 `authorityKeyIdentifier`，使其包含預簽憑證簽章憑證機構的 `authorityKeyIdentifier` 擴充欄位值（即反映實際簽發者憑證的 `keyIdentifier`），從而使其在客戶端驗證時與相對應有效憑證相符。本《基本要求》**建議（RECOMMENDED）**由預簽憑證簽章憑證機構簽發之預簽憑證，其 `authorityKeyIdentifier` 使用該簽章憑證機構之 `authorityKeyIdentifier` 擴充欄位中的 `keyIdentifier`，以確保憑證鏈中所有憑證之 `subjectKeyIdentifier` 與 `authorityKeyIdentifier` 具有一致性。雖然 [RFC 5280](https://datatracker.ietf.org/doc/html/rfc5280) 並未嚴格要求此種一致性，但已有若干客戶端實作會對憑證強制執行此種一致性檢查，而採用上述作法可避免因憑證透明度記錄系統（Certificate Transparency Log）錯誤實作此類檢查而產生的風險。
+**注意**：[RFC 6962](https://datatracker.ietf.org/doc/html/rfc6962) 描述如何轉換預簽憑證中的 `authorityKeyIdentifier`，使其包含預簽憑證簽章憑證機構的 `authorityKeyIdentifier` 擴充欄位值（即反映實際簽發者憑證的 `keyIdentifier`），從而使其在客戶端驗證時與相對應有效憑證相符。《基本要求》**建議（RECOMMENDED）**由預簽憑證簽章憑證機構簽發之預簽憑證，其 `authorityKeyIdentifier` 使用該簽章憑證機構之 `authorityKeyIdentifier` 擴充欄位中的 `keyIdentifier`，以確保憑證鏈中所有憑證之 `subjectKeyIdentifier` 與 `authorityKeyIdentifier` 具有一致性。雖然 [RFC 5280](https://datatracker.ietf.org/doc/html/rfc5280) 並未嚴格要求此種一致性，但已有若干客戶端實作會對憑證強制執行此種一致性檢查，而採用上述作法可避免因憑證透明度記錄系統（Certificate Transparency Log）錯誤實作此類檢查而產生的風險。
 
 <a id="71210-common-ca-fields"></a>
 
@@ -4435,7 +4435,7 @@ CA **應（SHALL）**根據所使用之簽章金鑰選用適當的簽章演算�
 
 ##### 7.1.4.1 名稱編碼（Name Encoding）
 
-下列規定適用於[第 7.1.2 節](#712-certificate-content-and-extensions)所列之所有憑證。具體而言，包括[第 7.1.2.3 節](#7123-technically-constrained-non-tls-subordinate-ca-certificate-profile)所定義之「受技術約束之非 TLS 下屬憑證機構憑證（Technically Constrained Non-TLS Subordinate CA Certificates）」，但不包括由此類 CA 憑證所簽發之憑證，因該等憑證不屬於本《基本要求》之適用範圍。
+下列規定適用於[第 7.1.2 節](#712-certificate-content-and-extensions)所列之所有憑證。具體而言，包括[第 7.1.2.3 節](#7123-technically-constrained-non-tls-subordinate-ca-certificate-profile)所定義之「受技術約束之非 TLS 下屬憑證機構憑證（Technically Constrained Non-TLS Subordinate CA Certificates）」，但不包括由此類 CA 憑證所簽發之憑證，因該等憑證不屬於《基本要求》之適用範圍。
 
 針對每一條有效的憑證路徑（Certification Path，定義見 [RFC 5280 第 6 節](https://datatracker.ietf.org/doc/html/rfc5280#section-6)）：
 
@@ -4556,7 +4556,7 @@ CA **應（SHALL）**根據所使用之簽章金鑰選用適當的簽章演算�
 
 於 2024-03-15 之前，憑證機構（Certification Authority，CA）**應（SHALL）**依《基本要求》指定之剖繪，或依《公開信賴憑證簽發與管理之基本要求》（Baseline Requirements for the Issuance and Management of Publicly-Trusted Certificates）第 1.8.7 版指定之剖繪簽發憑證廢止清冊（Certificate Revocation List，CRL）。自 2024-03-15 起，CA **應（SHALL）**依《基本要求》指定之剖繪簽發 CRL。
 
-若 CA 聲明其遵循本《基本要求》規定，則其所簽發之所有 CRL **應（MUST）**遵循下列 CRL 剖繪；該剖繪引用 [RFC 5280](https://datatracker.ietf.org/doc/html/rfc5280) 之相關規定，並以其為基礎衍生。除非另有明確說明，除本文件所規定之規範性要求外，[RFC 5280](https://datatracker.ietf.org/doc/html/rfc5280) 所定之所有規範性要求亦適用。CA **宜（SHOULD）**參閱 [RFC 5280 附錄 B](https://datatracker.ietf.org/doc/html/rfc5280#appendix-B)，以瞭解其他應注意事項。
+若 CA 聲明其遵循《基本要求》規定，則其所簽發之所有 CRL **應（MUST）**遵循下列 CRL 剖繪；該剖繪引用 [RFC 5280](https://datatracker.ietf.org/doc/html/rfc5280) 之相關規定，並以其為基礎衍生。除非另有明確說明，除本文件所規定之規範性要求外，[RFC 5280](https://datatracker.ietf.org/doc/html/rfc5280) 所定之所有規範性要求亦適用。CA **宜（SHOULD）**參閱 [RFC 5280 附錄 B](https://datatracker.ietf.org/doc/html/rfc5280#appendix-B)，以瞭解其他應注意事項。
 
 「完整 CRL（full and complete CRL）」係指其涵蓋範圍包含 CA 所簽發之所有憑證的 CRL。
 
@@ -4625,7 +4625,7 @@ CA **不得（MUST NOT）**簽發間接 CRL（indirect CRL）（即 CRL 簽發�
 | unspecified | 0 | 以省略 reasonCode 表示。若 CRL 條目對應之憑證在技術上不具備執行憑證簽發的能力，則**應（MUST）**省略 reasonCode，除非該 CRL 條目對應的是受《基本要求》規範，且於 2023-07-15 之前遭廢止的用戶憑證。|
 | keyCompromise | 1 | 表示已知或疑似用戶的私密金鑰已遭破解（compromised）。|
 | affiliationChanged | 3 | 表示憑證中的主體名稱（Subject's name）或其他主體識別資訊（Subject Identity Information）已變更，但無理由懷疑該憑證的私密金鑰已遭破解。|
-| superseded | 4 | 表示憑證因下列原因而被取代：用戶已申請新憑證；CA 有合理證據認為，憑證中任一完全吻合網域名稱（FQDN）或 IP 位址的網域授權或控管權驗證不應再受信賴；或 CA 基於符合規範原因而廢止該憑證，例如憑證不遵循本《基本要求》或 CA 的憑證政策（CP）或憑證實務作業基準（CPS）之規定。|
+| superseded | 4 | 表示憑證因下列原因而被取代：用戶已申請新憑證；CA 有合理證據認為，憑證中任一完全吻合網域名稱（FQDN）或 IP 位址的網域授權或控管權驗證不應再受信賴；或 CA 基於符合規範原因而廢止該憑證，例如憑證不遵循《基本要求》或 CA 的憑證政策（CP）或憑證實務作業基準（CPS）之規定。|
 | cessationOfOperation | 5 | 表示使用該憑證的網站於憑證有效期屆滿前停止運作，或用戶於憑證有效期屆滿前不再擁有或控管該憑證中的網域名稱（Domain Name）。|
 | certificateHold | 6 | 若 CRL 條目所對應的是下列任一憑證，則**不得（MUST NOT）**包含 `certificateHold`：（1）受《基本要求》規範之憑證；或（2）不受《基本要求》規範，且符合下列任一情形之憑證：（A）於 2020-09-30 當日或之後簽發；或（B）其 `notBefore` 為 2020-09-30 當日或之後。|
 | privilegeWithdrawn | 9 | 表示用戶方發生違規情形，但未導致金鑰遭破解（`keyCompromise`），例如憑證用戶在憑證申請（Certificate Request）中提供誤導性資訊，或未履行用戶協議（Subscriber Agreement）或使用條款（Terms of Use）所定之重大義務。|
@@ -4965,7 +4965,7 @@ CA **應（SHALL）**建立程序，確保每份用戶協議或使用條款均�
 
 7. **回應**：負有義務在指定期限內，回應 CA 就金鑰遭破解或憑證遭誤用的相關指示；
 
-8. **確認及接受**：確認並接受，若申請者違反用戶協議或使用條款之約定，或 CA 的憑證政策（CP）、憑證實務作業基準（CPS）或本《基本要求》之規定須廢止憑證，CA 有權立即廢止該憑證。
+8. **確認及接受**：確認並接受，若申請者違反用戶協議或使用條款之約定，或 CA 的憑證政策（CP）、憑證實務作業基準（CPS）或《基本要求》之規定須廢止憑證，CA 有權立即廢止該憑證。
 
 <a id="964-relying-party-representations-and-warranties"></a>
 

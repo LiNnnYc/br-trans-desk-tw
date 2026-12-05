@@ -145,7 +145,7 @@
 原文 ↗
 </a> </span> </h3> <div class="clause-body">
 
-<p>本文件描述了一套整合技術、協定、身分查核（identity-proofing）、生命週期管理（lifecycle management）以及稽核要求（auditing requirements）之規範，這些要素皆為簽發（issuance）與管理公開信賴 TLS 伺服器憑證（Publicly-Trusted TLS Server Certificates）所必要（但非充分）之條件；憑證（Certificates）之所以受到信賴，是由於其對應之根憑證（Root Certificate）已內建於廣泛使用的應用軟體（application software）中。除非作為信賴憑證者（Relying Party）的應用軟體供應商（Application Software Suppliers）採納並強制執行本文件要求規定，否則這些要求對於憑證機構（Certification Authority，CA）並不具強制性。</p>
+<p>本文件描述了一套整合技術、協定、身分查核（identity-proofing）、生命週期管理（lifecycle management）以及稽核要求（auditing requirements）之規範，這些要素皆為簽發（issuance）與管理公開信賴 TLS 伺服器憑證（Publicly-Trusted TLS Server Certificates）所必要（但非充分）之條件；憑證（Certificates）之所以受到信賴，是由於其對應之根憑證（Root Certificate）已內建於廣泛使用的應用軟體（application software）中。除非作為信賴憑證者（Relying Party）的應用軟體供應商（Application Software Suppliers）採納並強制執行《基本要求》規定，否則這些要求對於憑證機構（Certification Authority，CA）並不具強制性。</p>
 
 <p><strong>讀者須知（Notice to Readers）</strong></p>
 <p>公開信賴 TLS 伺服器憑證簽發與管理之憑證政策（Certificate Policy，CP）描述憑證機構（Certification Authority，CA）簽發公開信賴 TLS 伺服器憑證所應符合之要求的一部分內容。本文件具有兩個目的：明定《基本要求》（Baseline Requirements）內容以及針對 CA 在其憑證實務作業基準（Certification Practice Statement，CPS）中宜包含的內容提供指引與要求。除非另有明確說明，否則《基本要求》的規定僅適用於 2012-07-01（《基本要求》的原始生效日（effective date））或之後發生的相關事件。</p>
@@ -1480,7 +1480,7 @@
 
 <p><strong>所要求的網站內容（Required Website Content）</strong>：指隨機值或請求符記其中之一，連同由憑證機構指定，用以識別用戶唯一性之額外資訊。</p>
 
-<p><strong>Requirements</strong>：指本文件所載之《基本要求》（Baseline Requirements）；下文視語境以「本文件」（指文件本體）或「本文件要求規定」（指其規範內容）稱之。</p>
+<p><strong>Requirements</strong>：指本文件所載之《基本要求》（Baseline Requirements）；下文視語境以「《基本要求》」（指文件本體）或「《基本要求》規定」（指其規範內容）稱之。</p>
 
 <p><strong>保留 IP 位址（Reserved IP Address）</strong>：下列 IANA 登錄表所列位址區塊（Address Block）中之任一 IPv4 或 IPv6 位址：</p>
 <p><a href="https://www.iana.org/assignments/iana-ipv4-special-registry/iana-ipv4-special-registry.xhtml">https://www.iana.org/assignments/iana-ipv4-special-registry/iana-ipv4-special-registry.xhtml</a></p>
@@ -2820,7 +2820,7 @@
 
 <p>若 CA 處理 CAA 紀錄完成後要簽發憑證，<strong>應（MUST）</strong>在 CAA 紀錄的 TTL（Time to Live）設定值或 8 小時內（以時間較長者為準）簽發憑證。</p>
 
-<p>RFC 8659 要求 CA「除非 CA 判定下列任一情況成立，否則<strong>不得（MUST NOT）</strong>簽發憑證（1）憑證申請符合適用的 CAA 資源記錄集（CAA Resource Record Set，CAA RRset）；或（2）適用相關憑證政策（CP）或憑證實務作業基準（CPS）所規定之例外情況。」。對於依據本《基本要求》規定所簽發之憑證，CA <strong>不得（MUST NOT）</strong>援用其 CP 或 CPS 所規定之任何例外情況，除非該例外情況為以下情形之一：</p>
+<p>RFC 8659 要求 CA「除非 CA 判定下列任一情況成立，否則<strong>不得（MUST NOT）</strong>簽發憑證（1）憑證申請符合適用的 CAA 資源記錄集（CAA Resource Record Set，CAA RRset）；或（2）適用相關憑證政策（CP）或憑證實務作業基準（CPS）所規定之例外情況。」。對於依據《基本要求》規定所簽發之憑證，CA <strong>不得（MUST NOT）</strong>援用其 CP 或 CPS 所規定之任何例外情況，除非該例外情況為以下情形之一：</p>
 
 <ul>
 <li>已產生憑證透明度預簽憑證（Certificate Transparency Precertificate，參見<a href="#7129-precertificate-profile">第 7.1.2.9 節</a>）、且該預簽憑證登錄於至少兩個公開記錄系統，以及在簽發預簽憑證時已完成 CAA 檢查之憑證，無須再次執行 CAA 檢查。</li>
@@ -4373,7 +4373,7 @@
 原文 ↗
 </a> </span> </h4> <div class="clause-body">
 
-<p>若憑證機構（Certification Authority，CA）聲明其遵循本《基本要求》規定，則其所簽發之所有憑證<strong>應（MUST）</strong>遵循下列其中一種憑證剖繪（Certificate Profiles）；該等憑證剖繪引用 <a href="https://datatracker.ietf.org/doc/html/rfc5280">RFC 5280</a> 之相關規定，並以其為基礎衍生。除非另有明確說明，除本文件所規定之規範性要求外，<a href="https://datatracker.ietf.org/doc/html/rfc5280">RFC 5280</a> 所定之所有規範性要求亦適用。CA <strong>宜（SHOULD）</strong>參閱 <a href="https://datatracker.ietf.org/doc/html/rfc5280#appendix-B">RFC 5280 附錄 B</a>，以瞭解其他應注意事項。</p>
+<p>若憑證機構（Certification Authority，CA）聲明其遵循《基本要求》規定，則其所簽發之所有憑證<strong>應（MUST）</strong>遵循下列其中一種憑證剖繪（Certificate Profiles）；該等憑證剖繪引用 <a href="https://datatracker.ietf.org/doc/html/rfc5280">RFC 5280</a> 之相關規定，並以其為基礎衍生。除非另有明確說明，除本文件所規定之規範性要求外，<a href="https://datatracker.ietf.org/doc/html/rfc5280">RFC 5280</a> 所定之所有規範性要求亦適用。CA <strong>宜（SHOULD）</strong>參閱 <a href="https://datatracker.ietf.org/doc/html/rfc5280#appendix-B">RFC 5280 附錄 B</a>，以瞭解其他應注意事項。</p>
 
 <ul>
 <li>憑證機構（CA）憑證
@@ -4613,7 +4613,7 @@
 
 <p>當簽發之 CA 憑證與一張或多張現有 CA 憑證（無論為根憑證機構（Root CA）憑證或下屬憑證機構（Subordinate CA）憑證）具有相同之主體名稱（Subject Name）及主體公開金鑰資訊（Subject Public Key Information）時，<strong>得（MAY）</strong>使用本憑證剖繪。</p>
 
-<p>於簽發交互認證之下屬憑證機構（Cross-Certified Subordinate CA）憑證前，簽發憑證機構（Issuing CA）<strong>應（MUST）</strong>確認一張或多張既有 CA 憑證受本《基本要求》規範，且於簽發時係遵循當時有效版本之《基本要求》所簽發。</p>
+<p>於簽發交互認證之下屬憑證機構（Cross-Certified Subordinate CA）憑證前，簽發憑證機構（Issuing CA）<strong>應（MUST）</strong>確認一張或多張既有 CA 憑證受《基本要求》規範，且於簽發時係遵循當時有效版本之《基本要求》所簽發。</p>
 
 <div class="table-wrap">
 
@@ -7310,7 +7310,7 @@
 
 <p>預簽憑證一經簽章，信賴憑證者可將其視為 CA 對其簽發相對應有效憑證之意圖所做出的具有約束力之承諾，或更常見的是，視為相對應有效憑證已存在。有效憑證是否與預簽憑證相對應，是依據經 <a href="https://datatracker.ietf.org/doc/html/rfc6962#section-3.2">RFC 6962 第 3.2 節</a> 所定義之流程轉換後的 <code>tbsCertificate</code> 內容值判定。</p>
 
-<p>本剖繪描述將憑證轉換為預簽憑證時，所允許之轉換。CA <strong>不得（MUST NOT）</strong>簽發預簽憑證，除非其願意簽發相對應有效憑證，無論其是否已簽發該相對應有效憑證。同樣地，CA <strong>不得（MUST NOT）</strong>簽發預簽憑證，除非相對應有效憑證遵循本《基本要求》規定，無論 CA 是否簽章該相對應有效憑證。</p>
+<p>本剖繪描述將憑證轉換為預簽憑證時，所允許之轉換。CA <strong>不得（MUST NOT）</strong>簽發預簽憑證，除非其願意簽發相對應有效憑證，無論其是否已簽發該相對應有效憑證。同樣地，CA <strong>不得（MUST NOT）</strong>簽發預簽憑證，除非相對應有效憑證遵循《基本要求》規定，無論 CA 是否簽章該相對應有效憑證。</p>
 
 <p>預簽憑證可直接由簽發憑證機構（Issuing CA）簽發；若預簽憑證是於 2026-03-15 之前簽發，亦可由<a href="#7124-technically-constrained-precertificate-signing-ca-certificate-profile">第 7.1.2.4 節</a>所定義的受技術約束之預簽憑證簽章憑證機構（Signing CA）簽發。若預簽憑證是由預簽憑證簽章憑證機構簽發，則除預簽憑證 poison 擴充欄位及已簽章憑證時間戳記清單（SCT 清單）擴充欄位外，預簽憑證之 issuer 欄位及 <code>authorityKeyIdentifier</code> 擴充欄位（若存在）亦可與有效憑證不同，如下所述。</p>
 
@@ -7564,7 +7564,7 @@
 
 <table><thead><tr><th class="col-shrink"><strong>欄位</strong></th><th><strong>說明</strong></th></tr></thead><tbody><tr><td class="nowrap col-shrink"><code>keyIdentifier</code></td><td><strong>應（MUST）</strong>存在。<strong>應（MUST）</strong>與<a href="#7124-technically-constrained-precertificate-signing-ca-certificate-profile">預簽憑證簽章憑證機構憑證</a>之 <code>subjectKeyIdentifier</code> 欄位完全相同</td></tr><tr><td class="nowrap col-shrink"><code>authorityCertIssuer</code></td><td><strong>不得（MUST NOT）</strong>存在</td></tr><tr><td class="nowrap col-shrink"><code>authorityCertSerialNumber</code></td><td><strong>不得（MUST NOT）</strong>存在</td></tr></tbody></table></div>
 
-<p><strong>注意</strong>：<a href="https://datatracker.ietf.org/doc/html/rfc6962">RFC 6962</a> 描述如何轉換預簽憑證中的 <code>authorityKeyIdentifier</code>，使其包含預簽憑證簽章憑證機構的 <code>authorityKeyIdentifier</code> 擴充欄位值（即反映實際簽發者憑證的 <code>keyIdentifier</code>），從而使其在客戶端驗證時與相對應有效憑證相符。本《基本要求》<strong>建議（RECOMMENDED）</strong>由預簽憑證簽章憑證機構簽發之預簽憑證，其 <code>authorityKeyIdentifier</code> 使用該簽章憑證機構之 <code>authorityKeyIdentifier</code> 擴充欄位中的 <code>keyIdentifier</code>，以確保憑證鏈中所有憑證之 <code>subjectKeyIdentifier</code> 與 <code>authorityKeyIdentifier</code> 具有一致性。雖然 <a href="https://datatracker.ietf.org/doc/html/rfc5280">RFC 5280</a> 並未嚴格要求此種一致性，但已有若干客戶端實作會對憑證強制執行此種一致性檢查，而採用上述作法可避免因憑證透明度記錄系統（Certificate Transparency Log）錯誤實作此類檢查而產生的風險。</p></div> </section>
+<p><strong>注意</strong>：<a href="https://datatracker.ietf.org/doc/html/rfc6962">RFC 6962</a> 描述如何轉換預簽憑證中的 <code>authorityKeyIdentifier</code>，使其包含預簽憑證簽章憑證機構的 <code>authorityKeyIdentifier</code> 擴充欄位值（即反映實際簽發者憑證的 <code>keyIdentifier</code>），從而使其在客戶端驗證時與相對應有效憑證相符。《基本要求》<strong>建議（RECOMMENDED）</strong>由預簽憑證簽章憑證機構簽發之預簽憑證，其 <code>authorityKeyIdentifier</code> 使用該簽章憑證機構之 <code>authorityKeyIdentifier</code> 擴充欄位中的 <code>keyIdentifier</code>，以確保憑證鏈中所有憑證之 <code>subjectKeyIdentifier</code> 與 <code>authorityKeyIdentifier</code> 具有一致性。雖然 <a href="https://datatracker.ietf.org/doc/html/rfc5280">RFC 5280</a> 並未嚴格要求此種一致性，但已有若干客戶端實作會對憑證強制執行此種一致性檢查，而採用上述作法可避免因憑證透明度記錄系統（Certificate Transparency Log）錯誤實作此類檢查而產生的風險。</p></div> </section>
 <section id="sec-7-1-2-10" class="full-text-section"> <h5 id="71210-common-ca-fields" class="font-serif-tc text-slate-900 leading-tight scroll-mt-20 text-base sm:text-lg font-semibold mt-8">  7.1.2.10 <span>憑證機構（CA）共通欄位</span>  <a href="#71210-common-ca-fields" class="ml-2 inline-flex align-middle text-bs-secondary hover:text-bs-primary transition" aria-label="7.1.2.10 本節錨點連結" title="本節錨點連結"> <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"> <path d="M4.715 6.542 3.343 7.914a3 3 0 1 0 4.243 4.243l1.828-1.829A3 3 0 0 0 8.586 5.5L8 6.086a1 1 0 0 0-.154.199 2 2 0 0 1 .861 3.337L6.88 11.45a2 2 0 1 1-2.83-2.83l.793-.792a4 4 0 0 1-.128-1.287z"></path> <path d="M6.586 4.672A3 3 0 0 0 7.414 9.5l.775-.776a2 2 0 0 1-.896-3.346L9.12 3.55a2 2 0 1 1 2.83 2.83l-.793.792c.112.42.155.855.128 1.287l1.372-1.372a3 3 0 1 0-4.243-4.243z"></path> </svg> </a> <span class="ml-2 inline-flex items-center align-middle text-xs font-normal"> <a href="https://cabforum.org/working-groups/server/baseline-requirements/requirements/#71210-common-ca-fields" target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded border border-slate-300 px-1.5 py-0.5 text-slate-600 opacity-60 transition hover:opacity-100 hover:border-bs-primary hover:text-bs-secondary" aria-label="7.1.2.10 cabforum.org 原文" title="cabforum.org 原文">
 原文 ↗
 </a> </span> </h5> <div class="clause-body">
@@ -8390,7 +8390,7 @@ CA <strong>不得（SHALL NOT）</strong>使用其他演算法（例如 <code>id
 原文 ↗
 </a> </span> </h5> <div class="clause-body">
 
-<p>下列規定適用於<a href="#712-certificate-content-and-extensions">第 7.1.2 節</a>所列之所有憑證。具體而言，包括<a href="#7123-technically-constrained-non-tls-subordinate-ca-certificate-profile">第 7.1.2.3 節</a>所定義之「受技術約束之非 TLS 下屬憑證機構憑證（Technically Constrained Non-TLS Subordinate CA Certificates）」，但不包括由此類 CA 憑證所簽發之憑證，因該等憑證不屬於本《基本要求》之適用範圍。</p>
+<p>下列規定適用於<a href="#712-certificate-content-and-extensions">第 7.1.2 節</a>所列之所有憑證。具體而言，包括<a href="#7123-technically-constrained-non-tls-subordinate-ca-certificate-profile">第 7.1.2.3 節</a>所定義之「受技術約束之非 TLS 下屬憑證機構憑證（Technically Constrained Non-TLS Subordinate CA Certificates）」，但不包括由此類 CA 憑證所簽發之憑證，因該等憑證不屬於《基本要求》之適用範圍。</p>
 
 <p>針對每一條有效的憑證路徑（Certification Path，定義見 <a href="https://datatracker.ietf.org/doc/html/rfc5280#section-6">RFC 5280 第 6 節</a>）：</p>
 <ul>
@@ -8628,7 +8628,7 @@ CA <strong>不得（SHALL NOT）</strong>使用其他演算法（例如 <code>id
 
 <p>於 2024-03-15 之前，憑證機構（Certification Authority，CA）<strong>應（SHALL）</strong>依《基本要求》指定之剖繪，或依《公開信賴憑證簽發與管理之基本要求》（Baseline Requirements for the Issuance and Management of Publicly-Trusted Certificates）第 1.8.7 版指定之剖繪簽發憑證廢止清冊（Certificate Revocation List，CRL）。自 2024-03-15 起，CA <strong>應（SHALL）</strong>依《基本要求》指定之剖繪簽發 CRL。</p>
 
-<p>若 CA 聲明其遵循本《基本要求》規定，則其所簽發之所有 CRL <strong>應（MUST）</strong>遵循下列 CRL 剖繪；該剖繪引用 <a href="https://datatracker.ietf.org/doc/html/rfc5280">RFC 5280</a> 之相關規定，並以其為基礎衍生。除非另有明確說明，除本文件所規定之規範性要求外，<a href="https://datatracker.ietf.org/doc/html/rfc5280">RFC 5280</a> 所定之所有規範性要求亦適用。CA <strong>宜（SHOULD）</strong>參閱 <a href="https://datatracker.ietf.org/doc/html/rfc5280#appendix-B">RFC 5280 附錄 B</a>，以瞭解其他應注意事項。</p>
+<p>若 CA 聲明其遵循《基本要求》規定，則其所簽發之所有 CRL <strong>應（MUST）</strong>遵循下列 CRL 剖繪；該剖繪引用 <a href="https://datatracker.ietf.org/doc/html/rfc5280">RFC 5280</a> 之相關規定，並以其為基礎衍生。除非另有明確說明，除本文件所規定之規範性要求外，<a href="https://datatracker.ietf.org/doc/html/rfc5280">RFC 5280</a> 所定之所有規範性要求亦適用。CA <strong>宜（SHOULD）</strong>參閱 <a href="https://datatracker.ietf.org/doc/html/rfc5280#appendix-B">RFC 5280 附錄 B</a>，以瞭解其他應注意事項。</p>
 
 <p>「完整 CRL（full and complete CRL）」係指其涵蓋範圍包含 CA 所簽發之所有憑證的 CRL。</p>
 
@@ -8851,7 +8851,7 @@ CA <strong>不得（SHALL NOT）</strong>使用其他演算法（例如 <code>id
 
 
 
-<table><caption class="table-caption caption-cn">CRLReasons</caption><thead><tr><th class="col-shrink"><strong>RFC 5280 reasonCode</strong></th><th class="col-shrink"><strong>RFC 5280 reasonCode 值</strong></th><th><strong>說明</strong></th></tr></thead><tbody><tr><td class="nowrap col-shrink">unspecified</td><td class="nowrap col-shrink">0</td><td>以省略 reasonCode 表示。若 CRL 條目對應之憑證在技術上不具備執行憑證簽發的能力，則<strong>應（MUST）</strong>省略 reasonCode，除非該 CRL 條目對應的是受《基本要求》規範，且於 2023-07-15 之前遭廢止的用戶憑證。</td></tr><tr><td class="nowrap col-shrink">keyCompromise</td><td class="nowrap col-shrink">1</td><td>表示已知或疑似用戶的私密金鑰已遭破解（compromised）。</td></tr><tr><td class="nowrap col-shrink">affiliationChanged</td><td class="nowrap col-shrink">3</td><td>表示憑證中的主體名稱（Subject’s name）或其他主體識別資訊（Subject Identity Information）已變更，但無理由懷疑該憑證的私密金鑰已遭破解。</td></tr><tr><td class="nowrap col-shrink">superseded</td><td class="nowrap col-shrink">4</td><td>表示憑證因下列原因而被取代：用戶已申請新憑證；CA 有合理證據認為，憑證中任一完全吻合網域名稱（FQDN）或 IP 位址的網域授權或控管權驗證不應再受信賴；或 CA 基於符合規範原因而廢止該憑證，例如憑證不遵循本《基本要求》或 CA 的憑證政策（CP）或憑證實務作業基準（CPS）之規定。</td></tr><tr><td class="nowrap col-shrink">cessationOfOperation</td><td class="nowrap col-shrink">5</td><td>表示使用該憑證的網站於憑證有效期屆滿前停止運作，或用戶於憑證有效期屆滿前不再擁有或控管該憑證中的網域名稱（Domain Name）。</td></tr><tr><td class="nowrap col-shrink">certificateHold</td><td class="nowrap col-shrink">6</td><td>若 CRL 條目所對應的是下列任一憑證，則<strong>不得（MUST NOT）</strong>包含 <code>certificateHold</code>：（1）受《基本要求》規範之憑證；或（2）不受《基本要求》規範，且符合下列任一情形之憑證：（A）於 2020-09-30 當日或之後簽發；或（B）其 <code>notBefore</code> 為 2020-09-30 當日或之後。</td></tr><tr><td class="nowrap col-shrink">privilegeWithdrawn</td><td class="nowrap col-shrink">9</td><td>表示用戶方發生違規情形，但未導致金鑰遭破解（<code>keyCompromise</code>），例如憑證用戶在憑證申請（Certificate Request）中提供誤導性資訊，或未履行用戶協議（Subscriber Agreement）或使用條款（Terms of Use）所定之重大義務。</td></tr></tbody></table></div>
+<table><caption class="table-caption caption-cn">CRLReasons</caption><thead><tr><th class="col-shrink"><strong>RFC 5280 reasonCode</strong></th><th class="col-shrink"><strong>RFC 5280 reasonCode 值</strong></th><th><strong>說明</strong></th></tr></thead><tbody><tr><td class="nowrap col-shrink">unspecified</td><td class="nowrap col-shrink">0</td><td>以省略 reasonCode 表示。若 CRL 條目對應之憑證在技術上不具備執行憑證簽發的能力，則<strong>應（MUST）</strong>省略 reasonCode，除非該 CRL 條目對應的是受《基本要求》規範，且於 2023-07-15 之前遭廢止的用戶憑證。</td></tr><tr><td class="nowrap col-shrink">keyCompromise</td><td class="nowrap col-shrink">1</td><td>表示已知或疑似用戶的私密金鑰已遭破解（compromised）。</td></tr><tr><td class="nowrap col-shrink">affiliationChanged</td><td class="nowrap col-shrink">3</td><td>表示憑證中的主體名稱（Subject’s name）或其他主體識別資訊（Subject Identity Information）已變更，但無理由懷疑該憑證的私密金鑰已遭破解。</td></tr><tr><td class="nowrap col-shrink">superseded</td><td class="nowrap col-shrink">4</td><td>表示憑證因下列原因而被取代：用戶已申請新憑證；CA 有合理證據認為，憑證中任一完全吻合網域名稱（FQDN）或 IP 位址的網域授權或控管權驗證不應再受信賴；或 CA 基於符合規範原因而廢止該憑證，例如憑證不遵循《基本要求》或 CA 的憑證政策（CP）或憑證實務作業基準（CPS）之規定。</td></tr><tr><td class="nowrap col-shrink">cessationOfOperation</td><td class="nowrap col-shrink">5</td><td>表示使用該憑證的網站於憑證有效期屆滿前停止運作，或用戶於憑證有效期屆滿前不再擁有或控管該憑證中的網域名稱（Domain Name）。</td></tr><tr><td class="nowrap col-shrink">certificateHold</td><td class="nowrap col-shrink">6</td><td>若 CRL 條目所對應的是下列任一憑證，則<strong>不得（MUST NOT）</strong>包含 <code>certificateHold</code>：（1）受《基本要求》規範之憑證；或（2）不受《基本要求》規範，且符合下列任一情形之憑證：（A）於 2020-09-30 當日或之後簽發；或（B）其 <code>notBefore</code> 為 2020-09-30 當日或之後。</td></tr><tr><td class="nowrap col-shrink">privilegeWithdrawn</td><td class="nowrap col-shrink">9</td><td>表示用戶方發生違規情形，但未導致金鑰遭破解（<code>keyCompromise</code>），例如憑證用戶在憑證申請（Certificate Request）中提供誤導性資訊，或未履行用戶協議（Subscriber Agreement）或使用條款（Terms of Use）所定之重大義務。</td></tr></tbody></table></div>
 
 <p>用戶協議（Subscriber Agreement）或其中所參照的線上資源，<strong>應（MUST）</strong>告知用戶上述的廢止原因選項，並說明各選項應於何種情形下選用。CA 提供給用戶的工具，<strong>應（MUST）</strong>允許用戶於請求廢止其憑證時，能輕易指定上述的選項；其預設值應為不提供廢止原因（即預設值對應於 CRLReason「unspecified (0)」，因此 CRL 中不提供 reasonCode 擴充欄位）。</p>
 
@@ -9202,7 +9202,7 @@ CA <strong>不得（SHALL NOT）</strong>使用其他演算法（例如 <code>id
 <p><strong>回應</strong>：負有義務在指定期限內，回應 CA 就金鑰遭破解或憑證遭誤用的相關指示；</p>
 </li>
 <li>
-<p><strong>確認及接受</strong>：確認並接受，若申請者違反用戶協議或使用條款之約定，或 CA 的憑證政策（CP）、憑證實務作業基準（CPS）或本《基本要求》之規定須廢止憑證，CA 有權立即廢止該憑證。</p>
+<p><strong>確認及接受</strong>：確認並接受，若申請者違反用戶協議或使用條款之約定，或 CA 的憑證政策（CP）、憑證實務作業基準（CPS）或《基本要求》之規定須廢止憑證，CA 有權立即廢止該憑證。</p>
 </li>
 </ol></div> </section>
 <section id="sec-9-6-4" class="full-text-section"> <h4 id="964-relying-party-representations-and-warranties" class="font-serif-tc text-slate-900 leading-tight scroll-mt-20 text-lg sm:text-xl font-semibold mt-10">  9.6.4 <span>信賴憑證者之聲明與擔保</span>  <a href="#964-relying-party-representations-and-warranties" class="ml-2 inline-flex align-middle text-bs-secondary hover:text-bs-primary transition" aria-label="9.6.4 本節錨點連結" title="本節錨點連結"> <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"> <path d="M4.715 6.542 3.343 7.914a3 3 0 1 0 4.243 4.243l1.828-1.829A3 3 0 0 0 8.586 5.5L8 6.086a1 1 0 0 0-.154.199 2 2 0 0 1 .861 3.337L6.88 11.45a2 2 0 1 1-2.83-2.83l.793-.792a4 4 0 0 1-.128-1.287z"></path> <path d="M6.586 4.672A3 3 0 0 0 7.414 9.5l.775-.776a2 2 0 0 1-.896-3.346L9.12 3.55a2 2 0 1 1 2.83 2.83l-.793.792c.112.42.155.855.128 1.287l1.372-1.372a3 3 0 1 0-4.243-4.243z"></path> </svg> </a> <span class="ml-2 inline-flex items-center align-middle text-xs font-normal"> <a href="https://cabforum.org/working-groups/server/baseline-requirements/requirements/#964-relying-party-representations-and-warranties" target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded border border-slate-300 px-1.5 py-0.5 text-slate-600 opacity-60 transition hover:opacity-100 hover:border-bs-primary hover:text-bs-secondary" aria-label="9.6.4 cabforum.org 原文" title="cabforum.org 原文">
