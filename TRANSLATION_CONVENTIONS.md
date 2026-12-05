@@ -215,7 +215,9 @@ inline `` `code` `` 另有 `.clause-body td code { white-space: nowrap }` 保護
 | 英文 | 中譯 | 不要用 |
 |---|---|---|
 | Baseline Requirements（全稱） | **基本要求** | 基準、基準要求 |
-| 指代 these Requirements / this document | **本文件**／**本文件要求**（依語境） | 本基準、本要求 |
+| 指代 these Requirements / these Baseline Requirements（指整份文件） | **《基本要求》**（指文件本體）／**《基本要求》規定**（指其規範內容） | 本文件、本文件要求、本《基本要求》、本基準、本要求 |
+| 小寫 these requirements（上下文指本節要求） | **本節**／**本節要求** | 《基本要求》 |
+| 指代 this document | **本文件** | 本基準 |
 | Subscriber | **用戶** | 訂閱者 |
 | Certificate Revocation List | **憑證廢止清冊**（CRL） | 撤銷清單 |
 | Publicly-Trusted | **公開信賴** | 公眾信任、公共可信 |
