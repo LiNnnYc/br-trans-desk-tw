@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img" aria-labelledby="t d">
+  <title id="t">電子公文交換系統的連線架構與 mTLS 驗證位置</title>
+  <desc id="d">第三方公文系統在企業內網把公文交給 jAgent 伺服器；jAgent 再透過網際網路與政府端的統合交換中心收發公文。jAgent 與統合交換中心之間以 mTLS 雙向驗證連線，jAgent 需出示含 clientAuth 用途的憑證；公文本身則用工商憑證 IC 卡簽章與加密。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-hot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#105a75"/>
+    </marker>
+  </defs>
+  <style>
+    .zh { font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", sans-serif; }
+    .name { font-size: 15px; font-weight: 700; fill: #0f172a; }
+    .sub { font-size: 12px; fill: #64748b; }
+    .lbl { font-size: 12px; fill: #475569; }
+  </style>
+
+  <!-- 區域底色 -->
+  <rect x="8" y="16" width="460" height="196" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-dasharray="6 4"/>
+  <text x="22" y="38" class="zh lbl" font-weight="700">企業內網</text>
+  <rect x="540" y="16" width="212" height="196" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-dasharray="6 4"/>
+  <text x="554" y="38" class="zh lbl" font-weight="700">政府端</text>
+
+  <!-- 方塊 -->
+  <rect x="24" y="62" width="180" height="96" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="114" y="102" text-anchor="middle" class="zh name">第三方公文系統</text>
+  <text x="114" y="124" text-anchor="middle" class="zh sub">擬稿、簽核、歸檔</text>
+
+  <rect x="272" y="62" width="180" height="96" rx="8" fill="#e8f6fc" stroke="#37b8eb" stroke-width="2"/>
+  <text x="362" y="96" text-anchor="middle" class="zh name">jAgent 伺服器</text>
+  <text x="362" y="118" text-anchor="middle" class="zh sub">公文電子閘道</text>
+  <text x="362" y="138" text-anchor="middle" class="zh sub">（具對外固定 IP）</text>
+
+  <rect x="556" y="62" width="180" height="96" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="646" y="102" text-anchor="middle" class="zh name">統合交換中心</text>
+  <text x="646" y="124" text-anchor="middle" class="zh sub">政府公文交換樞紐</text>
+
+  <!-- 箭頭 -->
+  <path d="M208 110 H266" stroke="#64748b" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="238" y="100" text-anchor="middle" class="zh lbl">內網</text>
+
+  <path d="M458 110 H550" stroke="#105a75" stroke-width="3" marker-start="url(#arrow-hot)" marker-end="url(#arrow-hot)"/>
+  <text x="504" y="98" text-anchor="middle" class="zh lbl" font-weight="700" fill="#105a75">mTLS</text>
+  <text x="504" y="130" text-anchor="middle" class="zh lbl">網際網路</text>
+
+  <!-- 下方說明 -->
+  <path d="M362 158 V186" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="228" y="232" width="524" height="56" rx="8" fill="#fff7ed" stroke="#f59e0b" stroke-width="1.5"/>
+  <path d="M504 140 V232" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="244" y="256" class="zh" font-size="13" fill="#9a3412" font-weight="700">受 clientAuth EKU 移除影響的是這一段</text>
+  <text x="244" y="276" class="zh" font-size="12" fill="#9a3412">jAgent 連線時要出示含「用戶端驗證（clientAuth）」用途的憑證</text>
+  <text x="272" y="200" class="zh sub">公文本身另用工商憑證 IC 卡簽章與加密</text>
+</svg>

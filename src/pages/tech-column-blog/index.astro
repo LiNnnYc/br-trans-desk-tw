@@ -1,0 +1,65 @@
+---
+// /tech-column-blog/ — 技術專欄列表（教學型文章，由新到舊）。
+// ⚠️ spec §1.1 的頂層路由清單沒有此路由，為使用者 2026-12-07 指示新增；web-spec-doc/ 未動。
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { getCollection } from 'astro:content';
+import { toIsoDate } from '../../lib/news';
+import { sortTechColumn, techColumnPath } from '../../lib/tech-column';
+
+const items = sortTechColumn(await getCollection('tech-column'));
+---
+
+<BaseLayout
+  title="技術專欄"
+  description="憑證與 Web PKI 的實務教學文章：政策異動的影響、憑證申請與設定的常見問題。"
+>
+  <Breadcrumb slot="breadcrumb" items={[{ label: '首頁', href: '/' }, { label: '技術專欄' }]} />
+
+  <header class="mt-6">
+    <h1 class="font-serif-tc text-2xl font-bold text-slate-900 sm:text-3xl">技術專欄</h1>
+    <p class="mt-2 text-sm leading-relaxed text-slate-600">
+      憑證與 Web PKI 的相關文章。
+    </p>
+  </header>
+
+  {
+    items.length === 0 ? (
+      <p class="mt-6 rounded border border-slate-200 bg-slate-50 p-5 text-sm text-slate-600">
+        尚無文章。
+      </p>
+    ) : (
+      <ul role="list" class="mt-6 divide-y divide-slate-200 border-y border-slate-200">
+        {items.map((entry) => {
+          const d = entry.data;
+          const iso = toIsoDate(d.published);
+          return (
+            <li class="py-5">
+              <time datetime={iso} class="font-mono text-xs text-slate-500">
+                {iso}
+              </time>
+              <h2 class="mt-2 font-serif-tc text-lg font-bold leading-snug text-slate-900 sm:text-xl">
+                <a
+                  href={techColumnPath(d.slug)}
+                  class="underline decoration-slate-300 underline-offset-2 hover:text-bs-secondary hover:decoration-bs-secondary"
+                >
+                  {d.title}
+                </a>
+              </h2>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600">{d.description}</p>
+              {d.keywords.length > 0 && (
+                <ul role="list" class="mt-3 flex flex-wrap gap-2">
+                  {d.keywords.map((k) => (
+                    <li class="rounded border border-slate-300 bg-slate-50 px-2 py-0.5 text-xs text-slate-600">
+                      {k}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    )
+  }
+</BaseLayout>

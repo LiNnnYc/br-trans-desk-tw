@@ -6,6 +6,7 @@
 //      /server-cert-br/<id>/    ← br 的 last_updated
 //      /quick-reference/<slug>/ ← quick-reference 的 last_updated
 //      /news/<slug>/            ← news 的 date
+//      /tech-column-blog/<slug>/ ← tech-column 的 updated（未填則 published）
 // 2. 非動態的 .astro 頁面：該檔（＋它 import 的本機 .md ＋ PAGE_DEPS 列的資料檔）在 git 的最後 commit 日；
 //    工作區有未提交修改時算今天（本機 build 用；CI 一定是已提交狀態）。
 //    ⚠️ CI 的 actions/checkout 必須 fetch-depth: 0，淺 clone 下每個檔都會拿到 HEAD 的日期。
@@ -100,7 +101,12 @@ export function buildLastmodMap(site) {
     date: toDate(get('date'), `news ${get('slug')}`),
   }));
 
-  for (const e of [...br, ...qr, ...news]) set(e.path, e.date);
+  const column = readFrontMatter('tech-column').map((get) => ({
+    path: `/tech-column-blog/${get('slug')}/`,
+    date: toDate(get('updated') ?? get('published'), `tech-column ${get('slug')}`),
+  }));
+
+  for (const e of [...br, ...qr, ...news, ...column]) set(e.path, e.date);
 
   // 列表頁的內容來自其下各頁
   const brMax = max(br.map((e) => e.date));
@@ -110,6 +116,7 @@ export function buildLastmodMap(site) {
     '/server-cert-br/table-of-contents/': brMax,
     '/quick-reference/': max(qr.map((e) => e.date)),
     '/news/': newsMax,
+    ...(column.length ? { '/tech-column-blog/': max(column.map((e) => e.date)) } : {}),
     '/': newsMax, // 首頁主要的變動區塊是最新消息
   };
 

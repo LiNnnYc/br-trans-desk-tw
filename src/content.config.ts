@@ -127,10 +127,32 @@ const news = defineCollection({
   }),
 });
 
+// 技術專欄（教學型部落格文章）：/tech-column-blog/ 為列表、/tech-column-blog/<slug>/ 為文章頁。
+// ⚠️ spec 沒有這個路由與 collection，為使用者 2026-12-07 指示新增；web-spec-doc/ 未動。
+// 文章的用詞與寫法（例如文件名稱、client 的譯法）以各篇為準，不受全站 BR 翻譯慣例約束，
+// 也不要反過來把某篇的寫法套到全站。
+const techColumn = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/tech-column' }),
+  schema: z.object({
+    /** 網址代稱；URL 永久不變，發布後不要改 */
+    slug: z.string().regex(/^[a-z0-9-]+$/, 'slug 須為小寫英數與連字號'),
+    title: z.string().min(1),
+    /** SEO 摘要：列表頁摘要＋ meta description＋結構化資料 description */
+    description: z.string().min(1),
+    /** 主題詞（結構化資料 keywords、文章頁標籤） */
+    keywords: z.array(z.string()).default([]),
+    /** 發布日期；列表一律以此由新到舊排序 */
+    published: z.coerce.date(),
+    /** 最後更新日期；未填視同發布日期 */
+    updated: z.coerce.date().optional(),
+  }),
+});
+
 export const collections = {
   br,
   glossary,
   acronyms,
   'quick-reference': quickReference,
   news,
+  'tech-column': techColumn,
 };

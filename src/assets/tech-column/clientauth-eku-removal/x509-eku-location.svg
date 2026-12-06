@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 704" width="760" height="704" role="img" aria-labelledby="t d">
+  <title id="t">擴充金鑰使用方法（EKU）在 X.509 憑證中的位置</title>
+  <desc id="d">X.509 憑證由 tbsCertificate、signatureAlgorithm、signature 三部分組成。tbsCertificate 之下的 extensions（擴充欄位）裡有 extKeyUsage（擴充金鑰使用方法，EKU），其中列出 id-kp-serverAuth（伺服器驗證）與 id-kp-clientAuth（用戶端驗證）等金鑰適用目的。</desc>
+  <style>
+    .zh { font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace; }
+    .field { font-size: 14px; fill: #1f2937; }
+    .note { font-size: 12px; fill: #64748b; }
+    .line { stroke: #94a3b8; stroke-width: 1.5; fill: none; }
+    .hot { stroke: #105a75; stroke-width: 2.5; fill: none; }
+  </style>
+
+  <!-- 憑證本體 -->
+  <rect x="16" y="24" width="272" height="200" rx="8" fill="#f8fafc" stroke="#105a75" stroke-width="2"/>
+  <text x="32" y="52" class="zh" font-size="15" font-weight="700" fill="#0f172a">X.509 憑證（Certificate）</text>
+
+  <rect x="32" y="64" width="240" height="44" rx="4" fill="#e8f6fc" stroke="#37b8eb" stroke-width="2"/>
+  <text x="44" y="83" class="mono field" font-weight="700">tbsCertificate</text>
+  <text x="44" y="100" class="zh note">憑證內容（CA 要簽章的部分）</text>
+
+  <rect x="32" y="116" width="240" height="44" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="44" y="135" class="mono field">signatureAlgorithm</text>
+  <text x="44" y="152" class="zh note">簽章演算法</text>
+
+  <rect x="32" y="168" width="240" height="44" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="44" y="187" class="mono field">signature</text>
+  <text x="44" y="204" class="zh note">CA 的數位簽章</text>
+
+  <!-- 從 tbsCertificate 拉出方框 -->
+  <circle cx="272" cy="86" r="4" fill="#105a75"/>
+  <path class="hot" d="M272 86 H326"/>
+  <text x="334" y="91" class="mono field" font-weight="700">tbsCertificate</text>
+  <text x="456" y="91" class="zh note">展開</text>
+
+  <!-- 第一層：tbsCertificate 下的欄位 -->
+  <path class="line" d="M346 98 V290"/>
+  <path class="hot" d="M346 290 V318"/>
+  <g>
+    <path class="line" d="M346 122 H362"/>
+    <text x="368" y="127" class="field"><tspan class="mono">version</tspan><tspan class="zh note" dx="10">版本</tspan></text>
+    <path class="line" d="M346 150 H362"/>
+    <text x="368" y="155" class="field"><tspan class="mono">serialNumber</tspan><tspan class="zh note" dx="10">序號</tspan></text>
+    <path class="line" d="M346 178 H362"/>
+    <text x="368" y="183" class="field"><tspan class="mono">signature</tspan><tspan class="zh note" dx="10">簽章演算法</tspan></text>
+    <path class="line" d="M346 206 H362"/>
+    <text x="368" y="211" class="field"><tspan class="mono">issuer</tspan><tspan class="zh note" dx="10">簽發者</tspan></text>
+    <path class="line" d="M346 234 H362"/>
+    <text x="368" y="239" class="field"><tspan class="mono">validity</tspan><tspan class="zh note" dx="10">有效期間</tspan></text>
+    <path class="line" d="M346 262 H362"/>
+    <text x="368" y="267" class="field"><tspan class="mono">subject</tspan><tspan class="zh note" dx="10">主體（網域名稱、組織名稱等）</tspan></text>
+    <path class="line" d="M346 290 H362"/>
+    <text x="368" y="295" class="field"><tspan class="mono">subjectPublicKeyInfo</tspan><tspan class="zh note" dx="10">主體公鑰</tspan></text>
+    <path class="hot" d="M346 318 H362"/>
+    <text x="368" y="323" class="field" font-weight="700"><tspan class="mono">extensions</tspan><tspan class="zh" dx="10" font-size="13" fill="#105a75">擴充欄位</tspan></text>
+  </g>
+
+  <!-- 第二層：extensions 下的擴充欄位 -->
+  <path class="line" d="M384 330 V674"/>
+  <path class="hot" d="M384 330 V440"/>
+  <g>
+    <path class="line" d="M384 354 H400"/>
+    <text x="406" y="359" class="mono field">authorityInformationAccess</text>
+    <path class="line" d="M384 382 H400"/>
+    <text x="406" y="387" class="mono field">authorityKeyIdentifier</text>
+    <path class="line" d="M384 410 H400"/>
+    <text x="406" y="415" class="mono field">certificatePolicies</text>
+
+    <!-- EKU（重點） -->
+    <rect x="396" y="424" width="348" height="104" rx="6" fill="#fff7ed" stroke="#f59e0b" stroke-width="2"/>
+    <path class="hot" d="M384 440 H400"/>
+    <text x="406" y="446" class="field" font-weight="700"><tspan class="mono" fill="#9a3412">extKeyUsage</tspan><tspan class="zh" dx="10" fill="#9a3412">擴充金鑰使用方法（EKU）</tspan></text>
+    <path class="line" d="M424 456 V510"/>
+    <path class="line" d="M424 480 H438"/>
+    <text x="444" y="485" class="field"><tspan class="mono">id-kp-serverAuth</tspan><tspan class="zh note" dx="10">伺服器驗證</tspan></text>
+    <path class="line" d="M424 510 H438"/>
+    <text x="444" y="515" class="field"><tspan class="mono">id-kp-clientAuth</tspan><tspan class="zh note" dx="10">用戶端驗證</tspan></text>
+
+    <path class="line" d="M384 562 H400"/>
+    <text x="406" y="567" class="mono field">subjectAltName</text>
+    <path class="line" d="M384 590 H400"/>
+    <text x="406" y="595" class="mono field">keyUsage</text>
+    <path class="line" d="M384 618 H400"/>
+    <text x="406" y="623" class="mono field">basicConstraints</text>
+    <path class="line" d="M384 646 H400"/>
+    <text x="406" y="651" class="mono field">crlDistributionPoints</text>
+    <path class="line" d="M384 674 H400"/>
+    <text x="406" y="679" class="field"><tspan class="mono">SCT</tspan><tspan class="zh" dx="6">清單</tspan></text>
+  </g>
+</svg>
