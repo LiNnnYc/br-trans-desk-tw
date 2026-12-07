@@ -54,7 +54,23 @@ def zh_date(s: str) -> str:
     return f"{year} 年 {MONTHS[mon]} 月 {int(day)} 日"
 
 
+# 上游索引頁本身的死連結 → 官網實際存在的檔名（2026-12-08 查證）。
+# upstream/ 的原文保持官網原樣不改，只在這裡修正輸出的連結。
+# 官網修好連結（或檔名改回 -redlined.pdf）後，這筆可以拿掉。
+UPSTREAM_LINK_FIXES = {
+    # 索引寫 -redlined.pdf（404），cabforum.org 實際上傳的是 -redline.pdf
+    "CA-Browser-Forum-TLS-BR-2.3.2-redlined.pdf": "CA-Browser-Forum-TLS-BR-2.3.2-redline.pdf",
+    # 實際檔名大小寫打錯成 CA-BRowser
+    "CA-Browser-Forum-TLS-BR-2.0.6-redlined.pdf": "CA-BRowser-Forum-TLS-BR-2.0.6-redlined.pdf",
+    # 投票案頁的實際網址
+    "/2014/10/16/ballot-118-sha1-sunset/": "/2014/10/16/ballot-118-sha-1-sunset/",
+    "/2025/11/20/ballot-sc-90-gradually-sunset-all-remaining-email-based,-phone-based,-and-‘crossover’-validation-methods-from-sections-3.2.2.4-and-3.2.2.5":
+        "/2025/11/20/ballot-sc-090-gradually-sunset-all-remaining-email-based-phone-based-and-crossover-validation-methods-from-sections-3.2.2.4-and-3.2.2.5/",
+}
+
+
 def resolve(url: str) -> str:
+    url = UPSTREAM_LINK_FIXES.get(url, url)
     if url.startswith(("http://", "https://")):
         return url
     if url.startswith("/"):
