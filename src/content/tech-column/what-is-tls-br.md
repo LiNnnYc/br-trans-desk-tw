@@ -28,16 +28,16 @@ published: 2026-12-08
 
 ## 為什麼《TLS Baseline Requirements》如此重要？
 
-1. **建立公開金鑰基礎建設（Web PKI）的「木桶理論」防線**
+1. **建立公開金鑰基礎建設（Web PKI）的「木桶理論」防線**：
  現代瀏覽器預設內建了數十至上百個根憑證（Root CA）。只要其中任何一家 CA 遭到駭客入侵或審驗鬆散，駭客就能為任何網站（如銀行或政府機關）取得看似合法的冒用憑證，發動中間人攻擊（MITM）。《TLS Baseline Requirements》確保每一家 CA 都具備同等級的最低安全防禦力，不讓單一弱點摧毀整個網際網路的信賴基礎。
 
-2. **強制推動密碼學現代化**
+2. **強制推動密碼學現代化**：
  若沒有強制標準，舊型伺服器與部分 CA 往往會因相容性考量而延遲升級。《TLS Baseline Requirements》透過明確的淘汰時程（Sunset Dates），強制業界同步汰除過時的加密技術，大幅縮短駭客利用舊漏洞破解加密的空窗期。
 
-3. **從「人治」走向「制度化與可監督」**
+3. **從「人治」走向「制度化與可監督」**：
  過去憑證核發高度依賴人工審驗，容易發生人為疏失或社交工程詐騙。《TLS Baseline Requirements》透過標準化的網域驗證方法、強制的 CAA 記錄檢查（網域擁有者可以在 DNS 中指定哪些 CA 能為自己的網域簽發憑證）以及多視角簽發佐證，壓縮人為疏失與冒用的空間。再加上 Chrome、Apple 等瀏覽器廠商在各自的政策中，要求憑證必須上傳到憑證透明度（Certificate Transparency，CT）記錄系統中，任何異常簽發的憑證都能被網域擁有者與安全研究人員即時發現。
 
-4. **維持瀏覽器根憑證庫（Root Store）的權威性**
+4. **維持瀏覽器根憑證庫（Root Store）的權威性**：
  各大瀏覽器廠商（Apple、Google、Microsoft、Mozilla）皆將遵守《TLS Baseline Requirements》作為 CA 憑證植入其根憑證庫的先決條件。若 CA 違反《TLS Baseline Requirements》且未在期限內改善，將面臨被瀏覽器移除信任（Distrust）的嚴重制裁，這賦予了《TLS Baseline Requirements》極高的實質約束力。
 
 ## 如何閱讀《TLS Baseline Requirements》？
