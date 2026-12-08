@@ -4,19 +4,19 @@
 
 > The Baseline Requirements for the Issuance and Management of Publicly-Trusted Certificates describe a subset of the requirements that a certification authority must meet in order to issue digital certificates for SSL/TLS servers to be publicly trusted by browsers. Except where explicitly stated otherwise, the requirements apply only to events that occur on or after the requirement's effective date.
 
-《公開信賴憑證簽發與管理之基本要求》（Baseline Requirements for the Issuance and Management of Publicly-Trusted Certificates）描述憑證機構（Certification Authority，CA）簽發受瀏覽器公開信賴的 SSL/TLS 伺服器數位憑證時，所應符合之要求的一部分內容。除非另有明確說明，否則本文件要求規定僅適用於該要求生效日或之後發生的相關事件。
+《公開信賴憑證簽發與管理之基本要求》（Baseline Requirements for the Issuance and Management of Publicly-Trusted Certificates）描述憑證機構（Certification Authority，CA）簽發受瀏覽器公開信賴的 SSL/TLS 伺服器數位憑證時，所應符合之要求的一部分內容。除非另有明確說明，否則《基本要求》規定僅適用於該要求生效日或之後發生的相關事件。
 
 > The requirements do not address all of the issues relevant to the issuance and management of publicly-trusted certificates, and the CA/Browser Forum may update the requirements to address both existing and emerging threats to online security.
 
-本文件並未涵蓋簽發與管理公開信賴憑證過程中所涉及的全部議題；CA/Browser Forum 得不定期更新本文件要求規定，以因應現有及新興的網路安全（online security）威脅。
+《基本要求》並未涵蓋簽發與管理公開信賴憑證過程中所涉及的全部議題；CA/Browser Forum 得不定期更新《基本要求》規定，以因應現有及新興的網路安全（online security）威脅。
 
 > The current version of the requirements only addresses certificates used for authenticating servers accessible through the Internet. Similar requirements for code signing, S/MIME, time-stamping, VoIP, IM, Web services, etc. may be covered in future versions.
 
-現行版本僅針對用於鑑別（authenticating）可透過網際網路（Internet）存取之伺服器的憑證（Certificates）。針對程式碼簽章（code signing）、S/MIME、時戳（time-stamping）、VoIP、IM、Web 服務（Web services）等類似要求，可能會在未來版本中涵蓋。
+現行版本的《基本要求》僅針對用於鑑別（authenticating）可透過網際網路（Internet）存取之伺服器的憑證（Certificates）。針對程式碼簽章（code signing）、S/MIME、時戳（time-stamping）、VoIP、IM、Web 服務（Web services）等類似要求，可能會在未來版本中涵蓋。
 
 > The requirements also do not address the issuance, or management of certificates by enterprises that operate their own Public Key Infrastructure for internal purposes only and where the root certificate is not distributed by browsers.
 
-本文件要求規定亦不涉及企業（enterprises）僅供內部用途（internal purposes）而自行營運的公開金鑰基礎建設（Public Key Infrastructure，PKI），及其所進行的憑證簽發或管理，且其根憑證未經瀏覽器配發。
+《基本要求》規定亦不涉及企業（enterprises）僅供內部用途（internal purposes）而自行營運的公開金鑰基礎建設（Public Key Infrastructure，PKI），及其所進行的憑證簽發或管理，且其根憑證未經瀏覽器配發。
 
 > **Vetting of Certificate Applicants pursuant to the Baseline Requirements**
 
