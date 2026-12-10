@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" role="img" aria-labelledby="t d">
+  <title id="t">S/MIME 的數位簽章與加密分別使用哪一把金鑰</title>
+  <desc id="d">數位簽章：寄件者用自己的私鑰對信件簽章，並把自己的憑證附在信中；收件者用寄件者憑證裡的公鑰驗證簽章，確認信件確實由寄件者寄出、內容沒有被竄改。加密：寄件者用收件者憑證裡的公鑰加密信件；只有持有對應私鑰的收件者能解密。所以要寄加密信給對方，必須先取得對方的 S/MIME 憑證。</desc>
+  <defs>
+    <marker id="s-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#105a75"/>
+    </marker>
+  </defs>
+  <style>
+    .zh { font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", sans-serif; }
+    .name { font-size: 15px; font-weight: 700; fill: #0f172a; }
+    .sub { font-size: 12px; fill: #64748b; }
+    .lbl { font-size: 12px; fill: #475569; }
+    .head { font-size: 15px; font-weight: 700; fill: #105a75; }
+    .key-s { font-size: 12px; font-weight: 700; fill: #9a3412; }
+    .key-r { font-size: 12px; font-weight: 700; fill: #166534; }
+  </style>
+
+  <!-- ===== 數位簽章 ===== -->
+  <rect x="8" y="10" width="864" height="190" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="24" y="36" class="zh head">數位簽章：證明信件來自寄件者、內容沒有遭到竄改</text>
+
+  <rect x="24" y="64" width="170" height="80" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="109" y="98" text-anchor="middle" class="zh name">寄件者</text>
+  <text x="109" y="120" text-anchor="middle" class="zh sub">持有自己的私鑰</text>
+
+  <rect x="340" y="58" width="200" height="92" rx="8" fill="#ffffff" stroke="#37b8eb" stroke-width="2"/>
+  <text x="440" y="86" text-anchor="middle" class="zh name">信件內容（無加密）</text>
+  <text x="440" y="110" text-anchor="middle" class="zh lbl">＋ 數位簽章</text>
+  <text x="440" y="132" text-anchor="middle" class="zh lbl">＋ 寄件者的憑證（含公鑰）</text>
+
+  <rect x="686" y="64" width="170" height="80" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="771" y="98" text-anchor="middle" class="zh name">收件者</text>
+  <text x="771" y="120" text-anchor="middle" class="zh sub">驗證簽章</text>
+
+  <path d="M198 104 H334" stroke="#105a75" stroke-width="2.5" marker-end="url(#s-arrow)"/>
+  <text x="266" y="92" text-anchor="middle" class="zh key-s">用寄件者私鑰簽章</text>
+  <path d="M680 104 H544" stroke="#105a75" stroke-width="2.5" marker-end="url(#s-arrow)"/>
+  <text x="612" y="92" text-anchor="middle" class="zh key-s">用寄件者公鑰驗證</text>
+  <text x="612" y="124" text-anchor="middle" class="zh sub">（公鑰取自信中的憑證）</text>
+
+  <text x="440" y="182" text-anchor="middle" class="zh lbl">信件本身沒有加密，任何人都讀得到；簽章只負責證明寄件者身分與內容完整</text>
+
+  <!-- ===== 加密 ===== -->
+  <rect x="8" y="216" width="864" height="196" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="24" y="242" class="zh head">加密：只有收件者能讀取信件內容</text>
+
+  <rect x="24" y="270" width="170" height="80" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="109" y="304" text-anchor="middle" class="zh name">寄件者</text>
+  <text x="109" y="326" text-anchor="middle" class="zh sub">先取得收件者的憑證</text>
+
+  <rect x="340" y="264" width="200" height="92" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="2"/>
+  <text x="440" y="302" text-anchor="middle" class="zh name">加密後的信件</text>
+  <text x="440" y="326" text-anchor="middle" class="zh lbl">中途的郵件伺服器也看不到內容</text>
+
+  <rect x="686" y="270" width="170" height="80" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="771" y="304" text-anchor="middle" class="zh name">收件者</text>
+  <text x="771" y="326" text-anchor="middle" class="zh sub">持有自己的私鑰</text>
+
+  <path d="M198 310 H334" stroke="#105a75" stroke-width="2.5" marker-end="url(#s-arrow)"/>
+  <text x="266" y="298" text-anchor="middle" class="zh key-r">用收件者公鑰加密</text>
+  <path d="M680 310 H544" stroke="#105a75" stroke-width="2.5" marker-end="url(#s-arrow)"/>
+  <text x="612" y="298" text-anchor="middle" class="zh key-r">用收件者私鑰解密</text>
+
+  <text x="440" y="392" text-anchor="middle" class="zh lbl">要寄加密信給對方，必須先有對方的 S/MIME 憑證（例如對方曾寄過一封有簽章的信給您）</text>
+</svg>

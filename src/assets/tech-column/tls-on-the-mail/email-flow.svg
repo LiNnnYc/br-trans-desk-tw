@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500" role="img" aria-labelledby="t d">
+  <title id="t">電子郵件從寄出到收信的網路拓樸，以及會用到憑證的三段連線</title>
+  <desc id="d">寄件者的信件收發軟體先把信交給寄件者郵件伺服器（第一段，SMTP 提交，port 465 或 587）。寄件者郵件伺服器向 DNS 查詢收件網域的 MX 記錄，再經過網際網路把信傳給收件者郵件伺服器（第二段，SMTP，port 25，STARTTLS）；信件進入收件者郵件伺服器前，會先經過防火牆與垃圾郵件過濾。收件者再用信件收發軟體或 Webmail 讀信（第三段，IMAP、POP3 或 HTTPS）。三段連線都可以用 TLS 加密，憑證由每一段的伺服器端出示。</desc>
+  <defs>
+    <marker id="a-tls" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#105a75"/>
+    </marker>
+    <marker id="a-dns" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <style>
+    .zh { font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", sans-serif; }
+    .name { font-size: 15px; font-weight: 700; fill: #0f172a; }
+    .sub { font-size: 12px; fill: #64748b; }
+    .lbl { font-size: 12px; fill: #475569; }
+    .seg { font-size: 13px; font-weight: 700; fill: #105a75; }
+  </style>
+
+  <!-- 寄件端／收件端底色 -->
+  <rect x="8" y="16" width="232" height="372" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-dasharray="6 4"/>
+  <text x="22" y="36" class="zh lbl" font-weight="700">寄件端（sender@a.example）</text>
+  <rect x="560" y="16" width="332" height="372" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-dasharray="6 4"/>
+  <text x="574" y="36" class="zh lbl" font-weight="700">收件端（user@b.example）</text>
+
+  <!-- 寄件者信件收發軟體 -->
+  <rect x="24" y="52" width="180" height="72" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="114" y="84" text-anchor="middle" class="zh name">寄件者</text>
+  <text x="114" y="106" text-anchor="middle" class="zh sub">信件收發軟體（Outlook 等）</text>
+
+  <!-- 寄件者郵件伺服器 -->
+  <rect x="24" y="262" width="180" height="84" rx="8" fill="#e8f6fc" stroke="#37b8eb" stroke-width="2"/>
+  <text x="114" y="298" text-anchor="middle" class="zh name">寄件者郵件伺服器</text>
+  <text x="114" y="320" text-anchor="middle" class="zh sub">a.example 的寄信主機</text>
+  <!-- 寄件端防火牆 -->
+  <rect x="214" y="254" width="10" height="100" rx="2" fill="#fca5a5" stroke="#dc2626" stroke-width="1"/>
+  <text x="219" y="372" text-anchor="middle" class="zh sub">防火牆</text>
+
+  <!-- DNS -->
+  <rect x="340" y="52" width="180" height="72" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="430" y="84" text-anchor="middle" class="zh name">DNS 伺服器</text>
+  <text x="430" y="106" text-anchor="middle" class="zh sub">b.example 的 MX 記錄</text>
+
+  <!-- 網際網路雲 -->
+  <g fill="#eef2f7">
+    <ellipse cx="430" cy="306" rx="118" ry="40"/>
+    <ellipse cx="380" cy="282" rx="48" ry="32"/>
+    <ellipse cx="450" cy="272" rx="56" ry="36"/>
+    <ellipse cx="500" cy="292" rx="40" ry="28"/>
+  </g>
+  <text x="430" y="268" text-anchor="middle" class="zh lbl" font-weight="700">網際網路</text>
+
+  <!-- 收件端防火牆與過濾 -->
+  <rect x="576" y="254" width="10" height="100" rx="2" fill="#fca5a5" stroke="#dc2626" stroke-width="1"/>
+  <text x="581" y="372" text-anchor="middle" class="zh sub">防火牆</text>
+  <rect x="598" y="262" width="96" height="84" rx="8" fill="#fff7ed" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="646" y="290" text-anchor="middle" class="zh" font-size="13" font-weight="700" fill="#9a3412">垃圾郵件</text>
+  <text x="646" y="308" text-anchor="middle" class="zh" font-size="13" font-weight="700" fill="#9a3412">過濾</text>
+  <text x="646" y="330" text-anchor="middle" class="zh" font-size="11" fill="#9a3412">寄件者驗證</text>
+
+  <!-- 收件者郵件伺服器 -->
+  <rect x="704" y="262" width="176" height="84" rx="8" fill="#e8f6fc" stroke="#37b8eb" stroke-width="2"/>
+  <text x="792" y="298" text-anchor="middle" class="zh name">收件者郵件伺服器</text>
+  <text x="792" y="320" text-anchor="middle" class="zh sub">b.example 的 MX 主機</text>
+
+  <!-- 收件者信件收發軟體 -->
+  <rect x="704" y="52" width="176" height="72" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="792" y="84" text-anchor="middle" class="zh name">收件者</text>
+  <text x="792" y="106" text-anchor="middle" class="zh sub">信件收發軟體或 Webmail</text>
+
+  <!-- ① 提交 -->
+  <path d="M114 128 V256" stroke="#105a75" stroke-width="3" marker-end="url(#a-tls)"/>
+  <circle cx="114" cy="190" r="12" fill="#105a75"/>
+  <text x="114" y="195" text-anchor="middle" class="zh" font-size="13" font-weight="700" fill="#ffffff">1</text>
+  <text x="134" y="176" class="zh seg">SMTP 提交</text>
+  <text x="134" y="196" class="zh lbl">port 465／587</text>
+  <text x="134" y="214" class="zh lbl">需帳號密碼登入</text>
+
+  <!-- DNS 查詢 -->
+  <path d="M190 258 L336 118" stroke="#64748b" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#a-dns)"/>
+  <text x="262" y="222" class="zh lbl">查詢收件網域的</text>
+  <text x="262" y="240" class="zh lbl">MX 記錄</text>
+
+  <!-- ② 伺服器之間 -->
+  <path d="M228 306 H570" stroke="#105a75" stroke-width="3" marker-end="url(#a-tls)"/>
+  <path d="M694 306 H700" stroke="#105a75" stroke-width="3"/>
+  <circle cx="430" cy="306" r="12" fill="#105a75"/>
+  <text x="430" y="311" text-anchor="middle" class="zh" font-size="13" font-weight="700" fill="#ffffff">2</text>
+  <text x="430" y="362" text-anchor="middle" class="zh seg">SMTP 傳遞（port 25，STARTTLS）</text>
+
+  <!-- ③ 讀信 -->
+  <path d="M792 258 V130" stroke="#105a75" stroke-width="3" marker-end="url(#a-tls)"/>
+  <circle cx="792" cy="190" r="12" fill="#105a75"/>
+  <text x="792" y="195" text-anchor="middle" class="zh" font-size="13" font-weight="700" fill="#ffffff">3</text>
+  <text x="772" y="166" text-anchor="end" class="zh seg">IMAP／POP3／Webmail</text>
+  <text x="772" y="186" text-anchor="end" class="zh lbl">port 993／995／443</text>
+  <text x="772" y="204" text-anchor="end" class="zh lbl">需帳號密碼登入</text>
+
+  <!-- 圖例 -->
+  <rect x="8" y="404" width="884" height="84" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <path d="M28 430 H72" stroke="#105a75" stroke-width="3"/>
+  <text x="84" y="434" class="zh lbl">可以用 TLS 加密的連線（箭頭為信件流向）；每一段的憑證都由「被連線的郵件伺服器」出示</text>
+  <path d="M28 464 H72" stroke="#64748b" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <text x="84" y="468" class="zh lbl">DNS 查詢：寄件者郵件伺服器靠 MX 記錄找到收件者郵件伺服器</text>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" role="img" aria-labelledby="t d">
+  <title id="t">MTA-STS 的運作流程</title>
+  <desc id="d">寄件者郵件伺服器要寄信給 b.example 時，先向 DNS 查詢 MX 記錄與 _mta-sts.b.example 的 TXT 記錄；發現對方有 MTA-STS 政策後，以 HTTPS 從 mta-sts.b.example 下載 /.well-known/mta-sts.txt 政策檔，這個政策檔網站必須使用公開信賴的憑證。接著用 STARTTLS 連線到收件者郵件伺服器，檢查對方憑證是否由公開信賴 CA 簽發、未過期、名稱符合政策中的 mx。驗證失敗時，enforce 模式不送出信件並稍後重試，testing 模式照常送出並可回報，none 模式視同沒有政策。</desc>
+  <defs>
+    <marker id="m-tls" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#105a75"/>
+    </marker>
+    <marker id="m-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <style>
+    .zh { font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", sans-serif; }
+    .mono { font-family: Consolas, "SFMono-Regular", Menlo, monospace; }
+    .name { font-size: 15px; font-weight: 700; fill: #0f172a; }
+    .sub { font-size: 12px; fill: #64748b; }
+    .lbl { font-size: 12px; fill: #475569; }
+    .step { font-size: 13px; font-weight: 700; fill: #105a75; }
+  </style>
+
+  <!-- 寄件者郵件伺服器 -->
+  <rect x="20" y="172" width="180" height="84" rx="8" fill="#e8f6fc" stroke="#37b8eb" stroke-width="2"/>
+  <text x="110" y="206" text-anchor="middle" class="zh name">寄件者郵件伺服器</text>
+  <text x="110" y="228" text-anchor="middle" class="zh sub">（支援 MTA-STS）</text>
+
+  <!-- DNS -->
+  <rect x="300" y="20" width="250" height="84" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="425" y="46" text-anchor="middle" class="zh name">DNS 伺服器</text>
+  <text x="425" y="68" text-anchor="middle" class="mono" font-size="12" fill="#334155">_mta-sts.b.example  TXT</text>
+  <text x="425" y="88" text-anchor="middle" class="mono" font-size="12" fill="#334155">"v=STSv1; id=20261209"</text>
+
+  <!-- 政策檔網站 -->
+  <rect x="610" y="20" width="250" height="84" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="735" y="46" text-anchor="middle" class="zh name">政策檔網站（HTTPS）</text>
+  <text x="735" y="68" text-anchor="middle" class="mono" font-size="12" fill="#334155">mta-sts.b.example</text>
+  <text x="735" y="88" text-anchor="middle" class="mono" font-size="12" fill="#334155">/.well-known/mta-sts.txt</text>
+
+  <!-- 收件者郵件伺服器 -->
+  <rect x="610" y="172" width="250" height="84" rx="8" fill="#e8f6fc" stroke="#37b8eb" stroke-width="2"/>
+  <text x="735" y="206" text-anchor="middle" class="zh name">收件者郵件伺服器</text>
+  <text x="735" y="228" text-anchor="middle" class="mono" font-size="12" fill="#334155">MX：mail.b.example</text>
+
+  <!-- ① DNS -->
+  <path d="M150 168 L296 76" stroke="#64748b" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#m-gray)"/>
+  <text x="96" y="104" class="zh step">① 查詢 MX 與</text>
+  <text x="96" y="122" class="zh step">　 _mta-sts 記錄</text>
+
+  <!-- ② 政策 -->
+  <path d="M204 186 L606 92" stroke="#64748b" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#m-gray)"/>
+  <text x="396" y="160" class="zh step">② 以 HTTPS 下載政策檔</text>
+  <text x="396" y="178" class="zh lbl">政策檔網站必須使用公開信賴的憑證</text>
+
+  <!-- ③ STARTTLS -->
+  <path d="M204 222 H604" stroke="#105a75" stroke-width="3" marker-end="url(#m-tls)"/>
+  <text x="404" y="210" text-anchor="middle" class="zh step">③ 以 STARTTLS 連線並驗證 MX 憑證</text>
+  <text x="404" y="246" text-anchor="middle" class="zh lbl">公開信賴 CA 簽發、未過期、名稱符合政策中的 mx</text>
+
+  <!-- 失敗處理 -->
+  <rect x="20" y="290" width="410" height="132" rx="8" fill="#fff7ed" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="36" y="316" class="zh" font-size="13" font-weight="700" fill="#9a3412">④ 驗證失敗時，依政策的 mode 處理</text>
+  <text x="36" y="344" class="zh" font-size="12" fill="#9a3412"><tspan font-weight="700">enforce：</tspan>不送出信件，稍後重試；一直失敗才會退信</text>
+  <text x="36" y="370" class="zh" font-size="12" fill="#9a3412"><tspan font-weight="700">testing：</tspan>照常送出，並可透過 TLS-RPT 回報失敗</text>
+  <text x="36" y="396" class="zh" font-size="12" fill="#9a3412"><tspan font-weight="700">none：</tspan>視同沒有 MTA-STS 政策</text>
+
+  <!-- 政策檔範例 -->
+  <rect x="450" y="290" width="410" height="132" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="466" y="316" class="zh" font-size="13" font-weight="700" fill="#334155">mta-sts.txt 政策檔範例</text>
+  <text x="466" y="344" class="mono" font-size="13" fill="#0f172a">version: STSv1</text>
+  <text x="466" y="364" class="mono" font-size="13" fill="#0f172a">mode: enforce</text>
+  <text x="466" y="384" class="mono" font-size="13" fill="#0f172a">mx: mail.b.example</text>
+  <text x="466" y="404" class="mono" font-size="13" fill="#0f172a">max_age: 604800</text>
+</svg>
