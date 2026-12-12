@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 576" width="900" height="576" role="img" aria-labelledby="t d">
+  <title id="t">網域控管權驗證的兩種常見方法：HTTP 檔案驗證與 DNS TXT 驗證</title>
+  <desc id="d">CA 在驗證通知信中提供一組有使用期限的驗證值（隨機值）。方法一 HTTP 檔案驗證：把驗證值存成 CA 指定檔名的文字檔（有些 CA 會直接提供驗證檔，不必手動複製貼上），放到網站的 /.well-known/pki-validation/ 目錄／資料夾下，CA 以 http 或 https 連線到申請的 FQDN 讀取驗證值。方法二 DNS TXT 驗證：在網域的 DNS 管理後台新增一筆 TXT 紀錄，內容（RDATA）填入驗證值，CA 查詢該網域的 TXT 紀錄。兩種方法擇一完成，CA 讀到的驗證值與發給申請者的驗證值相符，就能通過網域控管權驗證。</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#105a75"/>
+    </marker>
+  </defs>
+  <style>
+    .zh { font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", sans-serif; }
+    .mono { font-family: Consolas, "SFMono-Regular", Menlo, monospace; }
+    .h { font-size: 18px; font-weight: 700; fill: #0f172a; }
+    .t { font-size: 14px; fill: #334155; }
+    .s { font-size: 13px; fill: #334155; }
+    .note { font-size: 13px; fill: #64748b; }
+    .em { font-size: 14px; font-weight: 700; fill: #9a3412; }
+    .code { font-size: 13px; fill: #0f172a; }
+    .ok { font-size: 16px; font-weight: 700; fill: #ffffff; }
+  </style>
+
+  <!-- CA 通知信 -->
+  <rect x="250" y="20" width="400" height="74" rx="10" fill="#fff7ed" stroke="#f59e0b" stroke-width="2"/>
+  <text x="450" y="50" text-anchor="middle" class="zh h">CA 寄來的驗證通知信</text>
+  <text x="450" y="76" text-anchor="middle" class="zh t">提供一組<tspan class="em">驗證值（隨機值）</tspan>，有使用期限</text>
+
+  <path d="M380 94 L230 142" stroke="#105a75" stroke-width="2.5" fill="none" marker-end="url(#arr)"/>
+  <path d="M520 94 L670 142" stroke="#105a75" stroke-width="2.5" fill="none" marker-end="url(#arr)"/>
+  <rect x="408" y="112" width="84" height="26" rx="13" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="450" y="130" text-anchor="middle" class="zh s">擇一完成</text>
+
+  <!-- 方法一 -->
+  <rect x="24" y="148" width="412" height="316" rx="10" fill="#e8f6fc" stroke="#37b8eb" stroke-width="2"/>
+  <text x="44" y="182" class="zh h">方法一：HTTP 檔案驗證</text>
+  <text x="44" y="216" class="zh t">① 把驗證值存成 CA 指定檔名的文字檔</text>
+  <text x="64" y="240" class="zh note">（有些 CA 會直接提供驗證檔，不必手動複製貼上）</text>
+  <text x="44" y="270" class="zh t">② 放到網站的這個目錄／資料夾下：</text>
+  <rect x="60" y="282" width="350" height="30" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="70" y="302" class="mono code">/.well-known/pki-validation/驗證檔名</text>
+  <text x="44" y="342" class="zh t">③ CA 從網際網路連線讀取驗證值：</text>
+  <rect x="60" y="354" width="350" height="50" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="70" y="374" class="mono code">http(s)://申請的FQDN</text>
+  <text x="70" y="394" class="mono code">  /.well-known/pki-validation/驗證檔名</text>
+  <text x="44" y="428" class="zh s">需要能把檔案上傳到網站（伺服器或主機後台的權限）</text>
+  <text x="44" y="450" class="zh s">不能用於萬用網域憑證（*.example.com）</text>
+
+  <!-- 方法二 -->
+  <rect x="464" y="148" width="412" height="316" rx="10" fill="#e8f6fc" stroke="#37b8eb" stroke-width="2"/>
+  <text x="484" y="182" class="zh h">方法二：DNS TXT 驗證</text>
+  <text x="484" y="216" class="zh t">① 登入網域的 DNS 管理後台</text>
+  <text x="484" y="246" class="zh t">② 新增一筆 TXT 紀錄，</text>
+  <text x="484" y="270" class="zh t">　 內容（RDATA）填入驗證值：</text>
+  <rect x="500" y="282" width="350" height="30" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="510" y="302" class="mono code">example.com.  TXT  "驗證值"</text>
+  <text x="484" y="342" class="zh t">③ CA 查詢這個網域的 TXT 紀錄，</text>
+  <text x="484" y="366" class="zh t">　 看看有沒有出現指定的驗證值</text>
+  <text x="484" y="428" class="zh s">需要能登入 DNS 管理後台（帳號在誰手上？）</text>
+  <text x="484" y="450" class="zh s">可用於萬用網域憑證、多個子網域一次驗證</text>
+
+  <path d="M230 464 V502" stroke="#105a75" stroke-width="2.5" fill="none" marker-end="url(#arr)"/>
+  <path d="M670 464 V502" stroke="#105a75" stroke-width="2.5" fill="none" marker-end="url(#arr)"/>
+  <rect x="110" y="508" width="680" height="48" rx="24" fill="#105a75"/>
+  <text x="450" y="538" text-anchor="middle" class="zh ok">CA 讀到的驗證值與發給申請者的驗證值相符 → 通過網域控管權驗證</text>
+</svg>

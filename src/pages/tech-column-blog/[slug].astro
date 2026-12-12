@@ -6,17 +6,21 @@
 // <aside class="column-callout">。
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
+import SplitBeforeReferences from '../../components/SplitBeforeReferences.astro';
 import { getCollection, render } from 'astro:content';
 import { siteConfig } from '../../config/site';
 import { toIsoDate } from '../../lib/news';
-import { sortTechColumn, techColumnPath, updatedDate } from '../../lib/tech-column';
+import { seriesEntries, sortTechColumn, techColumnPath, updatedDate } from '../../lib/tech-column';
 
 export async function getStaticPaths() {
   const all = sortTechColumn(await getCollection('tech-column'));
-  return all.map((entry) => ({ params: { slug: entry.data.slug }, props: { entry } }));
+  return all.map((entry) => ({
+    params: { slug: entry.data.slug },
+    props: { entry, series: seriesEntries(entry, all) },
+  }));
 }
 
-const { entry } = Astro.props;
+const { entry, series } = Astro.props;
 const d = entry.data;
 const { Content } = await render(entry);
 
@@ -38,7 +42,15 @@ const jsonLd = {
   publisher: site,
   mainEntityOfPage: url,
   url,
+  ...(d.series ? { isPartOf: { '@type': 'CreativeWorkSeries', name: d.series } } : {}),
 };
+
+// 系列文跳頁：上一篇／下一篇＋整個系列的清單
+const seriesIndex = series.findIndex((e) => e.data.slug === d.slug);
+const prevInSeries = seriesIndex > 0 ? series[seriesIndex - 1] : undefined;
+const nextInSeries = seriesIndex >= 0 ? series[seriesIndex + 1] : undefined;
+const linkClass =
+  'text-bs-secondary underline decoration-slate-300 underline-offset-2 hover:decoration-bs-secondary';
 ---
 
 <BaseLayout title={d.title} description={d.description} mainMaxWidth="max-w-4xl">
@@ -79,9 +91,54 @@ const jsonLd = {
       }
     </header>
 
-    <div class="clause-body column-body mt-6">
+    <!-- 系列文導覽放在「## 參考資料」之前（使用者 2026-12-13 指示）；沒有參考資料就放在文末 -->
+    <SplitBeforeReferences bodyClass="clause-body column-body">
       <Content />
-    </div>
+      {
+        series.length > 1 && (
+          <nav
+            slot="insert"
+            aria-labelledby="series-nav-title"
+            class="mt-10 rounded border border-slate-200 bg-slate-50 p-4 sm:p-5"
+          >
+            <p id="series-nav-title" class="font-serif-tc font-bold text-slate-900">
+              系列文章：{d.series}
+            </p>
+            <ol role="list" class="mt-3 space-y-2 text-sm">
+              {series.map((e) => (
+                <li>
+                  {e.data.slug === d.slug ? (
+                    <span aria-current="page" class="font-bold text-slate-900">
+                      {e.data.title}（本篇）
+                    </span>
+                  ) : (
+                    <a href={techColumnPath(e.data.slug)} class={linkClass}>
+                      {e.data.title}
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ol>
+            {(prevInSeries || nextInSeries) && (
+              <p class="mt-4 flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-slate-200 pt-3 text-sm">
+                {prevInSeries ? (
+                  <a href={techColumnPath(prevInSeries.data.slug)} class={linkClass}>
+                    ← 上一篇
+                  </a>
+                ) : (
+                  <span />
+                )}
+                {nextInSeries && (
+                  <a href={techColumnPath(nextInSeries.data.slug)} class={linkClass}>
+                    下一篇 →
+                  </a>
+                )}
+              </p>
+            )}
+          </nav>
+        )
+      }
+    </SplitBeforeReferences>
 
     <footer class="mt-8 border-t border-slate-200 pt-4 text-sm">
       <a

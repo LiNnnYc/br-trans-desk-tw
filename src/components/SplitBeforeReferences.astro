@@ -1,0 +1,22 @@
+---
+// 把文章內文（default slot）從「## 參考資料」標題前切開，中間插入 insert slot（技術專欄的系列文導覽）。
+// 內文是 markdown 的 <Content />，無法在裡面放元件，所以先把它渲染成 HTML 字串再切；圖片等
+// 處理在渲染時已完成，切開不影響。切開後前後各包一層 bodyClass，.clause-body 的段落間距規則
+// （> * + *）在兩段內各自照常運作。找不到「參考資料」標題、或沒有 insert 時，insert 放在內文之後。
+interface Props {
+  /** 內文外層 div 的 class（兩段共用），例如 'clause-body column-body' */
+  bodyClass: string;
+}
+
+const { bodyClass } = Astro.props;
+const html = await Astro.slots.render('default');
+const insert = Astro.slots.has('insert') ? await Astro.slots.render('insert') : '';
+
+const cut = insert ? html.search(/<h2 id="參考資料"/) : -1;
+const before = cut >= 0 ? html.slice(0, cut) : html;
+const after = cut >= 0 ? html.slice(cut) : '';
+---
+
+<div class:list={[bodyClass, 'mt-6']} set:html={before} />
+<Fragment set:html={insert} />
+{after && <div class:list={[bodyClass, 'mt-10']} set:html={after} />}

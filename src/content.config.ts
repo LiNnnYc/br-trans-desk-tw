@@ -145,6 +145,10 @@ const techColumn = defineCollection({
     published: z.coerce.date(),
     /** 最後更新日期；未填視同發布日期 */
     updated: z.coerce.date().optional(),
+    /** 系列名稱：同名的文章在文末列出整個系列供跳頁（spec 沒有，使用者 2026-12-12 指示新增） */
+    series: z.string().min(1).optional(),
+    /** 在系列中的順序（1 起算）；有 series 就必填，缺漏時 build 會失敗（見 lib/tech-column.ts） */
+    series_order: z.number().int().positive().optional(),
   }),
 });
 
