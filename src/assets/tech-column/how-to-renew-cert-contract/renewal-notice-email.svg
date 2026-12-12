@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" width="900" height="460" role="img" aria-labelledby="t d">
+  <title id="t">收到憑證到期通知信時要注意的三個地方</title>
+  <desc id="d">一封憑證到期通知信的示意圖。信件主旨寫著「您的 SSL/TLS 憑證即將到期」，內文列出網域名稱 www.example.com 與到期日，並附有「立即續約」按鈕。旁邊標出三個注意事項：一、記下信中的網域名稱，拿去跟資訊人員或外包廠商確認；二、看寄件者是不是平常往來的 CA 或經銷商；三、不要直接點信中的按鈕或連結，改從 CA 官方網站登入。</desc>
+  <defs>
+    <marker id="a-note" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b45309"/>
+    </marker>
+    <marker id="a-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <style>
+    .zh { font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", sans-serif; }
+    .mono { font-family: Consolas, "SFMono-Regular", Menlo, monospace; }
+    .hdr { font-size: 13px; fill: #64748b; }
+    .subj { font-size: 17px; font-weight: 700; fill: #0f172a; }
+    .body { font-size: 14px; fill: #334155; }
+    .note { font-size: 13px; fill: #7c2d12; }
+    .note-b { font-size: 14px; font-weight: 700; fill: #9a3412; }
+  </style>
+
+  <!-- 背景裝飾 -->
+  <circle cx="120" cy="90" r="70" fill="#e8f6fc"/>
+  <circle cx="800" cy="380" r="80" fill="#e8f6fc"/>
+  <circle cx="830" cy="70" r="34" fill="#fff7ed"/>
+
+  <!-- 郵件視窗 -->
+  <rect x="222" y="30" width="456" height="400" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M222 42 a12 12 0 0 1 12 -12 h432 a12 12 0 0 1 12 12 v22 h-456 z" fill="#f1f5f9"/>
+  <line x1="222" y1="64" x2="678" y2="64" stroke="#e2e8f0"/>
+  <circle cx="242" cy="47" r="5" fill="#fca5a5"/>
+  <circle cx="258" cy="47" r="5" fill="#fcd34d"/>
+  <circle cx="274" cy="47" r="5" fill="#86efac"/>
+  <text x="450" y="52" text-anchor="middle" class="zh hdr">收件匣</text>
+
+  <!-- 寄件者與主旨 -->
+  <circle cx="258" cy="96" r="16" fill="#105a75"/>
+  <text x="258" y="101" text-anchor="middle" class="zh" font-size="13" font-weight="700" fill="#ffffff">憑</text>
+  <text x="284" y="92" class="zh hdr">寄件者：憑證服務中心</text>
+  <text x="284" y="110" class="mono" font-size="12" fill="#64748b">notice@ca.example</text>
+  <text x="246" y="146" class="zh subj">【重要】您的 SSL/TLS 憑證即將到期</text>
+  <line x1="246" y1="162" x2="654" y2="162" stroke="#e2e8f0"/>
+
+  <!-- 內文 -->
+  <text x="246" y="190" class="zh body">親愛的客戶您好：</text>
+  <text x="246" y="214" class="zh body">您申請的下列憑證即將到期，請儘速辦理續約，</text>
+  <text x="246" y="236" class="zh body">以免網站出現安全性警告。</text>
+
+  <!-- 憑證資訊框 -->
+  <rect x="246" y="254" width="408" height="84" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect x="330" y="266" width="146" height="24" rx="4" fill="#fde68a"/>
+  <text x="262" y="284" class="zh body">網域名稱：</text>
+  <text x="336" y="284" class="mono" font-size="14" font-weight="700" fill="#0f172a">www.example.com</text>
+  <text x="262" y="318" class="zh body">到期日：2027 年 1 月 9 日</text>
+
+  <!-- 立即續約按鈕 -->
+  <rect x="246" y="358" width="132" height="40" rx="8" fill="#105a75"/>
+  <text x="312" y="383" text-anchor="middle" class="zh" font-size="15" font-weight="700" fill="#ffffff">立即續約</text>
+  <!-- 游標 -->
+  <path d="M362 382 l0 26 l7 -6 l5 11 l5 -2 l-5 -11 l9 0 z" fill="#ffffff" stroke="#0f172a" stroke-width="1.5" stroke-linejoin="round"/>
+
+  <!-- 注意事項 ①：網域名稱 -->
+  <rect x="16" y="230" width="190" height="92" rx="10" fill="#fff7ed" stroke="#f59e0b" stroke-width="1.5"/>
+  <circle cx="38" cy="254" r="12" fill="#d97706"/>
+  <text x="38" y="259" text-anchor="middle" class="zh" font-size="13" font-weight="700" fill="#ffffff">1</text>
+  <text x="58" y="259" class="zh note-b">記下網域名稱</text>
+  <text x="30" y="285" class="zh note">拿去跟資訊人員或</text>
+  <text x="30" y="305" class="zh note">外包廠商確認</text>
+  <path d="M206 300 C 290 316, 384 316, 398 296" fill="none" stroke="#b45309" stroke-width="2" marker-end="url(#a-note)"/>
+
+  <!-- 注意事項 ②：寄件者 -->
+  <rect x="694" y="70" width="190" height="92" rx="10" fill="#fff7ed" stroke="#f59e0b" stroke-width="1.5"/>
+  <circle cx="716" cy="94" r="12" fill="#d97706"/>
+  <text x="716" y="99" text-anchor="middle" class="zh" font-size="13" font-weight="700" fill="#ffffff">2</text>
+  <text x="736" y="99" class="zh note-b">寄件者是誰？</text>
+  <text x="708" y="125" class="zh note">是平常往來的 CA</text>
+  <text x="708" y="145" class="zh note">或經銷商嗎？</text>
+  <path d="M694 110 C 600 110, 520 104, 446 102" fill="none" stroke="#b45309" stroke-width="2" marker-end="url(#a-note)"/>
+
+  <!-- 注意事項 ③：不要點按鈕 -->
+  <rect x="694" y="300" width="190" height="112" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <circle cx="716" cy="324" r="12" fill="#dc2626"/>
+  <text x="716" y="329" text-anchor="middle" class="zh" font-size="13" font-weight="700" fill="#ffffff">3</text>
+  <text x="736" y="329" class="zh" font-size="14" font-weight="700" fill="#991b1b">先別點按鈕</text>
+  <text x="708" y="355" class="zh" font-size="13" fill="#7f1d1d">改從 CA 官方網站</text>
+  <text x="708" y="375" class="zh" font-size="13" fill="#7f1d1d">登入，或直接打電話</text>
+  <text x="708" y="395" class="zh" font-size="13" fill="#7f1d1d">向 CA 確認</text>
+  <path d="M694 360 C 560 360, 440 376, 392 378" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#a-warn)"/>
+</svg>
