@@ -41,11 +41,11 @@ SSL/TLS 憑證是用來向瀏覽器證明「這個網站真的是 `www.example.c
 
 各家 CA 最常提供的是以下兩種方法，**只要完成其中一種即可**：
 
-![網域控管權驗證的兩種常見方法：CA 在通知信中提供驗證值；方法一 HTTP 檔案驗證，把驗證值存成 CA 指定檔名的文字檔（有些 CA 會直接給檔案，讓申請者不需要手動複製貼上），放到網站的 /.well-known/pki-validation/ 目錄／資料夾下，讓 CA 連線讀取驗證值；方法二 DNS TXT 驗證，在 DNS 管理後台新增一筆內容（RDATA）為驗證值的 TXT 紀錄，讓 CA 能夠查詢。CA 讀到的驗證值與發給申請者的驗證值相符，就能通過驗證](../../assets/tech-column/domain-control-validation/dcv-two-methods.svg)
+![網域控管權驗證的兩種常見方法：CA 在通知信中提供驗證值；方法一 HTTP 檔案驗證，把驗證值存成 CA 指定檔名的文字檔（有些 CA 會直接給檔案，讓申請者不需要手動複製貼上），放到網站的 /.well-known/pki-validation/ 目錄／資料夾下，讓 CA 連線存取驗證值；方法二 DNS TXT 驗證，在 DNS 管理後台新增一筆內容（RDATA）為驗證值的 TXT 紀錄，讓 CA 能夠查詢。CA 讀到的驗證值與發給申請者的驗證值相符，就能通過驗證](../../assets/tech-column/domain-control-validation/dcv-two-methods.svg)
 
 <small>圖：HTTP 檔案驗證與 DNS TXT 驗證的運作方式</small>
 
-- **HTTP 檔案驗證**（[第 3.2.2.4.18 節](/server-cert-br/3-2-2-4-18/)「經約定之網站變更 v2」）：把驗證值存成 CA 指定檔名的文字檔（有些 CA 會直接給檔案，讓申請者不需要手動複製貼上），放到網站的 `/.well-known/pki-validation/` 目錄／資料夾下。CA 會用 `http://` 或 `https://` 連到申請的網域名稱，讀取驗證檔案，確認內容是否包含指定的驗證值。
+- **HTTP 檔案驗證**（[第 3.2.2.4.18 節](/server-cert-br/3-2-2-4-18/)「經約定之網站變更 v2」）：把驗證值存成 CA 指定檔名的文字檔（有些 CA 會直接給檔案，讓申請者不需要手動複製貼上），放到網站的 `/.well-known/pki-validation/` 目錄／資料夾下。CA 會用 `http://` 或 `https://` 連到申請的網域名稱，存取驗證檔案，確認內容是否包含指定的驗證值。
 - **DNS TXT 驗證**（[第 3.2.2.4.7 節](/server-cert-br/3-2-2-4-7/)「DNS 變更」）：在網域的 DNS 管理後台新增一筆 TXT 紀錄，內容（RDATA）填入驗證值。CA 會查詢這個網域的 TXT 紀錄，確認是否會出現指定的驗證值。
 
 兩種方法的差別如下：
@@ -54,7 +54,7 @@ SSL/TLS 憑證是用來向瀏覽器證明「這個網站真的是 `www.example.c
 | ---- | ---- | ---- |
 | 需要的權限 | 能把檔案上傳到網站（網站伺服器或主機後台） | 能登入網域的 DNS 管理後台 |
 | 萬用網域憑證（`*.example.com`） | 不能用 | 可以用 |
-| 多網域憑證 | 每個網域名稱都要能讀取驗證檔 | 網域名稱屬於同一個基礎網域時，多數 CA 允許只在上層網域設定一筆 TXT 紀錄 |
+| 多網域憑證 | 每個網域名稱都要能存取驗證檔 | 網域名稱屬於同一個基礎網域時，多數 CA 允許只在上層網域設定一筆 TXT 紀錄 |
 | 網站還沒上線 | 不能用（CA 連不到網站） | 可以用 |
 | 連接埠限制 | 只能透過 80（http）或 443（https） | 無 |
 
@@ -98,14 +98,14 @@ DNS TXT 驗證不需要動到網站本身，比較單純，**前提是要能登�
 
 因此，**驗證期間請不要封鎖國外 IP**：
 
-- 採用 HTTP 檔案驗證時，至少要讓國外 IP 能讀取 `/.well-known/pki-validation/` 底下的驗證檔。
+- 採用 HTTP 檔案驗證時，至少要讓國外 IP 能存取 `/.well-known/pki-validation/` 底下的驗證檔。
 - 採用 DNS TXT 驗證時，網域的 DNS 伺服器要能讓全世界查詢。
 
 各家 CA 的遠端網路視角在哪裡、用哪些 IP，不一定會公開，也可能隨時變更。如果資安政策不允許對國外開放網站，DNS TXT 驗證通常是比較容易的選擇，因為多數網域使用的 DNS 代管服務，大多對全世界提供查詢。採用自架 DNS 伺服器的政府機關、學校或企業，就需要注意是否有封鎖國外 IP 查詢的情況。
 
 <aside class="column-callout">
 <p class="column-callout-title">HTTP 檔案驗證只能使用 80 與 443 連接埠</p>
-<p>依<a href="/server-cert-br/3-2-2-4-18/">第 3.2.2.4.18 節</a>，CA 必須以 http 或 https 協定、透過「授權連接埠」讀取驗證檔。<a href="/server-cert-br/1-6-1/">第 1.6.1 節</a>定義的授權連接埠有 80、443、25、22 四個，搭配 http／https 時實際可用的就是 <strong>80（http）與 443（https）</strong>。網站如果只開在 8080、8443 等連接埠，就不能使用 HTTP 檔案驗證。</p>
+<p>依<a href="/server-cert-br/3-2-2-4-18/">第 3.2.2.4.18 節</a>，CA 必須以 http 或 https 協定、透過「授權連接埠」存取驗證檔。<a href="/server-cert-br/1-6-1/">第 1.6.1 節</a>定義的授權連接埠有 80、443、25、22 四個，搭配 http／https 時實際可用的就是 <strong>80（http）與 443（https）</strong>。網站如果只開在 8080、8443 等連接埠，就不能使用 HTTP 檔案驗證。</p>
 </aside>
 
 ## 五、驗證完成之後
@@ -124,7 +124,7 @@ DNS TXT 驗證不需要動到網站本身，比較單純，**前提是要能登�
 
 <aside class="column-callout">
 <p class="column-callout-title">ACME 也是同樣的驗證方法</p>
-<p>ACME 用戶端（例如 Certbot）自動申請憑證時，背後做的也是網域控管權驗證：http-01 是在 <code>/.well-known/acme-challenge/</code> 放置檔案（<a href="/server-cert-br/3-2-2-4-19/">第 3.2.2.4.19 節</a>），dns-01 是新增 <code>_acme-challenge</code> 開頭的 TXT 紀錄（<a href="/server-cert-br/3-2-2-4-7/">第 3.2.2.4.7 節</a>）。所以本系列文章提到的連接埠、國外 IP、CAA 等注意事項，同樣適用於 ACME。</p>
+<p>ACME 用戶端（例如 Certbot）自動申請憑證時，背後做的也是網域控管權驗證：http-01 是在 <code>/.well-known/acme-challenge/</code> 置放檔案（<a href="/server-cert-br/3-2-2-4-19/">第 3.2.2.4.19 節</a>），dns-01 是新增 <code>_acme-challenge</code> 開頭的 TXT 紀錄（<a href="/server-cert-br/3-2-2-4-7/">第 3.2.2.4.7 節</a>）。所以本系列文章提到的連接埠、國外 IP、CAA 等注意事項，同樣適用於 ACME。</p>
 </aside>
 
 ## 重點整理
