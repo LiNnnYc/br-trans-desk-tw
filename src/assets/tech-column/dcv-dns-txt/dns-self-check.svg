@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" width="900" height="470" role="img" aria-labelledby="t d">
+  <title id="t">用線上 Dig 工具或 nslookup 檢查 TXT 紀錄</title>
+  <desc id="d">左側是線上 Dig 工具的示意畫面：一、在名稱欄輸入申請憑證的網域，例如 example.com；二、紀錄類型選 TXT；三、查詢結果中出現剛剛設定的驗證值，就代表設定成功。同一個名稱底下可以同時有好幾筆 TXT 紀錄，例如 SPF 的 v=spf1，不會互相影響。右側是在命令提示字元輸入 nslookup -q=txt example.com 8.8.8.8，指定用公開的 DNS 伺服器查詢，結果同樣應該看到驗證值。</desc>
+  <style>
+    .zh { font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", sans-serif; }
+    .mono { font-family: Consolas, "SFMono-Regular", Menlo, monospace; }
+    .h { font-size: 15px; font-weight: 700; fill: #0f172a; }
+    .w { font-size: 15px; font-weight: 700; fill: #ffffff; }
+    .t { font-size: 13px; fill: #475569; }
+    .f { font-size: 13px; fill: #0f172a; }
+    .rr { font-size: 12px; fill: #0f172a; }
+    .hit { font-size: 12px; font-weight: 700; fill: #be123c; }
+    .num { font-size: 14px; font-weight: 700; fill: #ffffff; }
+    .con { font-size: 12px; fill: #e2e8f0; }
+    .cmd { font-size: 12px; fill: #fde047; }
+    .conhit { font-size: 12px; fill: #fda4af; font-weight: 700; }
+  </style>
+
+  <!-- 線上 Dig 工具 -->
+  <rect x="20" y="20" width="500" height="430" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+  <rect x="20" y="20" width="500" height="40" rx="6" fill="#105a75"/>
+  <text x="40" y="46" class="zh w">線上 Dig 工具（示意）</text>
+  <text x="40" y="88" class="zh t">名稱</text>
+  <line x1="40" y1="114" x2="500" y2="114" stroke="#94a3b8"/>
+  <text x="40" y="108" class="mono f">example.com</text>
+  <circle cx="200" cy="102" r="13" fill="#be123c"/><text x="200" y="107" text-anchor="middle" class="zh num">1</text>
+
+  <g class="mono f">
+    <text x="48" y="150">A</text><text x="108" y="150">AAAA</text><text x="178" y="150">CAA</text>
+    <text x="238" y="150">CNAME</text><text x="310" y="150">MX</text><text x="360" y="150">NS</text>
+  </g>
+  <rect x="404" y="132" width="56" height="28" rx="4" fill="#105a75"/>
+  <text x="432" y="151" text-anchor="middle" class="mono f" fill="#ffffff" font-weight="700">TXT</text>
+  <circle cx="482" cy="146" r="13" fill="#be123c"/><text x="482" y="151" text-anchor="middle" class="zh num">2</text>
+
+  <rect x="40" y="186" width="460" height="196" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="56" y="214" class="zh h">查詢結果</text>
+  <text x="56" y="244" class="mono rr">example.com.  3600  IN  TXT</text>
+  <text x="76" y="266" class="mono rr">"v=spf1 include:_spf.example.net ~all"</text>
+  <text x="56" y="300" class="mono rr">example.com.  3600  IN  TXT</text>
+  <rect x="70" y="308" width="300" height="24" fill="#ffe4e6"/>
+  <text x="76" y="325" class="mono hit">"CA 提供的驗證值"</text>
+  <circle cx="394" cy="320" r="13" fill="#be123c"/><text x="394" y="325" text-anchor="middle" class="zh num">3</text>
+  <text x="56" y="364" class="zh t">同一個名稱可以有好幾筆 TXT，彼此不影響</text>
+  <text x="40" y="420" class="zh t">出現剛剛設定的驗證值 → DNS TXT 設定成功</text>
+
+  <!-- nslookup -->
+  <rect x="550" y="20" width="330" height="300" rx="6" fill="#0c0c0c" stroke="#475569"/>
+  <rect x="550" y="20" width="330" height="30" rx="6" fill="#f1f5f9"/>
+  <text x="564" y="40" class="zh f">命令提示字元</text>
+  <text x="564" y="86" class="mono con">C:\&gt;<tspan class="cmd">nslookup -q=txt example.com 8.8.8.8</tspan></text>
+  <text x="564" y="130" class="mono con">伺服器:  dns.google</text>
+  <text x="564" y="148" class="mono con">Address:  8.8.8.8</text>
+  <text x="564" y="184" class="mono con">example.com  text =</text>
+  <text x="564" y="204" class="mono con">  "v=spf1 include:..."</text>
+  <text x="564" y="236" class="mono con">example.com  text =</text>
+  <text x="564" y="256" class="mono conhit">  "CA 提供的驗證值"</text>
+  <text x="550" y="352" class="zh t">最後的 8.8.8.8 是指定用公開 DNS 查詢，</text>
+  <text x="550" y="374" class="zh t">避免公司內部 DNS 的結果和外界不同。</text>
+  <text x="550" y="406" class="zh t">Linux／macOS 可用：</text>
+  <text x="550" y="428" class="mono f">dig TXT example.com @8.8.8.8 +short</text>
+</svg>

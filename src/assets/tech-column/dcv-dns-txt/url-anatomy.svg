@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" role="img" aria-labelledby="t d">
+  <title id="t">網址裡的 FQDN、主機名稱與基礎網域名稱</title>
+  <desc id="d">以 https://www.example.com.tw/path/... 為例：www.example.com.tw 整串是完全吻合網域名稱（FQDN），也就是申請憑證時填的網域名稱；最左邊的 www 是主機名稱，也有人稱為子網域；example.com.tw 是向網域註冊商購買的基礎網域名稱，俗稱主網域、根網域、裸網域。在 DNS 管理後台的 example.com.tw 網域裡新增紀錄時，名稱欄填 www 代表 www.example.com.tw；要設在 example.com.tw 本身，名稱欄填 @ 或留白，依平台而定。</desc>
+  <style>
+    .zh { font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", sans-serif; }
+    .mono { font-family: Consolas, "SFMono-Regular", Menlo, monospace; }
+    .url { font-size: 40px; font-weight: 700; fill: #334155; }
+    .lb { font-size: 18px; font-weight: 700; }
+    .sub { font-size: 14px; fill: #475569; }
+    .note { font-size: 14px; fill: #334155; }
+    .noteb { font-size: 14px; font-weight: 700; fill: #0f172a; }
+  </style>
+
+  <!-- FQDN 括號 -->
+  <path d="M218 92 V72 H610 V92" fill="none" stroke="#0284c7" stroke-width="4"/>
+  <text x="414" y="56" text-anchor="middle" class="zh lb" fill="#0284c7">完全吻合網域名稱（FQDN）＝申請憑證時填的網域名稱</text>
+
+  <text x="40" y="132" class="mono url">https://www.example.com.tw/path/...</text>
+  <!-- 字元位置以 Chrome 實測：www 為 x 216–282，example.com.tw 為 x 304–612，/path 從 x 612 開始 -->
+
+  <path d="M218 146 V166 H280 V146" fill="none" stroke="#d97706" stroke-width="4"/>
+  <text x="249" y="194" text-anchor="middle" class="zh lb" fill="#b45309">主機名稱</text>
+  <text x="249" y="216" text-anchor="middle" class="zh sub">（也有人叫子網域）</text>
+
+  <path d="M306 146 V166 H610 V146" fill="none" stroke="#15803d" stroke-width="4"/>
+  <text x="458" y="194" text-anchor="middle" class="zh lb" fill="#15803d">基礎網域名稱（Base Domain Name）</text>
+  <text x="458" y="214" text-anchor="middle" class="zh sub">俗稱主網域、根網域、裸網域</text>
+  <text x="458" y="233" text-anchor="middle" class="zh sub">向網域註冊商購買的網域就是這一段</text>
+
+  <rect x="40" y="252" width="820" height="128" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="60" y="282" class="zh noteb">在 DNS 管理後台（example.com.tw 這個網域）新增紀錄時，「名稱」欄位要填什麼？</text>
+  <text x="60" y="312" class="zh note">・紀錄要設在 www.example.com.tw：名稱填 <tspan class="mono">www</tspan></text>
+  <text x="60" y="338" class="zh note">・紀錄要設在 example.com.tw 本身：名稱填 <tspan class="mono">@</tspan> 或留白（依平台而定）</text>
+  <text x="60" y="364" class="zh note">・多數平台會自動在後面補上網域名稱，不需要輸入 example.com.tw 這一段</text>
+</svg>

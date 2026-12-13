@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 690" width="900" height="690" role="img" aria-labelledby="t d">
+  <title id="t">在 DNS 管理後台新增 TXT 紀錄的共通步驟（示意畫面）</title>
+  <desc id="d">一個通用的 DNS 管理後台示意畫面，用編號標出新增 TXT 紀錄的七個步驟。一、登入 DNS 管理後台。二、在左側選單進入 DNS 設定。三、在上方選擇要設定的網域 example.com，步驟二與三的順序可能相反。四、點擊紀錄清單上方的「新增紀錄」。清單中已經有 A、MX 與一筆 SPF 的 TXT 紀錄，原有的 TXT 紀錄不要修改或刪除。五、在新增紀錄的表單中，類型選 TXT。六、名稱填 @ 或留白代表網域本身，TTL 保持預設，內容完整貼上 CA 提供的驗證值。七、儲存後等待生效。</desc>
+  <style>
+    .zh { font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", sans-serif; }
+    .mono { font-family: Consolas, "SFMono-Regular", Menlo, monospace; }
+    .bar { font-size: 15px; font-weight: 700; fill: #ffffff; }
+    .barr { font-size: 13px; fill: #e2e8f0; }
+    .nav { font-size: 14px; fill: #334155; }
+    .navon { font-size: 14px; font-weight: 700; fill: #1d4ed8; }
+    .lab { font-size: 13px; fill: #475569; }
+    .th { font-size: 13px; font-weight: 700; fill: #334155; }
+    .td { font-size: 13px; fill: #0f172a; }
+    .ctl { font-size: 13px; fill: #0f172a; }
+    .val { font-size: 13px; font-weight: 700; fill: #9a3412; }
+    .h { font-size: 15px; font-weight: 700; fill: #0f172a; }
+    .btn { font-size: 13px; font-weight: 700; fill: #ffffff; }
+    .warn { font-size: 13px; font-weight: 700; fill: #9a3412; }
+    .hint { font-size: 12px; fill: #64748b; }
+    .num { font-size: 13px; font-weight: 700; fill: #ffffff; }
+    .lg { font-size: 14px; fill: #0f172a; }
+    .lgs { font-size: 14px; fill: #475569; }
+  </style>
+
+  <!-- 視窗外框與標題列 -->
+  <rect x="20" y="20" width="860" height="470" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M20 60 V30 A10 10 0 0 1 30 20 H870 A10 10 0 0 1 880 30 V60 Z" fill="#334155"/>
+  <text x="40" y="46" class="zh bar">DNS 代管服務後台（示意）</text>
+  <text x="860" y="45" text-anchor="end" class="zh barr">已登入 ▾</text>
+
+  <!-- 左側選單 -->
+  <rect x="21" y="60" width="160" height="429" fill="#f1f5f9"/>
+  <line x1="181" y1="60" x2="181" y2="489" stroke="#cbd5e1"/>
+  <text x="40" y="96" class="zh nav">網域總覽</text>
+  <rect x="30" y="112" width="142" height="30" rx="5" fill="#dbeafe"/>
+  <text x="40" y="132" class="zh navon">DNS 管理</text>
+  <text x="40" y="168" class="zh nav">帳單</text>
+  <text x="40" y="204" class="zh nav">帳號設定</text>
+
+  <!-- 網域選擇與新增按鈕 -->
+  <text x="212" y="94" class="zh lab">網域：</text>
+  <rect x="254" y="74" width="160" height="30" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="266" y="94" class="mono ctl">example.com</text>
+  <text x="400" y="94" text-anchor="end" class="zh ctl">▾</text>
+  <rect x="730" y="74" width="118" height="30" rx="5" fill="#2563eb"/>
+  <text x="789" y="94" text-anchor="middle" class="zh btn">＋ 新增紀錄</text>
+
+  <!-- 紀錄清單 -->
+  <rect x="212" y="116" width="636" height="28" fill="#f1f5f9"/>
+  <text x="224" y="135" class="zh th">名稱</text>
+  <text x="290" y="135" class="zh th">類型</text>
+  <text x="360" y="135" class="zh th">內容</text>
+  <text x="790" y="135" class="zh th">TTL</text>
+  <text x="224" y="165" class="mono td">@</text>
+  <text x="290" y="165" class="mono td">A</text>
+  <text x="360" y="165" class="mono td">203.0.113.10</text>
+  <text x="790" y="165" class="mono td">3600</text>
+  <line x1="212" y1="176" x2="848" y2="176" stroke="#e2e8f0"/>
+  <text x="224" y="195" class="mono td">@</text>
+  <text x="290" y="195" class="mono td">MX</text>
+  <text x="360" y="195" class="mono td">10 mail.example.com</text>
+  <text x="790" y="195" class="mono td">3600</text>
+  <rect x="212" y="206" width="636" height="30" fill="#fef3c7"/>
+  <text x="224" y="225" class="mono td">@</text>
+  <text x="290" y="225" class="mono td">TXT</text>
+  <text x="360" y="225" class="mono td">"v=spf1 include:_spf.example.net ~all"</text>
+  <text x="790" y="225" class="mono td">3600</text>
+  <line x1="212" y1="236" x2="848" y2="236" stroke="#e2e8f0"/>
+  <text x="360" y="258" class="zh warn">↑ 原有的 TXT 紀錄（例如 SPF），不要修改或刪除</text>
+
+  <!-- 新增紀錄表單 -->
+  <rect x="212" y="274" width="636" height="200" rx="8" fill="#fff7ed" stroke="#f59e0b" stroke-width="2"/>
+  <text x="228" y="302" class="zh h">新增紀錄</text>
+  <text x="228" y="342" class="zh lab">類型</text>
+  <rect x="266" y="322" width="96" height="30" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="278" y="342" class="mono ctl">TXT</text>
+  <text x="350" y="342" text-anchor="end" class="zh ctl">▾</text>
+  <text x="420" y="342" class="zh lab">名稱</text>
+  <rect x="456" y="322" width="110" height="30" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="468" y="342" class="mono ctl">@</text>
+  <text x="604" y="342" class="zh lab">TTL</text>
+  <rect x="636" y="322" width="110" height="30" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="648" y="342" class="zh ctl">預設</text>
+  <text x="734" y="342" text-anchor="end" class="zh ctl">▾</text>
+  <text x="228" y="388" class="zh lab">內容</text>
+  <rect x="266" y="368" width="566" height="30" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="278" y="388" class="zh val">CA 提供的驗證值</text>
+  <text x="266" y="420" class="zh hint">名稱填 @ 或留白代表網域本身；要設在 www.example.com 就填 www</text>
+  <rect x="752" y="430" width="80" height="30" rx="5" fill="#2563eb"/>
+  <text x="792" y="450" text-anchor="middle" class="zh btn">儲存</text>
+
+  <!-- 步驟編號 -->
+  <g class="zh">
+    <circle cx="790" cy="40" r="12" fill="#ea580c"/><text x="790" y="45" text-anchor="middle" class="num">1</text>
+    <circle cx="160" cy="127" r="12" fill="#ea580c"/><text x="160" y="132" text-anchor="middle" class="num">2</text>
+    <circle cx="430" cy="89" r="12" fill="#ea580c"/><text x="430" y="94" text-anchor="middle" class="num">3</text>
+    <circle cx="714" cy="89" r="12" fill="#ea580c"/><text x="714" y="94" text-anchor="middle" class="num">4</text>
+    <circle cx="380" cy="337" r="12" fill="#ea580c"/><text x="380" y="342" text-anchor="middle" class="num">5</text>
+    <circle cx="584" cy="337" r="12" fill="#ea580c"/><text x="584" y="342" text-anchor="middle" class="num">6</text>
+    <circle cx="736" cy="445" r="12" fill="#ea580c"/><text x="736" y="450" text-anchor="middle" class="num">7</text>
+  </g>
+
+  <!-- 對照說明 -->
+  <g class="zh">
+    <circle cx="40" cy="521" r="11" fill="#ea580c"/><text x="40" y="526" text-anchor="middle" class="num">1</text>
+    <text x="60" y="526" class="lg">登入 DNS 管理後台<tspan class="lgs">（網域註冊商、雲端平台或 DNS 代管服務的網站）</tspan></text>
+    <circle cx="40" cy="545" r="11" fill="#ea580c"/><text x="40" y="550" text-anchor="middle" class="num">2</text>
+    <text x="60" y="550" class="lg">進入 DNS 設定<tspan class="lgs">（名稱可能是 DNS 管理、DNS 區域、Hosted zones、Records 等）</tspan></text>
+    <circle cx="40" cy="569" r="11" fill="#ea580c"/><text x="40" y="574" text-anchor="middle" class="num">3</text>
+    <text x="60" y="574" class="lg">選擇要設定的網域<tspan class="lgs">（有些平台要先選網域，再進入 DNS 設定，步驟 2、3 的順序相反）</tspan></text>
+    <circle cx="40" cy="593" r="11" fill="#ea580c"/><text x="40" y="598" text-anchor="middle" class="num">4</text>
+    <text x="60" y="598" class="lg">點擊「新增紀錄」<tspan class="lgs">（不要直接修改清單中原有的紀錄）</tspan></text>
+    <circle cx="40" cy="617" r="11" fill="#ea580c"/><text x="40" y="622" text-anchor="middle" class="num">5</text>
+    <text x="60" y="622" class="lg">類型選 TXT</text>
+    <circle cx="40" cy="641" r="11" fill="#ea580c"/><text x="40" y="646" text-anchor="middle" class="num">6</text>
+    <text x="60" y="646" class="lg">填入名稱、TTL 與內容<tspan class="lgs">（TTL 保持預設；內容完整貼上 CA 通知信裡的驗證值，前後不要多出空白）</tspan></text>
+    <circle cx="40" cy="665" r="11" fill="#ea580c"/><text x="40" y="670" text-anchor="middle" class="num">7</text>
+    <text x="60" y="670" class="lg">儲存<tspan class="lgs">，等待生效後再自我檢測</tspan></text>
+  </g>
+</svg>
