@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" role="img" aria-labelledby="t d">
+  <title id="t">HTTP 檔案驗證的正確網址與常見錯誤</title>
+  <desc id="d">正確：以 http 或 https 連到申請的 FQDN，路徑緊接著 /.well-known/pki-validation/ 與驗證檔的檔名。錯誤一：驗證檔的路徑多了一層目錄，.well-known 必須緊接在網域名稱根目錄 / 後面。錯誤二：不能使用 8443 等自訂連接埠，HTTP 檔案驗證只能透過 80 或 443 連接埠。錯誤三：申請的是 example.com，卻把驗證檔放在 www.example.com；CA 爬網程式只會檢查申請單上的 FQDN，多網域憑證的每個 FQDN 都要能讀得到驗證檔。錯誤四：在檔案總管隱藏副檔名的情況下重新命名，檔名後面多了一個 .txt。</desc>
+  <style>
+    .zh { font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", sans-serif; }
+    .mono { font-family: Consolas, "SFMono-Regular", Menlo, monospace; }
+    .tag { font-size: 16px; font-weight: 700; fill: #ffffff; }
+    .url { font-size: 15px; fill: #0f172a; }
+    .bad { fill: #b91c1c; font-weight: 700; }
+    .why { font-size: 13px; fill: #475569; }
+    .mark-ok { font-size: 26px; font-weight: 700; fill: #15803d; }
+    .mark-ng { font-size: 26px; font-weight: 700; fill: #b91c1c; }
+  </style>
+
+  <rect x="24" y="20" width="132" height="34" rx="4" fill="#15803d"/>
+  <text x="90" y="43" text-anchor="middle" class="zh tag">正確的網址</text>
+  <text x="40" y="96" class="zh mark-ok">○</text>
+  <text x="84" y="94" class="mono url">https://申請的FQDN/.well-known/pki-validation/驗證檔的檔名</text>
+  <text x="84" y="118" class="zh why">http:// 也可以；路徑大小寫、檔名要和 CA 指定的完全一樣</text>
+
+  <rect x="24" y="150" width="132" height="34" rx="4" fill="#b91c1c"/>
+  <text x="90" y="173" text-anchor="middle" class="zh tag">常見的錯誤</text>
+
+  <text x="40" y="226" class="zh mark-ng">✕</text>
+  <text x="84" y="224" class="mono url">https://申請的FQDN<tspan class="bad">/portal</tspan>/.well-known/pki-validation/驗證檔的檔名</text>
+  <text x="84" y="248" class="zh why">驗證檔的路徑不能多一層目錄，.well-known 必須緊接在網域名稱根目錄 / 後面</text>
+
+  <text x="40" y="296" class="zh mark-ng">✕</text>
+  <text x="84" y="294" class="mono url">https://申請的FQDN<tspan class="bad">:8443</tspan>/.well-known/pki-validation/驗證檔的檔名</text>
+  <text x="84" y="318" class="zh why">不能使用自訂連接埠，HTTP 檔案驗證只能走 80（http）或 443（https）</text>
+
+  <text x="40" y="366" class="zh mark-ng">✕</text>
+  <text x="84" y="364" class="mono url">申請 example.com，卻放在 https://<tspan class="bad">www.</tspan>example.com/...</text>
+  <text x="84" y="388" class="zh why">CA 爬網程式只會檢查申請單上的 FQDN，多網域憑證的每個 FQDN 都要能讀得到驗證檔</text>
+
+  <text x="40" y="436" class="zh mark-ng">✕</text>
+  <text x="84" y="434" class="mono url">https://申請的FQDN/.well-known/pki-validation/驗證檔的檔名<tspan class="bad">.txt</tspan></text>
+  <text x="84" y="458" class="zh why">在檔案總管隱藏副檔名的情況下重新命名，檔名多了一個 .txt（實際檔名變成 xxx.txt.txt）</text>
+
+  <line x1="24" y1="490" x2="876" y2="490" stroke="#e2e8f0"/>
+  <text x="24" y="510" class="zh why">「申請的FQDN」指申請單上的網域名稱，例如 www.example.com；「驗證檔的檔名」以 CA 通知信為準。</text>
+</svg>

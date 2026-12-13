@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" role="img" aria-labelledby="t d">
+  <title id="t">用命令提示字元建立 .well-known\pki-validation 資料夾</title>
+  <desc id="d">左側是以系統管理員身分開啟的命令提示字元：先輸入 cd /d C:\inetpub\wwwroot 切換到網站根目錄，再輸入 mkdir .well-known\pki-validation 一次建立兩層資料夾。右側是完成後的資料夾結構：wwwroot 底下有 .well-known 資料夾，裡面是 pki-validation 資料夾，再把 CA 指定的驗證檔放進 pki-validation。</desc>
+  <style>
+    .zh { font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", sans-serif; }
+    .mono { font-family: Consolas, "SFMono-Regular", Menlo, monospace; }
+    .con { font-size: 14px; fill: #e2e8f0; }
+    .cmd { font-size: 14px; fill: #fde047; }
+    .win { font-size: 13px; fill: #0f172a; }
+    .h { font-size: 15px; font-weight: 700; fill: #0f172a; }
+    .tree { font-size: 14px; fill: #0f172a; }
+    .new { font-size: 14px; fill: #be123c; font-weight: 700; }
+    .note { font-size: 13px; fill: #475569; }
+  </style>
+
+  <!-- 命令提示字元 -->
+  <rect x="20" y="20" width="500" height="300" rx="6" fill="#0c0c0c" stroke="#475569"/>
+  <rect x="20" y="20" width="500" height="30" rx="6" fill="#f1f5f9"/>
+  <text x="34" y="40" class="zh win">系統管理員: 命令提示字元</text>
+  <text x="34" y="80" class="mono con">Microsoft Windows [版本 10.0.xxxxx]</text>
+  <text x="34" y="122" class="mono con">C:\Windows\System32&gt;<tspan class="cmd">cd /d C:\inetpub\wwwroot</tspan></text>
+  <text x="34" y="164" class="mono con">C:\inetpub\wwwroot&gt;<tspan class="cmd">mkdir .well-known\pki-validation</tspan></text>
+  <text x="34" y="206" class="mono con">C:\inetpub\wwwroot&gt;_</text>
+
+  <!-- 資料夾結構 -->
+  <rect x="560" y="20" width="320" height="300" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="580" y="52" class="zh h">完成後的資料夾結構</text>
+  <text x="580" y="92" class="mono tree">📁 C:\inetpub\wwwroot</text>
+  <text x="600" y="122" class="mono tree">├ iisstart.htm</text>
+  <text x="600" y="150" class="mono tree">├ web.config</text>
+  <text x="600" y="178" class="mono new">└ 📁 .well-known</text>
+  <text x="640" y="206" class="mono new">└ 📁 pki-validation</text>
+  <text x="680" y="234" class="mono tree">└ 📄 驗證檔的檔名</text>
+  <text x="580" y="276" class="zh note">最後把 CA 指定的驗證檔</text>
+  <text x="580" y="298" class="zh note">放進 pki-validation 資料夾</text>
+
+  <text x="20" y="356" class="zh note">C:\inetpub\wwwroot 是 IIS 預設站台的根目錄；您的站台若在其他位置，請換成實際路徑。</text>
+  <text x="20" y="380" class="zh note">cd 加上 /d 才能同時切換磁碟機（例如網站放在 D 槽）。</text>
+</svg>
