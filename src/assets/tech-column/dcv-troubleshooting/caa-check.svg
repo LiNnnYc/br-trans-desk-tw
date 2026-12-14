@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 390" width="900" height="390" role="img" aria-labelledby="t d">
+  <title id="t">CAA 紀錄如何讓憑證申請失敗，以及兩種修正方式</title>
+  <desc id="d">流程圖：B 家 CA（簽發者網域名稱 b-ca.example）簽發前檢查 example.com 的 CAA 紀錄。目前的 CAA 紀錄是 0 issue "a-ca.example"，只允許 A 家 CA 簽發 example.com 及其子網域的憑證；CAA 紀錄沒有 b-ca.example，所以拒絕簽發。修正方式一：新增一筆 0 issue "b-ca.example"，A、B 兩家都能簽發，原本的紀錄可以保留。修正方式二：刪除所有 CAA 紀錄，任何 CA 都可以簽發；當初會設定 CAA 紀錄可能跟資安政策有關，刪除前請先詢問資安人員或者當初設定的人。</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#105a75"/>
+    </marker>
+    <marker id="arr-ng" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+  <style>
+    .zh { font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", sans-serif; }
+    .mono { font-family: Consolas, "SFMono-Regular", Menlo, monospace; }
+    .h { font-size: 16px; font-weight: 700; fill: #0f172a; }
+    .t { font-size: 13px; fill: #334155; }
+    .rr { font-size: 14px; fill: #0f172a; }
+    .add { font-size: 14px; fill: #15803d; font-weight: 700; }
+    .ng { font-size: 14px; font-weight: 700; fill: #b91c1c; }
+    .w { font-size: 15px; font-weight: 700; fill: #ffffff; }
+  </style>
+
+  <!-- 流程：B 家 CA → 簽發前檢查 → CAA 紀錄 → 拒絕簽發 -->
+  <rect x="20" y="43" width="150" height="104" rx="10" fill="#105a75"/>
+  <text x="95" y="80" text-anchor="middle" class="zh w">B 家 CA</text>
+  <text x="95" y="104" text-anchor="middle" class="zh w" style="font-weight:400;font-size:13px">簽發者網域名稱：</text>
+  <text x="95" y="124" text-anchor="middle" class="mono w" style="font-weight:400;font-size:13px">b-ca.example</text>
+
+  <path d="M172 95 H274" stroke="#105a75" stroke-width="2.5" marker-end="url(#arr)"/>
+  <text x="223" y="85" text-anchor="middle" class="zh t">簽發前檢查</text>
+
+  <rect x="280" y="20" width="370" height="150" rx="10" fill="#e8f6fc" stroke="#37b8eb" stroke-width="2"/>
+  <text x="296" y="50" class="zh h">example.com 目前的 CAA 紀錄</text>
+  <rect x="296" y="64" width="338" height="34" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="308" y="86" class="mono rr">example.com. CAA 0 issue "a-ca.example"</text>
+  <text x="296" y="128" class="zh t">只允許 A 家 CA（a-ca.example）</text>
+  <text x="296" y="150" class="zh t">簽發 example.com 及其子網域的憑證</text>
+
+  <path d="M652 95 H774" stroke="#b91c1c" stroke-width="2.5" marker-end="url(#arr-ng)"/>
+  <text x="713" y="118" text-anchor="middle" class="zh t" style="fill:#b91c1c">CAA 紀錄沒有</text>
+  <text x="713" y="136" text-anchor="middle" class="mono t" style="fill:#b91c1c">b-ca.example</text>
+
+  <rect x="780" y="70" width="100" height="50" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="830" y="101" text-anchor="middle" class="zh ng" style="font-size:15px">拒絕簽發</text>
+
+  <!-- 修正 -->
+  <text x="20" y="222" class="zh h">修正方式（擇一）</text>
+  <rect x="20" y="236" width="420" height="134" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+  <text x="40" y="266" class="zh h">一、新增允許 B 家 CA 簽發憑證的 CAA 紀錄</text>
+  <text x="40" y="300" class="mono rr">example.com. CAA 0 issue "a-ca.example"</text>
+  <text x="40" y="326" class="mono add">example.com. CAA 0 issue "b-ca.example"</text>
+  <text x="40" y="354" class="zh t">A、B 兩家都能簽發；原本的紀錄可以保留</text>
+
+  <rect x="460" y="236" width="420" height="134" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+  <text x="480" y="266" class="zh h">二、刪除所有 CAA 紀錄</text>
+  <text x="480" y="300" class="zh t">網域沒有任何 CAA 紀錄時，任何 CA 都可以簽發。</text>
+  <text x="480" y="326" class="zh t">當初會設定 CAA 紀錄可能跟資安政策有關，</text>
+  <text x="480" y="350" class="zh t">刪除前請先詢問資安人員或者當初設定的人。</text>
+</svg>
