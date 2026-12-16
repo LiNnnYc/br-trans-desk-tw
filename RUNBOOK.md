@@ -231,6 +231,22 @@ npm run preview
 2. `npm run build`、開 `/glossary/` 確認新增術語有出現在正確字母分組。
 3. 章節新譯文中若引用了術語，第一次出現處需可由 `GlossaryTooltip` 顯示英文原文（M2 階段全面套用）。
 
+### 5.5 IndexNow 通知（Bing 等搜尋引擎）
+
+不需要帳號。`public/<金鑰>.txt` 是 IndexNow 金鑰檔（內容就是金鑰，本來就是公開的），**不要刪、不要改名**。Google 不參與 IndexNow。
+
+發布新頁面或修改頁面後，**等 Actions 部署完成**再執行（腳本讀的是線上 sitemap，也會先確認線上金鑰檔）：
+
+```sh
+npm run indexnow -- tech-column-blog/新文章/ news/新消息/     # 指定網址（Git Bash 下不要以 / 開頭）
+npm run indexnow -- --since 2026-12-16                        # sitemap lastmod 在這天以後的網址
+npm run indexnow -- --since 2026-12-16 --dry-run              # 只列出，不送出
+```
+
+- 只送有變動的網址；`--all`（全站）只在第一次用過，不要重複送。
+- sitemap 裡沒有 lastmod 的頁面（沒有可靠日期的頁面），`--since` 選不到，請直接指定網址。
+- 回應 `202` 表示金鑰驗證中，屬正常；`403`／`422` 通常是金鑰檔還沒部署上線。
+
 ---
 
 ## 6. 已知雷區
