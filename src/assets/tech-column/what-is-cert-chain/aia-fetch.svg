@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-labelledby="t d">
+  <title id="t">伺服器漏裝中繼憑證時，有的客戶端會用 AIA 補鏈，有的會直接出錯</title>
+  <desc id="d">伺服器只送出用戶憑證，沒有送出中繼憑證。電腦版的 Chrome、Edge、Safari 等瀏覽器會讀取用戶憑證「憑證機構資訊存取（AIA）」欄位裡的 caIssuers 網址，從 CA 的網站下載中繼憑證，補齊憑證鏈後網頁正常開啟。Android App 與 App 內嵌網頁、呼叫 API 的程式、部分手機瀏覽器則不會自動下載，找不到通往根憑證的路徑，顯示憑證錯誤、連線失敗。</desc>
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#105a75"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#15803d"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+  <style>
+    .zh { font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", sans-serif; }
+    .mono { font-family: Consolas, "SFMono-Regular", Menlo, monospace; }
+    .h { font-size: 16px; font-weight: 700; fill: #0f172a; }
+    .t { font-size: 13px; fill: #334155; }
+    .w { font-size: 16px; font-weight: 700; fill: #ffffff; }
+    .ok { font-size: 15px; font-weight: 700; fill: #15803d; }
+    .ng { font-size: 15px; font-weight: 700; fill: #b91c1c; }
+  </style>
+
+  <!-- 伺服器 -->
+  <rect x="20" y="132" width="200" height="136" rx="10" fill="#105a75"/>
+  <text x="120" y="163" text-anchor="middle" class="zh w">網站伺服器</text>
+  <rect x="38" y="180" width="164" height="30" rx="5" fill="#dcfce7"/>
+  <text x="120" y="200" text-anchor="middle" class="zh t" style="fill:#0f172a">用戶憑證</text>
+  <rect x="38" y="220" width="164" height="30" rx="5" fill="none" stroke="#fca5a5" stroke-dasharray="5 4"/>
+  <text x="120" y="240" text-anchor="middle" class="zh t" style="fill:#fecaca">中繼憑證（漏裝）</text>
+
+  <path d="M222 170 C 268 170, 256 90, 296 90 H320" fill="none" stroke="#105a75" stroke-width="2.5" marker-end="url(#arr-b)"/>
+  <path d="M222 230 C 268 230, 256 310, 296 310 H320" fill="none" stroke="#105a75" stroke-width="2.5" marker-end="url(#arr-b)"/>
+  <text x="120" y="294" text-anchor="middle" class="zh t" style="fill:#105a75;font-weight:700">TLS 交握時只送出用戶憑證</text>
+
+  <!-- 上：電腦版瀏覽器 -->
+  <rect x="324" y="40" width="230" height="100" rx="10" fill="#ffffff" stroke="#105a75" stroke-width="2"/>
+  <text x="439" y="70" text-anchor="middle" class="zh h">電腦版瀏覽器</text>
+  <text x="439" y="94" text-anchor="middle" class="zh t">Chrome、Edge、Safari 等</text>
+  <text x="439" y="118" text-anchor="middle" class="zh t">讀取用戶憑證的 AIA 欄位</text>
+
+  <path d="M556 90 H 610" stroke="#15803d" stroke-width="2.5" marker-end="url(#arr-g)"/>
+  <rect x="616" y="40" width="160" height="100" rx="10" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="696" y="70" text-anchor="middle" class="zh h">CA 的網站</text>
+  <text x="696" y="94" text-anchor="middle" class="zh t">瀏覽器依 caIssuers 網址</text>
+  <text x="696" y="116" text-anchor="middle" class="zh t">下載中繼憑證</text>
+
+  <path d="M778 90 H 812" stroke="#15803d" stroke-width="2.5" marker-end="url(#arr-g)"/>
+  <rect x="818" y="50" width="124" height="80" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+  <text x="880" y="84" text-anchor="middle" class="zh ok">補齊憑證鏈</text>
+  <text x="880" y="108" text-anchor="middle" class="zh ok">網頁正常</text>
+
+  <!-- 下：不會補鏈的客戶端 -->
+  <rect x="324" y="250" width="450" height="120" rx="10" fill="#ffffff" stroke="#105a75" stroke-width="2"/>
+  <text x="549" y="280" text-anchor="middle" class="zh h">不會自動補鏈的客戶端</text>
+  <text x="340" y="308" class="zh t">・Android App、App 內嵌的網頁</text>
+  <text x="340" y="332" class="zh t">・呼叫 API 的程式（curl、Java、Python 等）、其他伺服器</text>
+  <text x="340" y="356" class="zh t">・部分手機瀏覽器、舊版系統</text>
+
+  <path d="M776 310 H 812" stroke="#b91c1c" stroke-width="2.5" marker-end="url(#arr-r)"/>
+  <rect x="818" y="270" width="124" height="80" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="880" y="304" text-anchor="middle" class="zh ng">找不到根憑證</text>
+  <text x="880" y="328" text-anchor="middle" class="zh ng">連線失敗</text>
+</svg>

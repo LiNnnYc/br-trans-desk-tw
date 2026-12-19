@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" width="900" height="360" role="img" aria-labelledby="t d">
+  <title id="t">CA 寄來的憑證壓縮檔裡通常有兩到三張憑證</title>
+  <desc id="d">示意圖：解開 CA 寄來的憑證壓縮檔，裡面有三個檔案。www_example_com.cer 是用戶（終端個體）憑證，一定要安裝；intermediate.crt（也可能叫 ca-bundle.crt 或 chain.pem）是中繼憑證；root.crt 是根憑證。中繼憑證與根憑證要不要裝，就是本文的主題。檔名、檔案數量與格式依 CA 而不同。</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#105a75"/>
+    </marker>
+  </defs>
+  <style>
+    .zh { font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", sans-serif; }
+    .mono { font-family: Consolas, "SFMono-Regular", Menlo, monospace; }
+    .h { font-size: 16px; font-weight: 700; fill: #0f172a; }
+    .t { font-size: 13px; fill: #334155; }
+    .fn { font-size: 15px; font-weight: 700; fill: #0f172a; }
+    .w { font-size: 15px; font-weight: 700; fill: #ffffff; }
+  </style>
+
+  <!-- 壓縮檔（Windows 資料夾風格的黃色圖示） -->
+  <path d="M67 139 a6 6 0 0 1 6 -6 h27 a6 6 0 0 1 4.5 2 l7 8 h45.5 a6 6 0 0 1 6 6 v50 h-96 z" fill="#e5a50a"/>
+  <rect x="67" y="150" width="96" height="57" rx="6" fill="#ffd45e"/>
+  <rect x="67" y="201" width="96" height="6" rx="3" fill="#f5b829"/>
+  <rect x="129" y="150" width="14" height="57" fill="#f0b429"/>
+  <g fill="#6b7280">
+    <rect x="131" y="153" width="6" height="3"/>
+    <rect x="135" y="158" width="6" height="3"/>
+    <rect x="131" y="163" width="6" height="3"/>
+    <rect x="135" y="168" width="6" height="3"/>
+    <rect x="131" y="173" width="6" height="3"/>
+  </g>
+  <rect x="130" y="179" width="12" height="15" rx="2.5" fill="#f8fafc" stroke="#6b7280" stroke-width="1.5"/>
+  <rect x="134" y="187" width="4" height="4" rx="1" fill="#6b7280"/>
+  <text x="115" y="232" text-anchor="middle" class="zh h">CA 寄來的憑證壓縮檔</text>
+  <text x="115" y="254" text-anchor="middle" class="mono t">www_example_com.zip</text>
+
+  <path d="M178 172 H268" stroke="#105a75" stroke-width="2.5" marker-end="url(#arr)"/>
+  <text x="222" y="160" text-anchor="middle" class="zh t">解壓縮</text>
+
+  <!-- 檔案 1：用戶憑證 -->
+  <g>
+    <path d="M280 30 h330 l20 20 v60 h-350 z" fill="#ffffff" stroke="#105a75" stroke-width="2"/>
+    <text x="300" y="62" class="mono fn">www_example_com.cer</text>
+    <text x="300" y="88" class="zh t">用戶（終端個體）憑證，也就是網站的憑證</text>
+    <rect x="660" y="48" width="200" height="44" rx="22" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+    <text x="760" y="76" text-anchor="middle" class="zh" style="font-size:15px;font-weight:700;fill:#15803d">一定要安裝</text>
+  </g>
+
+  <!-- 檔案 2：中繼憑證 -->
+  <g>
+    <path d="M280 135 h330 l20 20 v60 h-350 z" fill="#ffffff" stroke="#37b8eb" stroke-width="2"/>
+    <text x="300" y="167" class="mono fn">intermediate.crt</text>
+    <text x="300" y="193" class="zh t">中繼憑證（也可能叫 ca-bundle.crt、chain.pem）</text>
+  </g>
+
+  <!-- 檔案 3：根憑證 -->
+  <g>
+    <path d="M280 240 h330 l20 20 v60 h-350 z" fill="#ffffff" stroke="#37b8eb" stroke-width="2"/>
+    <text x="300" y="272" class="mono fn">root.crt</text>
+    <text x="300" y="298" class="zh t">根憑證</text>
+  </g>
+
+  <!-- 這兩個要不要裝？ -->
+  <path d="M645 145 h12 v170 h-12" fill="none" stroke="#b45309" stroke-width="2"/>
+  <path d="M657 230 H672" stroke="#b45309" stroke-width="2"/>
+  <rect x="676" y="200" width="184" height="60" rx="10" fill="#fff7ed" stroke="#b45309" stroke-width="1.5"/>
+  <text x="768" y="226" text-anchor="middle" class="zh" style="font-size:15px;font-weight:700;fill:#b45309">這兩個要不要裝？</text>
+  <text x="768" y="247" text-anchor="middle" class="zh t" style="fill:#b45309">本文的主題</text>
+
+  <text x="30" y="345" class="zh t" style="fill:#64748b">註：檔名、檔案數量與格式（.crt、.cer、.pem、.p7b 等）依 CA 而不同；有些 CA 會把中繼憑證與根憑證合成一個「CA 憑證」檔案。</text>
+</svg>

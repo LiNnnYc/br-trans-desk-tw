@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" role="img" aria-labelledby="t d">
+  <title id="t">舊根憑證到期後，大多數裝置驗證憑證鏈時會改走新根憑證的路徑</title>
+  <desc id="d">原本的憑證鏈排成一直線：用戶憑證、中繼憑證、由 Old Root 簽發的交互憑證、舊根憑證 Old Root。新、舊根憑證都存放在裝置的本機信任庫，不是由伺服器送出。舊根憑證已經到期，這條舊路徑中斷，只信任舊根憑證的舊裝置會驗證失敗，不檢查根憑證到期日的裝置（例如舊版 Android）例外。中繼憑證另外分岔出一條新路徑，直接串鏈到新根憑證 New Root；新根憑證已收錄在信任庫中，大多數裝置驗證憑證鏈時會改走新路徑，網站仍可正常使用。交互憑證與新根憑證的主體與公鑰相同，所以中繼憑證往上走有兩條路徑可選。</desc>
+  <defs>
+    <marker id="arr-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#15803d"/>
+    </marker>
+  </defs>
+  <style>
+    .zh { font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", sans-serif; }
+    .mono { font-family: Consolas, "SFMono-Regular", Menlo, monospace; }
+    .h { font-size: 15px; font-weight: 700; fill: #0f172a; }
+    .t { font-size: 13px; fill: #334155; }
+    .gb { font-size: 14px; font-weight: 700; fill: #15803d; }
+    .rb { font-size: 14px; font-weight: 700; fill: #b91c1c; }
+    .pill { font-size: 13px; font-weight: 700; fill: #ffffff; }
+    .s { font-size: 12px; fill: #64748b; }
+  </style>
+
+  <text x="20" y="34" class="zh gb" style="font-size:16px">舊根憑證到期後，大多數裝置驗證憑證鏈時會改走新路徑</text>
+
+  <!-- ===== 新路徑（分岔，上方） ===== -->
+  <text x="486" y="54" class="zh s">裝置的本機信任庫</text>
+  <rect x="486" y="62" width="220" height="108" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="596" y="88" text-anchor="middle" class="zh h">新根憑證</text>
+  <text x="500" y="114" class="zh t">主體：<tspan class="mono">New Root</tspan></text>
+  <text x="500" y="136" class="zh t">簽發者：<tspan class="mono">New Root</tspan></text>
+  <text x="500" y="158" class="zh t">公開金鑰：New Root 的公鑰</text>
+
+  <text x="726" y="108" class="zh gb">✓ 已收錄在信任庫中</text>
+  <text x="726" y="132" class="zh t">驗證成功，網站正常使用</text>
+
+  <!-- 分岔線：中繼憑證 → 新根憑證 -->
+  <path d="M334 256 C 334 150, 380 116, 480 116" fill="none" stroke="#15803d" stroke-width="3" marker-end="url(#arr-g)"/>
+  <rect x="270" y="150" width="62" height="24" rx="12" fill="#15803d"/>
+  <text x="301" y="167" text-anchor="middle" class="zh pill">新路徑</text>
+
+  <!-- ===== 舊路徑（一直線） ===== -->
+  <!-- 用戶憑證 -->
+  <rect x="20" y="258" width="170" height="92" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="105" y="294" text-anchor="middle" class="zh h">用戶憑證</text>
+  <text x="105" y="320" text-anchor="middle" class="mono t">www.example.com</text>
+
+  <path d="M192 304 H236" stroke="#334155" stroke-width="2" marker-end="url(#arr-k)"/>
+
+  <!-- 中繼憑證 -->
+  <rect x="242" y="258" width="184" height="92" rx="8" fill="#e8f6fc" stroke="#37b8eb" stroke-width="2"/>
+  <text x="334" y="286" text-anchor="middle" class="zh h">中繼憑證</text>
+  <text x="256" y="312" class="zh t">主體：<tspan class="mono">Issuing CA</tspan></text>
+  <text x="256" y="334" class="zh t">簽發者：<tspan class="mono">New Root</tspan></text>
+
+  <path d="M428 304 H480" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#arr-s)"/>
+  <rect x="426" y="364" width="62" height="24" rx="12" fill="#94a3b8"/>
+  <text x="457" y="381" text-anchor="middle" class="zh pill">舊路徑</text>
+
+  <!-- 交互憑證 -->
+  <rect x="486" y="250" width="220" height="108" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+  <text x="596" y="276" text-anchor="middle" class="zh h" style="fill:#475569">交互憑證</text>
+  <text x="500" y="302" class="zh t">主體：<tspan class="mono">New Root</tspan></text>
+  <text x="500" y="324" class="zh t">簽發者：<tspan class="mono">Old Root</tspan></text>
+  <text x="500" y="346" class="zh t">公開金鑰：New Root 的公鑰</text>
+
+  <path d="M708 304 H736" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#arr-s)"/>
+
+  <!-- 舊根憑證（已到期） -->
+  <text x="742" y="252" class="zh s">裝置的本機信任庫</text>
+  <rect x="742" y="260" width="198" height="88" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="841" y="286" text-anchor="middle" class="zh h" style="fill:#475569">舊根憑證</text>
+  <text x="756" y="312" class="zh t">主體：<tspan class="mono">Old Root</tspan></text>
+  <text x="756" y="334" class="zh t">簽發者：<tspan class="mono">Old Root</tspan></text>
+  <g transform="rotate(-8 898 222)">
+    <rect x="846" y="206" width="104" height="32" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+    <text x="898" y="228" text-anchor="middle" class="zh rb" style="font-size:15px">✗ 已到期</text>
+  </g>
+  <text x="841" y="378" text-anchor="middle" class="zh rb">只信任舊根憑證的舊裝置：驗證失敗</text>
+  <text x="841" y="400" text-anchor="middle" class="zh t">（不檢查根憑證到期日的裝置例外，</text>
+  <text x="841" y="418" text-anchor="middle" class="zh t">例如舊版 Android）</text>
+
+  <!-- 「相同」標示 -->
+  <path d="M596 172 V248" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="528" y="196" width="136" height="28" rx="14" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="596" y="215" text-anchor="middle" class="zh s" style="fill:#334155">主體與公鑰相同</text>
+
+  <!-- 說明 -->
+  <text x="20" y="400" class="zh t">交互憑證與新根憑證的主體與公鑰相同，</text>
+  <text x="20" y="420" class="zh t">所以中繼憑證往上走有兩條路徑可選</text>
+  <rect x="20" y="436" width="34" height="18" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="62" y="450" class="zh t">虛線框：存放在裝置本機信任庫的根憑證，不是由伺服器送出</text>
+</svg>
