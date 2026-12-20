@@ -512,7 +512,7 @@ CA/Browser Forum《網路與憑證系統安全要求》（Network and Certificat
 
 **法人（Legal Entity）**：於一國法律制度中具合法地位之社團、公司、合夥、獨資、信託、政府機關或其他實體。
 
-**Linting（語法檢查）**：針對預簽憑證（[RFC 6962](https://datatracker.ietf.org/doc/html/rfc6962)）、憑證、憑證廢止清冊（CRL）或線上憑證狀態協定（OCSP）回應等已完成數位簽章之資料，或待簽章的資料物件，例如 `tbsCertificate`（如 [RFC 5280, 第 4.1.1.1 節](https://datatracker.ietf.org/doc/html/rfc5280#section-4.1.1.1) 所述），檢查其內容是否符合《基本要求》所定義之剖繪及要求的流程。
+**Linting（語法檢查）**：針對預簽憑證（[RFC 6962](https://datatracker.ietf.org/doc/html/rfc6962)）、憑證、憑證廢止清冊（CRL）或線上憑證狀態協定（OCSP）回應訊息等已完成數位簽章之資料，或待簽章的資料物件，例如 `tbsCertificate`（如 [RFC 5280, 第 4.1.1.1 節](https://datatracker.ietf.org/doc/html/rfc5280#section-4.1.1.1) 所述），檢查其內容是否符合《基本要求》所定義之剖繪及要求的流程。
 
 **多視角簽發佐證（Multi-Perspective Issuance Corroboration）**：於憑證簽發前，由其他網路視角（Network Perspectives）佐證主要網路視角（Primary Network Perspective）在網域驗證及 CAA 檢查時所做判定之流程。
 
@@ -2134,7 +2134,7 @@ CA **應（SHALL）**向用戶、信賴憑證者（Relying Party）、應用軟�
 
 #### 4.9.9 線上憑證廢止與狀態檢查之可用性
 
-線上憑證狀態協定（Online Certificate Status Protocol，OCSP）回應之效期區間為 `thisUpdate` 與 `nextUpdate` 欄位間之時間差（包含 `thisUpdate` 與 `nextUpdate`）。計算時間差的時候，3,600 秒應視為 1 小時，86,400 秒應視為 1 日，不考慮閏秒。
+線上憑證狀態協定（Online Certificate Status Protocol，OCSP）回應訊息之效期區間為 `thisUpdate` 與 `nextUpdate` 欄位間之時間差（包含 `thisUpdate` 與 `nextUpdate`）。計算時間差的時候，3,600 秒應視為 1 小時，86,400 秒應視為 1 日，不考慮閏秒。
 
 憑證序號符合下列情形之一者，視為「已分配（assigned）」：
 
@@ -2220,7 +2220,7 @@ OCSP 回應訊息**應（MUST）**符合 [RFC 6960](https://datatracker.ietf.org
 
 #### 4.10.1 服務特性
 
-於已廢止憑證之到期日前，**不得（MUST NOT）**移除憑證廢止清冊（CRL）或線上憑證狀態協定（OCSP）回應中之該憑證廢止資訊。
+於已廢止憑證之到期日前，**不得（MUST NOT）**移除憑證廢止清冊（CRL）或線上憑證狀態協定（OCSP）回應訊息中之該憑證廢止資訊。
 
 <a id="4102-service-availability"></a>
 
@@ -4660,7 +4660,7 @@ CA **不得（MUST NOT）**同時將 `onlyContainsUserCerts` 及 `onlyContainsCA
 
 ### 7.3 線上憑證狀態協定（OCSP）剖繪
 
-若線上憑證狀態協定（Online Certificate Status Protocol，OCSP）回應是針對根憑證機構（Root CA）憑證或下屬憑證機構（Subordinate CA）憑證（包括交互認證之下屬憑證機構憑證），且該憑證已遭廢止，則 `CertStatus` 之 `RevokedInfo` 中的 `revocationReason` 欄位**應（MUST）**存在。
+若線上憑證狀態協定（Online Certificate Status Protocol，OCSP）回應訊息是針對根憑證機構（Root CA）憑證或下屬憑證機構（Subordinate CA）憑證（包括交互認證之下屬憑證機構憑證），且該憑證已遭廢止，則 `CertStatus` 之 `RevokedInfo` 中的 `revocationReason` 欄位**應（MUST）**存在。
 
 所指定的 `CRLReason` **應（MUST）**包含[第 7.2.2 節](#722-crl-and-crl-entry-extensions)規定可用於 CRL 的值。
 

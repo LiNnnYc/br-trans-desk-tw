@@ -1406,7 +1406,7 @@
 
 <p><strong>法人（Legal Entity）</strong>：於一國法律制度中具合法地位之社團、公司、合夥、獨資、信託、政府機關或其他實體。</p>
 
-<p><strong>Linting（語法檢查）</strong>：針對預簽憑證（<a href="https://datatracker.ietf.org/doc/html/rfc6962">RFC 6962</a>）、憑證、憑證廢止清冊（CRL）或線上憑證狀態協定（OCSP）回應等已完成數位簽章之資料，或待簽章的資料物件，例如 <code>tbsCertificate</code>（如 <a href="https://datatracker.ietf.org/doc/html/rfc5280#section-4.1.1.1">RFC 5280, 第 4.1.1.1 節</a> 所述），檢查其內容是否符合《基本要求》所定義之剖繪及要求的流程。</p>
+<p><strong>Linting（語法檢查）</strong>：針對預簽憑證（<a href="https://datatracker.ietf.org/doc/html/rfc6962">RFC 6962</a>）、憑證、憑證廢止清冊（CRL）或線上憑證狀態協定（OCSP）回應訊息等已完成數位簽章之資料，或待簽章的資料物件，例如 <code>tbsCertificate</code>（如 <a href="https://datatracker.ietf.org/doc/html/rfc5280#section-4.1.1.1">RFC 5280, 第 4.1.1.1 節</a> 所述），檢查其內容是否符合《基本要求》所定義之剖繪及要求的流程。</p>
 
 <p><strong>多視角簽發佐證（Multi-Perspective Issuance Corroboration）</strong>：於憑證簽發前，由其他網路視角（Network Perspectives）佐證主要網路視角（Primary Network Perspective）在網域驗證及 CAA 檢查時所做判定之流程。</p>
 
@@ -3387,7 +3387,7 @@
 原文 ↗
 </a> </span> </h4> <div class="clause-body">
 
-<p>線上憑證狀態協定（Online Certificate Status Protocol，OCSP）回應之效期區間為 <code>thisUpdate</code> 與 <code>nextUpdate</code> 欄位間之時間差（包含 <code>thisUpdate</code> 與 <code>nextUpdate</code>）。計算時間差的時候，3,600 秒應視為 1 小時，86,400 秒應視為 1 日，不考慮閏秒。</p>
+<p>線上憑證狀態協定（Online Certificate Status Protocol，OCSP）回應訊息之效期區間為 <code>thisUpdate</code> 與 <code>nextUpdate</code> 欄位間之時間差（包含 <code>thisUpdate</code> 與 <code>nextUpdate</code>）。計算時間差的時候，3,600 秒應視為 1 小時，86,400 秒應視為 1 日，不考慮閏秒。</p>
 
 <p>憑證序號符合下列情形之一者，視為「已分配（assigned）」：</p>
 
@@ -3478,7 +3478,7 @@
 原文 ↗
 </a> </span> </h4> <div class="clause-body">
 
-<p>於已廢止憑證之到期日前，<strong>不得（MUST NOT）</strong>移除憑證廢止清冊（CRL）或線上憑證狀態協定（OCSP）回應中之該憑證廢止資訊。</p></div> </section>
+<p>於已廢止憑證之到期日前，<strong>不得（MUST NOT）</strong>移除憑證廢止清冊（CRL）或線上憑證狀態協定（OCSP）回應訊息中之該憑證廢止資訊。</p></div> </section>
 <section id="sec-4-10-2" class="full-text-section"> <h4 id="4102-service-availability" class="font-serif-tc text-slate-900 leading-tight scroll-mt-20 text-lg sm:text-xl font-semibold mt-10">  4.10.2 <span>服務可用性</span>  <a href="#4102-service-availability" class="ml-2 inline-flex align-middle text-bs-secondary hover:text-bs-primary transition" aria-label="4.10.2 本節錨點連結" title="本節錨點連結"> <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"> <path d="M4.715 6.542 3.343 7.914a3 3 0 1 0 4.243 4.243l1.828-1.829A3 3 0 0 0 8.586 5.5L8 6.086a1 1 0 0 0-.154.199 2 2 0 0 1 .861 3.337L6.88 11.45a2 2 0 1 1-2.83-2.83l.793-.792a4 4 0 0 1-.128-1.287z"></path> <path d="M6.586 4.672A3 3 0 0 0 7.414 9.5l.775-.776a2 2 0 0 1-.896-3.346L9.12 3.55a2 2 0 1 1 2.83 2.83l-.793.792c.112.42.155.855.128 1.287l1.372-1.372a3 3 0 1 0-4.243-4.243z"></path> </svg> </a> <span class="ml-2 inline-flex items-center align-middle text-xs font-normal"> <a href="https://cabforum.org/working-groups/server/baseline-requirements/requirements/#4102-service-availability" target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded border border-slate-300 px-1.5 py-0.5 text-slate-600 opacity-60 transition hover:opacity-100 hover:border-bs-primary hover:text-bs-secondary" aria-label="4.10.2 cabforum.org 原文" title="cabforum.org 原文">
 原文 ↗
 </a> </span> </h4> <div class="clause-body">
@@ -8882,7 +8882,7 @@ CA <strong>不得（SHALL NOT）</strong>使用其他演算法（例如 <code>id
 原文 ↗
 </a> </span> </h3> <div class="clause-body">
 
-<p>若線上憑證狀態協定（Online Certificate Status Protocol，OCSP）回應是針對根憑證機構（Root CA）憑證或下屬憑證機構（Subordinate CA）憑證（包括交互認證之下屬憑證機構憑證），且該憑證已遭廢止，則 <code>CertStatus</code> 之 <code>RevokedInfo</code> 中的 <code>revocationReason</code> 欄位<strong>應（MUST）</strong>存在。</p>
+<p>若線上憑證狀態協定（Online Certificate Status Protocol，OCSP）回應訊息是針對根憑證機構（Root CA）憑證或下屬憑證機構（Subordinate CA）憑證（包括交互認證之下屬憑證機構憑證），且該憑證已遭廢止，則 <code>CertStatus</code> 之 <code>RevokedInfo</code> 中的 <code>revocationReason</code> 欄位<strong>應（MUST）</strong>存在。</p>
 
 <p>所指定的 <code>CRLReason</code> <strong>應（MUST）</strong>包含<a href="#722-crl-and-crl-entry-extensions">第 7.2.2 節</a>規定可用於 CRL 的值。</p></div> </section>
 <section id="sec-7-3-1" class="full-text-section"> <h4 id="731-version-numbers" class="font-serif-tc text-slate-900 leading-tight scroll-mt-20 text-lg sm:text-xl font-semibold mt-10">  7.3.1 <span>版本號</span>  <a href="#731-version-numbers" class="ml-2 inline-flex align-middle text-bs-secondary hover:text-bs-primary transition" aria-label="7.3.1 本節錨點連結" title="本節錨點連結"> <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"> <path d="M4.715 6.542 3.343 7.914a3 3 0 1 0 4.243 4.243l1.828-1.829A3 3 0 0 0 8.586 5.5L8 6.086a1 1 0 0 0-.154.199 2 2 0 0 1 .861 3.337L6.88 11.45a2 2 0 1 1-2.83-2.83l.793-.792a4 4 0 0 1-.128-1.287z"></path> <path d="M6.586 4.672A3 3 0 0 0 7.414 9.5l.775-.776a2 2 0 0 1-.896-3.346L9.12 3.55a2 2 0 1 1 2.83 2.83l-.793.792c.112.42.155.855.128 1.287l1.372-1.372a3 3 0 1 0-4.243-4.243z"></path> </svg> </a> <span class="ml-2 inline-flex items-center align-middle text-xs font-normal"> <a href="https://cabforum.org/working-groups/server/baseline-requirements/requirements/#731-version-numbers" target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded border border-slate-300 px-1.5 py-0.5 text-slate-600 opacity-60 transition hover:opacity-100 hover:border-bs-primary hover:text-bs-secondary" aria-label="7.3.1 cabforum.org 原文" title="cabforum.org 原文">
