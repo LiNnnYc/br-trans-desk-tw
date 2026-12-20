@@ -1,6 +1,6 @@
 # CA/Browser Forum《Baseline Requirements for the Issuance and Management of Publicly-Trusted TLS Server Certificates》非官方繁體中文翻譯
 
-對應原文版本 `2.3.2` · 產出日期 2026-12-05 · 本文件僅含中文翻譯，未附英文原文。
+對應原文版本 `2.3.2` · 產出日期 2026-12-21 · 本文件僅含中文翻譯，未附英文原文。
 
 ⚠️ 「[BR 翻譯小站](https://tls.brdesk.tw)」提供 Web PKI 相關文件的非官方繁體中文翻譯，由社群維護貢獻。\
 本文件非 CA/Browser Forum 官方文件，翻譯內容僅作為參考用途，不構成法律意見，發生爭議時以原文內容為準；原文請見 <https://cabforum.org/working-groups/server/baseline-requirements/documents/>。
@@ -136,7 +136,7 @@
 | 1.0.1 | 71    | 修訂稽核者（Auditor）資格 | 2012-05-08 | 2013-01-01 |
 | 1.0.2 | 75    | 允許將非關鍵（Non-critical）Name Constraints 視為 RFC 5280 之例外 | 2012-06-08 | 2012-06-08 |
 | 1.0.3 | 78    | 修訂網域／IP 位址驗證、高風險申請與資料來源 | 2012-06-22 | 2012-06-22 |
-| 1.0.4 | 80    | 未簽發憑證之 OCSP 回應 | 2012-08-02 | 2013-08-02 |
+| 1.0.4 | 80    | 未簽發憑證之 OCSP 回應訊息 | 2012-08-02 | 2013-08-02 |
 | --    | 83    | 採納《網路與憑證系統安全要求》（NCSSR） | 2013-08-03 | 2013-01-01 |
 | 1.0.5 | 88    | 允許使用者指定國碼 XX | 2012-09-12 | 2012-09-12 |
 | 1.1.0 | --    | 以 1.1 版發布，內容與 1.0.5 相同 | 2012-09-14 | 2012-09-14 |
@@ -261,7 +261,7 @@
 
 | **實施日期** | **章節** | **摘要說明（詳情請參閱章節全文）** |
 | -- | - | -------- |
-| 2025-01-15 | [4.9.9](#499-on-line-revocationstatus-checking-availability) | 用戶憑證（Subscriber Certificate）的 OCSP 回應**應（MUST）**於簽發後 15 分鐘內可用。 |
+| 2025-01-15 | [4.9.9](#499-on-line-revocationstatus-checking-availability) | 用戶憑證（Subscriber Certificate）的 OCSP 回應訊息**應（MUST）**於簽發後 15 分鐘內可用。 |
 | 2025-01-15 | [3.2.2.4](#3224-validation-of-domain-authorization-or-control) | CA **不得（MUST NOT）**依賴 HTTPS 網站來識別網域名稱聯絡人（Domain Contact）資訊。CA **應（MUST）**依賴 IANA 來源識別網域名稱聯絡人資訊。 |
 | 2025-03-15 | [4.3.1.2](#4312-linting-of-to-be-signed-certificate-content) | CA **應（SHALL）**實施 Linting 流程，以測試待簽發憑證（to-be-issued Certificate）與《基本要求》規定之間的技術符合性。 |
 | 2025-03-15 | [8.7](#87-self-audits) | CA **宜（SHOULD）**採用 Linting 流程，對內部稽核（Self-Audits）所選定之樣本集中的已簽發憑證進行技術準確度測試。 |
@@ -562,7 +562,7 @@ CA/Browser Forum《網路與憑證系統安全要求》（Network and Certificat
 
 **信賴憑證者（Relying Party）**：信賴（使用）有效憑證之任何自然人或法人。當應用軟體供應商所發布之軟體僅顯示憑證相關資訊時，該供應商不視為信賴憑證者。
 
-**儲存庫（Repository）**：提供公開揭露之 PKI 治理文件（例如憑證政策與憑證實務作業基準）及憑證狀態資訊之線上資料庫；憑證狀態資訊可用 CRL 或 OCSP 回應之形式提供。
+**儲存庫（Repository）**：提供公開揭露之 PKI 治理文件（例如憑證政策與憑證實務作業基準）及憑證狀態資訊之線上資料庫；憑證狀態資訊可用 CRL 或 OCSP 回應訊息之形式提供。
 
 **請求符記（Request Token）**：依憑證機構（CA）指定方法所產生之值，用以將控管權證明與憑證申請繫結起來。CA **宜（SHOULD）**於其憑證實務作業基準（或憑證實務作業基準明確引用之文件）中定義其接受之請求符記格式與產生方法。
 
@@ -2150,23 +2150,23 @@ CA **應（SHALL）**向用戶、信賴憑證者（Relying Party）、應用軟�
 
 關於用戶憑證或其對應預簽憑證之狀態：
 
-- 自 2025-01-15 起，權威性 OCSP 回應**應（MUST）**自憑證或預簽憑證首次發布或以其他方式提供後，不超過 15 分鐘即可取得（即回應伺服器**不得（MUST NOT）**回覆「unknown」狀態）。
+- 自 2025-01-15 起，權威性 OCSP 回應訊行**應（MUST）**自憑證或預簽憑證首次發布或以其他方式提供後，不超過 15 分鐘即可取得（即回應伺服器**不得（MUST NOT）**回覆「unknown」狀態）。
 
-- 對於效期區間不足 16 小時之 OCSP 回應，CA **應（SHALL）**於距離 `nextUpdate` 尚有半個效期區間的時間前，提供已更新之 OCSP 回應。
+- 對於效期區間不足 16 小時之 OCSP 回應訊息，CA **應（SHALL）**於距離 `nextUpdate` 尚有半個效期區間的時間前，提供已更新之 OCSP 回應訊息。
 
-- 對於效期區間不低於 16 小時之 OCSP 回應，CA **應（SHALL）**至少於 `nextUpdate` 前 8 小時提供已更新之 OCSP 回應，且不得晚於 `thisUpdate` 後 4 日。
+- 對於效期區間不低於 16 小時之 OCSP 回應訊息，CA **應（SHALL）**至少於 `nextUpdate` 前 8 小時提供已更新之 OCSP 回應訊息，且不得晚於 `thisUpdate` 後 4 日。
 
-關於下屬憑證機構憑證（Subordinate CA Certificate）之狀態，CA **應（SHALL）**至少每 12 個月提供一次已更新之 OCSP 回應，並應於廢止該憑證後 24 小時內提供已更新之 OCSP 回應。
+關於下屬憑證機構憑證（Subordinate CA Certificate）之狀態，CA **應（SHALL）**至少每 12 個月提供一次已更新之 OCSP 回應訊息，並應於廢止該憑證後 24 小時內提供已更新之 OCSP 回應訊息。
 
 對於 OCSP 回應伺服器願意或必須回覆之**所有**憑證，其狀態資訊之提供**應（SHALL）**符合下列規定。
 
-OCSP 回應**應（MUST）**符合 [RFC 6960](https://datatracker.ietf.org/doc/html/rfc6960) 及／或 [RFC 5019](https://datatracker.ietf.org/doc/html/rfc5019)。OCSP 回應**應（MUST）**符合下列任一情況：
+OCSP 回應訊息**應（MUST）**符合 [RFC 6960](https://datatracker.ietf.org/doc/html/rfc6960) 及／或 [RFC 5019](https://datatracker.ietf.org/doc/html/rfc5019)。OCSP 回應訊息**應（MUST）**符合下列任一情況：
 
-1. 由簽發其廢止狀態接受查詢之憑證的 CA 簽章 OCSP 回應；或
+1. 由簽發其廢止狀態接受查詢之憑證的 CA 簽章 OCSP 回應訊息；或
 
-2. 由遵循[第 7.1.2.8 節](#7128-ocsp-responder-certificate-profile) OCSP 回應伺服器憑證剖繪之 OCSP 回應伺服器簽章 OCSP 回應。
+2. 由遵循[第 7.1.2.8 節](#7128-ocsp-responder-certificate-profile) OCSP 回應伺服器憑證剖繪的 OCSP 回應伺服器簽章 OCSP 回應訊息。
 
-用戶憑證之 OCSP 回應，其效期區間**應（MUST）**不低於 8 小時且不超過 10 日。
+用戶憑證的 OCSP 回應訊息，其效期區間**應（MUST）**不低於 8 小時且不超過 10 日。
 
 若 OCSP 回應伺服器收到的查詢屬於「未分配」憑證序號狀態的請求，則回應伺服器**不宜（SHOULD NOT）**以「good」狀態回覆。若該 OCSP 回應伺服器所屬之 CA 並未依[第 7.1.2.3 節](#7123-technically-constrained-non-tls-subordinate-ca-certificate-profile)或[第 7.1.2.5 節](#7125-technically-constrained-tls-subordinate-ca-certificate-profile)受技術約束（Technically Constrained），則回應伺服器對此類請求**不得（MUST NOT）**以「good」狀態回覆。
 
@@ -2432,7 +2432,7 @@ CA **應（SHALL）**至少記錄下列事件：
 
    5. 憑證廢止清冊（Certificate Revocation List，CRL）之產生；
 
-   6. OCSP 回應之簽章（如[第 4.9 節](#49-certificate-revocation-and-suspension)及[第 4.10 節](#410-certificate-status-services)所述）；以及
+   6. OCSP 回應訊息的簽章（如[第 4.9 節](#49-certificate-revocation-and-suspension)及[第 4.10 節](#410-certificate-status-services)所述）；以及
 
    7. 新增憑證剖繪（Certificate Profiles）及現有憑證剖繪之退役。
 
@@ -2451,7 +2451,7 @@ CA **應（SHALL）**至少記錄下列事件：
 
    5. 憑證廢止清冊（CRL）之產生；以及
 
-   6. OCSP 回應之簽章（如[第 4.9 節](#49-certificate-revocation-and-suspension)及[第 4.10 節](#410-certificate-status-services)所述）。
+   6. OCSP 回應訊息的簽章（如[第 4.9 節](#49-certificate-revocation-and-suspension)及[第 4.10 節](#410-certificate-status-services)所述）。
 
    7. 每個網路視角（Network Perspective）執行多視角簽發佐證（Multi-Perspective Issuance Corroboration）時，至少應記錄下列資訊：
       1. 用以識別所使用之網路視角的唯一識別碼；
@@ -2819,7 +2819,7 @@ ECDSA：CA **宜（SHOULD）**使用 ECC 完整公開金鑰驗證程序（ECC Fu
 
 3. 供基礎設施用途之憑證（例如行政角色憑證、CA 內部營運裝置憑證）；以及
 
-4. 用於驗證 OCSP 回應之憑證。
+4. 用於驗證 OCSP 回應訊息的憑證。
 
 <a id="62-private-key-protection-and-cryptographic-module-engineering-controls"></a>
 
@@ -3802,7 +3802,7 @@ CA **不得（SHALL NOT）**包含額外名稱（例如額外的 `GeneralName`�
 
 ##### 7.1.2.8 OCSP 回應伺服器（OCSP Responder）憑證剖繪
 
-若簽發憑證機構（Issuing CA）不直接簽章 OCSP 回應，**得（MAY）**使用 [RFC 6960 第 4.2.2.2 節](https://datatracker.ietf.org/doc/html/rfc6960#section-4.2.2.2) 所定義之 OCSP 授權回應伺服器（OCSP Authorized Responder）。該回應伺服器的簽發憑證機構（Issuing CA of the Responder）**應（MUST）**與回應伺服器所提供的 OCSP 回應之憑證的簽發憑證機構（Issuing CA）相同。
+若簽發憑證機構（Issuing CA）不直接簽章 OCSP 回應訊息，**得（MAY）**使用 [RFC 6960 第 4.2.2.2 節](https://datatracker.ietf.org/doc/html/rfc6960#section-4.2.2.2) 所定義之 OCSP 授權回應伺服器（OCSP Authorized Responder）。該回應伺服器的簽發憑證機構（Issuing CA of the Responder）**應（MUST）**與回應伺服器所提供的 OCSP 回應訊息憑證的簽發憑證機構（Issuing CA）相同。
 
 | **欄位** | **說明** |
 | --- | ------ |
@@ -3853,7 +3853,7 @@ CA **不得（SHALL NOT）**包含額外名稱（例如額外的 `GeneralName`�
 
 ###### 7.1.2.8.3 OCSP 回應伺服器（OCSP Responder）之憑證機構資訊存取（Authority Information Access）
 
-對於 OCSP 回應伺服器憑證，本擴充欄位**不建議（NOT RECOMMENDED）**使用，因信賴憑證者（Relying Party）應已具備必要資訊。信賴憑證者須能取得簽發憑證機構（Issuing CA）之憑證，方能驗證該回應伺服器憑證，因此無需提供 `id-ad-caIssuers`。同樣地，由於 OCSP 回應伺服器憑證須包含 `id-pkix-ocsp-nocheck` 擴充欄位，信賴憑證者不會檢查此類 OCSP 回應，因此亦無需提供 `id-ad-ocsp`。
+對於 OCSP 回應伺服器憑證，本擴充欄位**不建議（NOT RECOMMENDED）**使用，因信賴憑證者（Relying Party）應已具備必要資訊。信賴憑證者須能取得簽發憑證機構（Issuing CA）之憑證，方能驗證該回應伺服器憑證，因此無需提供 `id-ad-caIssuers`。同樣地，由於 OCSP 回應伺服器憑證須包含 `id-pkix-ocsp-nocheck` 擴充欄位，信賴憑證者不會檢查此類 OCSP 回應訊息，因此亦無需提供 `id-ad-ocsp`。
 
 若存在，`AuthorityInfoAccessSyntax` **應（MUST）**包含一個或多個 `AccessDescription`。每個 `AccessDescription` **應（MUST）**僅包含下表所列之允許 `accessMethod`，且每個 `AuthorityInfoAccessSyntax` **應（MUST）**包含所有要求的 `AccessDescription`。
 
@@ -3929,7 +3929,7 @@ OCSP 回應伺服器憑證**不得（MUST NOT）**為 CA 憑證。簽發憑證�
 | `id-qt-cps`（OID：1.3.6.1.5.5.7.2.1） | **得（MAY）** | `IA5String` | 簽發憑證機構（Issuing CA）之憑證政策（CP）、憑證實務作業基準（CPS）、信賴憑證者協議（Relying Party Agreement），或其他由簽發憑證機構提供的線上政策資訊之 HTTP 或 HTTPS URL。 |
 | 任何其他 qualifier | **不得（MUST NOT）** | - | - |
 
-**注意**：由於憑證原則擴充欄位可用於限制憑證的適用用途，若憑證原則設定不正確，可能導致 OCSP 回應伺服器憑證無法通過驗證，進而造成 OCSP 回應無效。包含 `anyPolicy` 政策識別碼可降低此風險，但會增加客戶端處理的複雜度，並可能造成交互運作問題。
+**注意**：由於憑證原則擴充欄位可用於限制憑證的適用用途，若憑證原則設定不正確，可能導致 OCSP 回應伺服器憑證無法通過驗證，進而造成 OCSP 回應訊息無效。包含 `anyPolicy` 政策識別碼可降低此風險，但會增加客戶端處理的複雜度，並可能造成交互運作問題。
 
 <a id="7129-precertificate-profile"></a>
 
@@ -4395,7 +4395,7 @@ CA **應（SHALL）**使用下列簽章演算法及編碼之一。編碼時，`A
     - 新憑證的 `extKeyUsage` 擴充欄位存在、至少指定一種金鑰適用目的（key purpose），且所指定之金鑰適用目的均非 `id-kp-serverAuth`（OID：1.3.6.1.5.5.7.3.1）或 `anyExtendedKeyUsage`（OID：2.5.29.37.0）；及／或，
     - 新憑證的 `basicConstraints` 擴充欄位之 `pathLenConstraint` 為零。
 
-- 若用於 OCSP 回應（例如 BasicOCSPResponse 的 `signatureAlgorithm`）：
+- 若用於 OCSP 回應訊息（例如 BasicOCSPResponse 的 `signatureAlgorithm`）：
 
   - ResponseData 的 `producedAt` 欄位值**應（MUST）**早於 2022-06-01 00:00:00 UTC；且，
   - 所有未過期、未廢止、包含 CA 金鑰對（Key Pair）之公開金鑰（Public Key），且具有相同主體名稱（Subject Name）之憑證，**應（MUST）**亦包含 `extKeyUsage` 擴充欄位，且其中唯一存在的憑證金鑰用途（key usage）為 `id-kp-ocspSigning`（OID：1.3.6.1.5.5.7.3.9）。
@@ -4672,7 +4672,7 @@ CA **不得（MUST NOT）**同時將 `onlyContainsUserCerts` 及 `onlyContainsCA
 
 #### 7.3.2 線上憑證狀態協定（OCSP）之擴充欄位
 
-OCSP 回應格式中的 `singleExtensions` **不得（MUST NOT）**包含 CRL 條目擴充欄位所使用的 `reasonCode`（OID 2.5.29.21）。
+OCSP 回應訊息格式中的 `singleExtensions` **不得（MUST NOT）**包含 CRL 條目擴充欄位所使用的 `reasonCode`（OID 2.5.29.21）。
 
 <a id="8-compliance-audit-and-other-assessments"></a>
 
@@ -5196,7 +5196,7 @@ DNS TXT 紀錄**應（MUST）**置於待驗證網域名稱的「`_validation-con
 
 [^first_policy_note]: 雖然 [RFC 5280](https://datatracker.ietf.org/doc/html/rfc5280) 允許 `PolicyInformation` 以任意順序出現，但部分客戶端實作所採用的程式邏輯會考量符合特定篩選條件的 `policyIdentifier`。因此，確保含有保留憑證政策識別碼（Reserved Certificate Policy Identifier）之 `PolicyInformation` 位於首位，可降低發生交互運作問題之風險。
 
-[^ocsp_signing]: 若 CA 憑證未設定 `digitalSignature` 旗標位元，CA 私密金鑰**不得（MUST NOT）**用於簽章 OCSP 回應。更多資訊詳見[第 7.3 節](#73-ocsp-profile)。
+[^ocsp_signing]: 若 CA 憑證未設定 `digitalSignature` 旗標位元，CA 私密金鑰**不得（MUST NOT）**用於簽章 OCSP 回應訊息。更多資訊詳見[第 7.3 節](#73-ocsp-profile)。
 
 [^surname_givenname]: **注意**：雖然 [RFC 5280](https://datatracker.ietf.org/doc/html/rfc5280) 規定上限為 32,768 個字元，但此係轉錄 X.520（2005 年 8 月版）時所產生之筆誤。有效（可交互運作）的上限為 64 個字元。
 
@@ -5204,4 +5204,4 @@ DNS TXT 紀錄**應（MUST）**置於待驗證網域名稱的「`_validation-con
 
 ⚠️ 本文件為非官方繁體中文翻譯，發生爭議時以原文內容為準。翻譯內容不構成法律意見。
 
-本檔案由「[BR 翻譯小站](https://tls.brdesk.tw)」於 2026-12-05 產出，僅含英文原文的翻譯內容。即時翻譯、後續修訂與其他內容，請以「[BR 翻譯小站](https://tls.brdesk.tw)」網站為準。
+本檔案由「[BR 翻譯小站](https://tls.brdesk.tw)」於 2026-12-21 產出，僅含英文原文的翻譯內容。即時翻譯、後續修訂與其他內容，請以「[BR 翻譯小站](https://tls.brdesk.tw)」網站為準。
