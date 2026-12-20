@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-labelledby="t d">
+  <title id="t">連線在各階段失敗時，Chrome 顯示的錯誤代碼，以及是否與憑證有關</title>
+  <desc id="d">一、DNS 查詢失敗，例如網域沒有 DNS 紀錄，Chrome 顯示 ERR_NAME_NOT_RESOLVED，與憑證無關。二、TCP 連線失敗，例如 443 埠沒有開、防火牆阻擋，顯示 ERR_CONNECTION_REFUSED 或 ERR_CONNECTION_TIMED_OUT，與憑證無關。三、TLS 交握中的 TLS 協商失敗，例如雙方沒有共同的 TLS 版本或加密套件、443 埠跑的不是 TLS，顯示 ERR_SSL_VERSION_OR_CIPHER_MISMATCH 或 ERR_SSL_PROTOCOL_ERROR，屬於伺服器的 TLS 設定問題。四、TLS 交握中的憑證驗證失敗，例如過期、網域名稱不符、不受信任、已被廢止，顯示 NET::ERR_CERT_DATE_INVALID、NET::ERR_CERT_COMMON_NAME_INVALID、NET::ERR_CERT_AUTHORITY_INVALID、NET::ERR_CERT_REVOKED，並出現「你的連線不是私人連線」警告頁，這一步才與憑證有關。五、交握成功之後的問題，例如混合內容或網站程式錯誤，表現為網址列顯示「不安全」等警告或 404、500 等 HTTP 錯誤，多半與憑證無關。</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#105a75"/>
+    </marker>
+  </defs>
+  <style>
+    .zh { font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", sans-serif; }
+    .mono { font-family: Consolas, "SFMono-Regular", Menlo, monospace; }
+    .hd { font-size: 16px; font-weight: 700; fill: #ffffff; }
+    .sub { font-size: 12.5px; font-weight: 500; fill: #ffffff; }
+    .lb { font-size: 12.5px; font-weight: 700; fill: #64748b; }
+    .t { font-size: 12.5px; fill: #334155; }
+    .c { font-size: 11px; fill: #b91c1c; }
+    .no { font-size: 13px; font-weight: 700; fill: #64748b; }
+    .yes { font-size: 13px; font-weight: 700; fill: #ffffff; }
+  </style>
+
+  <!-- 標頭 -->
+  <rect x="14" y="20" width="172" height="48" rx="8" fill="#64748b"/>
+  <text x="100" y="50" text-anchor="middle" class="zh hd">1 DNS 查詢</text>
+  <path d="M188 44 H 202" stroke="#105a75" stroke-width="2.5" marker-end="url(#ar)"/>
+  <rect x="206" y="20" width="172" height="48" rx="8" fill="#64748b"/>
+  <text x="292" y="50" text-anchor="middle" class="zh hd">2 TCP 連線</text>
+  <path d="M380 44 H 394" stroke="#105a75" stroke-width="2.5" marker-end="url(#ar)"/>
+  <rect x="398" y="20" width="172" height="48" rx="8" fill="#0e7490"/>
+  <text x="484" y="41" text-anchor="middle" class="zh hd">3 TLS 協商</text>
+  <text x="484" y="59" text-anchor="middle" class="zh sub">（TLS 交握）</text>
+  <path d="M572 44 H 586" stroke="#105a75" stroke-width="2.5" marker-end="url(#ar)"/>
+  <rect x="590" y="20" width="172" height="48" rx="8" fill="#105a75"/>
+  <text x="676" y="41" text-anchor="middle" class="zh hd">4 憑證驗證</text>
+  <text x="676" y="59" text-anchor="middle" class="zh sub">（TLS 交握）</text>
+  <path d="M764 44 H 778" stroke="#105a75" stroke-width="2.5" marker-end="url(#ar)"/>
+  <rect x="782" y="20" width="164" height="48" rx="8" fill="#15803d"/>
+  <text x="864" y="50" text-anchor="middle" class="zh hd">5 加密傳輸</text>
+
+  <!-- 常見原因 -->
+  <text x="14" y="98" class="zh lb">常見原因</text>
+  <rect x="14" y="108" width="172" height="120" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="26" y="134" class="zh t">・網域沒有 DNS 紀錄</text>
+  <text x="26" y="156" class="zh t">・DNS 設定錯誤</text>
+  <text x="26" y="178" class="zh t">・網域已到期</text>
+
+  <rect x="206" y="108" width="172" height="120" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="218" y="134" class="zh t">・443 埠沒有開</text>
+  <text x="218" y="156" class="zh t">・防火牆阻擋</text>
+  <text x="218" y="178" class="zh t">・伺服器沒有回應</text>
+
+  <rect x="398" y="108" width="172" height="120" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="410" y="134" class="zh t">・沒有共同的 TLS 版本</text>
+  <text x="410" y="152" class="zh t">　或加密套件</text>
+  <text x="410" y="174" class="zh t">・443 埠跑的不是 TLS</text>
+  <text x="410" y="196" class="zh t">・這個網域沒有可用的</text>
+  <text x="410" y="214" class="zh t">　憑證設定</text>
+
+  <rect x="590" y="108" width="172" height="120" rx="8" fill="#ffffff" stroke="#105a75" stroke-width="2"/>
+  <text x="602" y="134" class="zh t">・憑證過期</text>
+  <text x="602" y="156" class="zh t">・網域名稱不符</text>
+  <text x="602" y="178" class="zh t">・不受信任、缺中繼憑證</text>
+  <text x="602" y="200" class="zh t">・憑證已被廢止</text>
+
+  <rect x="782" y="108" width="164" height="120" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="794" y="134" class="zh t">・混合內容</text>
+  <text x="794" y="152" class="zh t">　（網頁引用 http://）</text>
+  <text x="794" y="174" class="zh t">・網站程式錯誤</text>
+
+  <!-- Chrome 錯誤 -->
+  <text x="14" y="258" class="zh lb">Chrome 顯示的錯誤</text>
+  <rect x="14" y="268" width="172" height="150" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="24" y="294" class="mono c">ERR_NAME_NOT_</text>
+  <text x="24" y="310" class="mono c">RESOLVED</text>
+
+  <rect x="206" y="268" width="172" height="150" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="216" y="294" class="mono c">ERR_CONNECTION_</text>
+  <text x="216" y="310" class="mono c">REFUSED</text>
+  <text x="216" y="336" class="mono c">ERR_CONNECTION_</text>
+  <text x="216" y="352" class="mono c">TIMED_OUT</text>
+
+  <rect x="398" y="268" width="172" height="150" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="408" y="294" class="mono c">ERR_SSL_VERSION_</text>
+  <text x="408" y="310" class="mono c">OR_CIPHER_MISMATCH</text>
+  <text x="408" y="336" class="mono c">ERR_SSL_PROTOCOL_</text>
+  <text x="408" y="352" class="mono c">ERROR</text>
+
+  <rect x="590" y="268" width="172" height="150" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="600" y="294" class="mono c">NET::ERR_CERT_</text>
+  <text x="600" y="310" class="mono c">DATE_INVALID</text>
+  <text x="600" y="332" class="mono c">…_COMMON_NAME_INVALID</text>
+  <text x="600" y="354" class="mono c">…_AUTHORITY_INVALID</text>
+  <text x="600" y="376" class="mono c">…_REVOKED</text>
+  <text x="600" y="404" class="zh t" style="fill:#b91c1c;font-weight:700">「你的連線不是私人連線」</text>
+
+  <rect x="782" y="268" width="164" height="150" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="794" y="294" class="zh t">網址列顯示「不安全」</text>
+  <text x="794" y="312" class="zh t">等警告</text>
+  <text x="794" y="338" class="zh t">404、500 等</text>
+  <text x="794" y="356" class="zh t">HTTP 錯誤</text>
+
+  <!-- 與憑證有關嗎 -->
+  <text x="14" y="448" class="zh lb">跟憑證有關嗎？</text>
+  <rect x="14" y="458" width="172" height="40" rx="8" fill="#f1f5f9"/>
+  <text x="100" y="483" text-anchor="middle" class="zh no">無關</text>
+  <rect x="206" y="458" width="172" height="40" rx="8" fill="#f1f5f9"/>
+  <text x="292" y="483" text-anchor="middle" class="zh no">無關</text>
+  <rect x="398" y="458" width="172" height="40" rx="8" fill="#e0f2fe"/>
+  <text x="484" y="483" text-anchor="middle" class="zh no" style="fill:#0e7490">伺服器的 TLS 設定</text>
+  <rect x="590" y="458" width="172" height="40" rx="8" fill="#105a75"/>
+  <text x="676" y="483" text-anchor="middle" class="zh yes">有關</text>
+  <rect x="782" y="458" width="164" height="40" rx="8" fill="#f1f5f9"/>
+  <text x="864" y="483" text-anchor="middle" class="zh no">多半無關</text>
+</svg>

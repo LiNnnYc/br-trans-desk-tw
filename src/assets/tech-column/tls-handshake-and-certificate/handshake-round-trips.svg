@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img" aria-labelledby="t d">
+  <title id="t">建立新連線到收到第一個網頁回應，需要幾次網路往返</title>
+  <desc id="d">以網路往返次數比較：不加密的 HTTP 需要 2 次（TCP 1 次、HTTP 1 次）；HTTPS 使用 TLS 1.2 需要 4 次（TCP 1 次、TLS 交握 2 次、HTTP 1 次）；HTTPS 使用 TLS 1.3 需要 3 次（TCP 1 次、TLS 交握 1 次、HTTP 1 次）；TLS 1.3 恢復連線並使用 0-RTT 時需要 2 次，請求跟著交握一起送出；HTTP/3 使用 QUIC，把傳輸連線與 TLS 交握合併為 1 次，加上 HTTP 1 次共 2 次。已建立的連線可以重複使用，交握只在建立新連線時發生。</desc>
+  <style>
+    .zh { font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", sans-serif; }
+    .h { font-size: 15px; font-weight: 700; fill: #0f172a; }
+    .s { font-size: 12px; fill: #64748b; }
+    .w { font-size: 13px; font-weight: 700; fill: #ffffff; }
+    .n { font-size: 15px; font-weight: 700; fill: #0f172a; }
+    .t { font-size: 13px; fill: #334155; }
+  </style>
+
+  <!-- 刻度 -->
+  <text x="250" y="30" class="zh s">0</text>
+  <text x="394" y="30" class="zh s">1 次往返</text>
+  <text x="538" y="30" class="zh s">2 次</text>
+  <text x="682" y="30" class="zh s">3 次</text>
+  <text x="826" y="30" class="zh s">4 次</text>
+  <g stroke="#cbd5e1" stroke-dasharray="3 4">
+    <line x1="250" y1="38" x2="250" y2="342"/>
+    <line x1="394" y1="38" x2="394" y2="342"/>
+    <line x1="538" y1="38" x2="538" y2="342"/>
+    <line x1="682" y1="38" x2="682" y2="342"/>
+    <line x1="826" y1="38" x2="826" y2="342"/>
+  </g>
+
+  <!-- HTTP -->
+  <text x="20" y="72" class="zh h">HTTP（不加密）</text>
+  <rect x="252" y="52" width="140" height="32" rx="5" fill="#94a3b8"/>
+  <text x="322" y="73" text-anchor="middle" class="zh w">TCP</text>
+  <rect x="396" y="52" width="140" height="32" rx="5" fill="#15803d"/>
+  <text x="466" y="73" text-anchor="middle" class="zh w">HTTP</text>
+  <text x="550" y="73" class="zh n">2</text>
+
+  <!-- TLS 1.2 -->
+  <text x="20" y="132" class="zh h">HTTPS＋TLS 1.2</text>
+  <rect x="252" y="112" width="140" height="32" rx="5" fill="#94a3b8"/>
+  <text x="322" y="133" text-anchor="middle" class="zh w">TCP</text>
+  <rect x="396" y="112" width="140" height="32" rx="5" fill="#105a75"/>
+  <text x="466" y="133" text-anchor="middle" class="zh w">TLS 交握</text>
+  <rect x="540" y="112" width="140" height="32" rx="5" fill="#105a75"/>
+  <text x="610" y="133" text-anchor="middle" class="zh w">TLS 交握</text>
+  <rect x="684" y="112" width="140" height="32" rx="5" fill="#15803d"/>
+  <text x="754" y="133" text-anchor="middle" class="zh w">HTTP</text>
+  <text x="838" y="133" class="zh n">4</text>
+
+  <!-- TLS 1.3 -->
+  <text x="20" y="192" class="zh h">HTTPS＋TLS 1.3</text>
+  <rect x="252" y="172" width="140" height="32" rx="5" fill="#94a3b8"/>
+  <text x="322" y="193" text-anchor="middle" class="zh w">TCP</text>
+  <rect x="396" y="172" width="140" height="32" rx="5" fill="#105a75"/>
+  <text x="466" y="193" text-anchor="middle" class="zh w">TLS 交握</text>
+  <rect x="540" y="172" width="140" height="32" rx="5" fill="#15803d"/>
+  <text x="610" y="193" text-anchor="middle" class="zh w">HTTP</text>
+  <text x="694" y="193" class="zh n">3</text>
+
+  <!-- 0-RTT -->
+  <text x="20" y="246" class="zh h">TLS 1.3 恢復連線</text>
+  <text x="20" y="264" class="zh s">（伺服器有啟用 0-RTT 時）</text>
+  <rect x="252" y="232" width="140" height="32" rx="5" fill="#94a3b8"/>
+  <text x="322" y="253" text-anchor="middle" class="zh w">TCP</text>
+  <rect x="396" y="232" width="140" height="32" rx="5" fill="#15803d"/>
+  <rect x="396" y="232" width="34" height="32" rx="5" fill="#105a75"/>
+  <text x="483" y="253" text-anchor="middle" class="zh w">交握＋HTTP</text>
+  <text x="550" y="253" class="zh n">2</text>
+
+  <!-- HTTP/3 -->
+  <text x="20" y="306" class="zh h">HTTP/3（QUIC）</text>
+  <text x="20" y="324" class="zh s">TCP 與 TLS 合併成一次</text>
+  <rect x="252" y="292" width="140" height="32" rx="5" fill="#105a75"/>
+  <text x="322" y="313" text-anchor="middle" class="zh w">QUIC＋TLS 1.3</text>
+  <rect x="396" y="292" width="140" height="32" rx="5" fill="#15803d"/>
+  <text x="466" y="313" text-anchor="middle" class="zh w">HTTP</text>
+  <text x="550" y="313" class="zh n">2</text>
+
+  <!-- 說明 -->
+  <rect x="20" y="360" width="920" height="56" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="40" y="384" class="zh t">一次往返的時間取決於距離：連到國內的伺服器約數毫秒到數十毫秒，連到國外可能超過 100 毫秒。</text>
+  <text x="40" y="404" class="zh t">已建立的連線會重複使用，同一個網站的後續請求不必再交握；交握只在建立新連線時發生。</text>
+</svg>

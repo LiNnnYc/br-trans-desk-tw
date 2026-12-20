@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-labelledby="t d">
+  <title id="t">CRL、OCSP、OCSP 裝訂與瀏覽器內建廢止清單，各在連線前後的哪個時間點運作</title>
+  <desc id="d">四種檢查憑證是否已被廢止的方式。一、瀏覽器內建的憑證廢止清單（Chrome、Edge 的 CRLSet，Firefox 的 CRLite）：連線之前，瀏覽器廠商在背景收集各 CA 的 CRL，彙整後定期推送到瀏覽器；交握驗證憑證時只查詢瀏覽器儲存的廢止清單，不必連網，不增加連線時間。二、OCSP 裝訂：連線之前，伺服器定期向 CA 取得 OCSP 回應訊息並快取；交握時 OCSP 回應訊息跟憑證一起附在 Certificate 訊息中送來，瀏覽器只要驗證簽章，不必另外連線。三、客戶端自己查詢 OCSP：交握驗證憑證時，暫停驗證，先連到 CA 的 OCSP 伺服器詢問這張憑證的廢止狀態，多一次連線，也會讓 CA 知道使用者造訪了哪個網站；主流瀏覽器大多已不再這樣做。四、客戶端下載 CRL：CA 定期發布 CRL，存放在憑證所載的 CRL 網址；交握驗證憑證時，下載或讀取快取紀錄中的 CRL 檔案比對序號，檔案可能很大，常見於 Windows 上的應用程式。</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#105a75"/>
+    </marker>
+  </defs>
+  <style>
+    .zh { font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", sans-serif; }
+    .hd { font-size: 16px; font-weight: 700; fill: #ffffff; }
+    .m { font-size: 15px; font-weight: 700; fill: #0f172a; }
+    .t { font-size: 13px; fill: #334155; }
+    .s { font-size: 12px; fill: #64748b; }
+    .ok { font-size: 12.5px; font-weight: 700; fill: #15803d; }
+    .ng { font-size: 12.5px; font-weight: 700; fill: #b45309; }
+  </style>
+
+  <!-- 欄標頭 -->
+  <rect x="250" y="16" width="290" height="44" rx="8" fill="#64748b"/>
+  <text x="395" y="44" text-anchor="middle" class="zh hd">連線之前（背景作業）</text>
+  <rect x="580" y="16" width="366" height="44" rx="8" fill="#105a75"/>
+  <text x="763" y="44" text-anchor="middle" class="zh hd">客戶端在交握中「驗證憑證」</text>
+
+  <!-- 1 CRLSet / CRLite -->
+  <rect x="14" y="76" width="932" height="112" rx="10" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="28" y="108" class="zh m">瀏覽器內建憑證廢止清單</text>
+  <text x="28" y="132" class="zh t">Chrome、Edge：CRLSet</text>
+  <text x="28" y="152" class="zh t">Firefox：CRLite</text>
+  <text x="28" y="172" class="zh s">（Apple 也有類似機制）</text>
+  <rect x="250" y="90" width="290" height="84" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="264" y="116" class="zh t">瀏覽器廠商收集各 CA 的 CRL，</text>
+  <text x="264" y="138" class="zh t">彙整、壓縮後定期推送到</text>
+  <text x="264" y="160" class="zh t">使用者的瀏覽器</text>
+  <path d="M542 132 H 574" stroke="#105a75" stroke-width="2.5" marker-end="url(#ar)"/>
+  <rect x="580" y="90" width="366" height="84" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+  <text x="594" y="116" class="zh t">查詢瀏覽器儲存的廢止清單，不必連網</text>
+  <text x="594" y="140" class="ok zh">✓ 不增加連線時間、不洩漏造訪紀錄</text>
+  <text x="594" y="162" class="zh s">主流瀏覽器目前的主要做法</text>
+
+  <!-- 2 OCSP stapling -->
+  <rect x="14" y="200" width="932" height="112" rx="10" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="28" y="232" class="zh m">OCSP 裝訂</text>
+  <text x="28" y="256" class="zh t">（OCSP Stapling）</text>
+  <text x="28" y="280" class="zh s">需要憑證裡有 OCSP 網址</text>
+  <rect x="250" y="214" width="290" height="84" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="264" y="240" class="zh t">伺服器定期向 CA 的 OCSP 伺服器</text>
+  <text x="264" y="262" class="zh t">取得自己憑證的 OCSP 回應訊息，</text>
+  <text x="264" y="284" class="zh t">暫存起來</text>
+  <path d="M542 256 H 574" stroke="#105a75" stroke-width="2.5" marker-end="url(#ar)"/>
+  <rect x="580" y="214" width="366" height="84" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+  <text x="594" y="240" class="zh t">OCSP 回應訊息跟憑證一起附在 Certificate 訊息中送來，</text>
+  <text x="594" y="262" class="zh t">瀏覽器只要驗證 CA 的簽章</text>
+  <text x="594" y="286" class="ok zh">✓ 不必另外連線</text>
+
+  <!-- 3 client OCSP -->
+  <rect x="14" y="324" width="932" height="112" rx="10" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="28" y="356" class="zh m">客戶端自己查詢 OCSP</text>
+  <text x="28" y="380" class="zh s">主流瀏覽器大多已不再這樣做</text>
+  <rect x="250" y="338" width="290" height="84" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="5 4"/>
+  <text x="395" y="385" text-anchor="middle" class="zh s">（不需要事先準備）</text>
+  <rect x="580" y="338" width="366" height="84" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+  <text x="594" y="364" class="zh t">暫停驗證，先連到 CA 的 OCSP 伺服器</text>
+  <text x="594" y="386" class="zh t">詢問這張憑證的廢止狀態，等回應再繼續</text>
+  <text x="594" y="410" class="ng zh">△ 多一次連線；CA 會知道您造訪了哪個網站</text>
+
+  <!-- 4 client CRL -->
+  <rect x="14" y="448" width="932" height="98" rx="10" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="28" y="480" class="zh m">客戶端下載 CRL</text>
+  <text x="28" y="504" class="zh s">常見於 Windows 上的應用程式</text>
+  <rect x="250" y="460" width="290" height="74" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="264" y="490" class="zh t">CA 定期發布憑證廢止清冊（CRL）</text>
+  <text x="264" y="514" class="zh t">存放在憑證所載的 CRL 網址</text>
+  <path d="M542 497 H 574" stroke="#105a75" stroke-width="2.5" marker-end="url(#ar)"/>
+  <rect x="580" y="460" width="366" height="74" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+  <text x="594" y="486" class="zh t">下載（或讀取快取紀錄中的）CRL，比對序號</text>
+  <text x="594" y="512" class="ng zh">△ 第一次下載會比較慢；網址被擋住會等到逾時</text>
+</svg>

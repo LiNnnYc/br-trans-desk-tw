@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1140" width="960" height="1140" role="img" aria-labelledby="t d">
+  <title id="t">TLS 1.2 與 TLS 1.3 的比較：第一次連線與再次連線各需要幾次網路往返</title>
+  <desc id="d">四張時序圖以相同的時間比例並排。第一次連線時，TLS 1.2 依序是 TCP 連線 1 次往返、TLS 交握 2 次往返、HTTP 傳輸 1 次往返，共 4 次往返收到網頁，伺服器的憑證以明文傳送；TLS 1.3 的瀏覽器在 ClientHello 就附上臨時公鑰，TLS 交握只要 1 次往返，共 3 次往返收到網頁，憑證加密傳送。再次連線時，TLS 1.2 用 Session ID 或 Session Ticket 恢復連線，TLS 交握縮短為 1 次往返，共 3 次往返，不必再送憑證；TLS 1.3 用 Ticket 恢復連線並使用 0-RTT，HTTP 請求跟著 ClientHello 一起送出，共 2 次往返，不必再送憑證。0-RTT 需要伺服器啟用；沒有使用 0-RTT 時，TLS 1.3 再次連線是 3 次往返。</desc>
+  <defs>
+    <marker id="tcp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#64748b"/></marker>
+    <marker id="tls" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#105a75"/></marker>
+    <marker id="http" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#15803d"/></marker>
+  </defs>
+  <style>
+    .zh { font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", sans-serif; }
+    .row { font-size: 17px; font-weight: 700; fill: #ffffff; }
+    .h { font-size: 17px; font-weight: 700; fill: #0f172a; }
+    .r { font-size: 13px; font-weight: 700; fill: #334155; }
+    .p { font-size: 14px; font-weight: 700; }
+    .s { font-size: 12px; fill: #64748b; }
+    .m { font-size: 12.5px; fill: #0f172a; }
+    .c { font-size: 12.5px; font-weight: 700; }
+    .t { font-size: 13.5px; fill: #334155; }
+  </style>
+  <rect x="14" y="14" width="932" height="34" rx="8" fill="#105a75"/>
+  <text x="480" y="37" text-anchor="middle" class="zh row">第一次連線</text>
+  <rect x="14" y="58" width="460" height="540" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="244" y="85" text-anchor="middle" class="zh h">TLS 1.2</text>
+  <text x="126" y="114" text-anchor="middle" class="zh r">瀏覽器</text>
+  <text x="386" y="114" text-anchor="middle" class="zh r">伺服器</text>
+  <rect x="126" y="136" width="260" height="100" fill="#f1f5f9"/>
+  <text x="114" y="183" text-anchor="end" class="zh p" style="fill:#64748b">TCP 連線</text>
+  <text x="114" y="201" text-anchor="end" class="zh s">1 次往返</text>
+  <line x1="26" y1="236" x2="386" y2="236" stroke="#94a3b8" stroke-dasharray="5 4"/>
+  <rect x="126" y="236" width="260" height="200" fill="#e0f2fe"/>
+  <text x="114" y="333" text-anchor="end" class="zh p" style="fill:#105a75">TLS 交握</text>
+  <text x="114" y="351" text-anchor="end" class="zh s">2 次往返</text>
+  <line x1="26" y1="436" x2="386" y2="436" stroke="#94a3b8" stroke-dasharray="5 4"/>
+  <rect x="126" y="436" width="260" height="100" fill="#dcfce7"/>
+  <text x="114" y="483" text-anchor="end" class="zh p" style="fill:#15803d">HTTP 傳輸</text>
+  <text x="114" y="501" text-anchor="end" class="zh s">1 次往返</text>
+  <line x1="26" y1="536" x2="386" y2="536" stroke="#94a3b8" stroke-dasharray="5 4"/>
+  <line x1="126" y1="124" x2="126" y2="548" stroke="#334155" stroke-width="2"/>
+  <line x1="386" y1="124" x2="386" y2="548" stroke="#334155" stroke-width="2"/>
+  <line x1="128" y1="149" x2="382" y2="179" stroke="#64748b" stroke-width="2.2" marker-end="url(#tcp)"/>
+  <line x1="384" y1="199" x2="130" y2="229" stroke="#64748b" stroke-width="2.2" marker-end="url(#tcp)"/>
+  <line x1="128" y1="249" x2="382" y2="279" stroke="#105a75" stroke-width="2.2" marker-end="url(#tls)"/>
+  <text x="270" y="260.615" text-anchor="middle" class="zh m" transform="rotate(6.58 270 260.615)">ClientHello</text>
+  <line x1="384" y1="299" x2="130" y2="329" stroke="#105a75" stroke-width="2.2" marker-end="url(#tls)"/>
+  <text x="242" y="310.615" text-anchor="middle" class="zh m" transform="rotate(-6.58 242 310.615)">ServerHello＋憑證＋臨時公鑰</text>
+  <line x1="128" y1="349" x2="382" y2="379" stroke="#105a75" stroke-width="2.2" marker-end="url(#tls)"/>
+  <text x="270" y="360.615" text-anchor="middle" class="zh m" transform="rotate(6.58 270 360.615)">臨時公鑰＋Finished</text>
+  <line x1="384" y1="399" x2="130" y2="429" stroke="#105a75" stroke-width="2.2" marker-end="url(#tls)"/>
+  <text x="242" y="410.615" text-anchor="middle" class="zh m" transform="rotate(-6.58 242 410.615)">Finished</text>
+  <line x1="128" y1="449" x2="382" y2="479" stroke="#15803d" stroke-width="2.2" marker-end="url(#http)"/>
+  <text x="270" y="460.615" text-anchor="middle" class="zh m" transform="rotate(6.58 270 460.615)">HTTP 請求</text>
+  <line x1="384" y1="499" x2="130" y2="529" stroke="#15803d" stroke-width="2.2" marker-end="url(#http)"/>
+  <text x="242" y="510.615" text-anchor="middle" class="zh m" transform="rotate(-6.58 242 510.615)">HTTP 回應</text>
+  <rect x="396" y="279" width="70" height="42" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-width="1.3"/>
+  <text x="431" y="296" text-anchor="middle" class="zh c" style="fill:#c2410c">憑證</text>
+  <text x="431" y="313" text-anchor="middle" class="zh c" style="fill:#c2410c">明文傳送</text>
+  <rect x="26" y="556" width="436" height="32" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="244" y="577" text-anchor="middle" class="zh t"><tspan style="font-weight:700;fill:#0f172a">共 4 次往返</tspan>收到網頁</text>
+  <rect x="486" y="58" width="460" height="540" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="716" y="85" text-anchor="middle" class="zh h">TLS 1.3</text>
+  <text x="598" y="114" text-anchor="middle" class="zh r">瀏覽器</text>
+  <text x="858" y="114" text-anchor="middle" class="zh r">伺服器</text>
+  <rect x="598" y="136" width="260" height="100" fill="#f1f5f9"/>
+  <text x="586" y="183" text-anchor="end" class="zh p" style="fill:#64748b">TCP 連線</text>
+  <text x="586" y="201" text-anchor="end" class="zh s">1 次往返</text>
+  <line x1="498" y1="236" x2="858" y2="236" stroke="#94a3b8" stroke-dasharray="5 4"/>
+  <rect x="598" y="236" width="260" height="100" fill="#e0f2fe"/>
+  <text x="586" y="283" text-anchor="end" class="zh p" style="fill:#105a75">TLS 交握</text>
+  <text x="586" y="301" text-anchor="end" class="zh s">1 次往返</text>
+  <line x1="498" y1="336" x2="858" y2="336" stroke="#94a3b8" stroke-dasharray="5 4"/>
+  <rect x="598" y="336" width="260" height="100" fill="#dcfce7"/>
+  <text x="586" y="383" text-anchor="end" class="zh p" style="fill:#15803d">HTTP 傳輸</text>
+  <text x="586" y="401" text-anchor="end" class="zh s">1 次往返</text>
+  <line x1="498" y1="436" x2="858" y2="436" stroke="#94a3b8" stroke-dasharray="5 4"/>
+  <line x1="598" y1="124" x2="598" y2="548" stroke="#334155" stroke-width="2"/>
+  <line x1="858" y1="124" x2="858" y2="548" stroke="#334155" stroke-width="2"/>
+  <line x1="600" y1="149" x2="854" y2="179" stroke="#64748b" stroke-width="2.2" marker-end="url(#tcp)"/>
+  <line x1="856" y1="199" x2="602" y2="229" stroke="#64748b" stroke-width="2.2" marker-end="url(#tcp)"/>
+  <line x1="600" y1="249" x2="854" y2="279" stroke="#105a75" stroke-width="2.2" marker-end="url(#tls)"/>
+  <text x="742" y="260.615" text-anchor="middle" class="zh m" transform="rotate(6.58 742 260.615)">ClientHello＋臨時公鑰</text>
+  <line x1="856" y1="299" x2="602" y2="329" stroke="#105a75" stroke-width="2.2" marker-end="url(#tls)"/>
+  <text x="714" y="310.615" text-anchor="middle" class="zh m" transform="rotate(-6.58 714 310.615)">ServerHello＋臨時公鑰＋憑證</text>
+  <line x1="600" y1="349" x2="854" y2="379" stroke="#15803d" stroke-width="2.2" marker-end="url(#http)"/>
+  <text x="742" y="360.615" text-anchor="middle" class="zh m" transform="rotate(6.58 742 360.615)">Finished＋HTTP 請求</text>
+  <line x1="856" y1="399" x2="602" y2="429" stroke="#15803d" stroke-width="2.2" marker-end="url(#http)"/>
+  <text x="714" y="410.615" text-anchor="middle" class="zh m" transform="rotate(-6.58 714 410.615)">HTTP 回應</text>
+  <rect x="868" y="279" width="70" height="42" rx="6" fill="#f0fdf4" stroke="#15803d" stroke-width="1.3"/>
+  <text x="903" y="296" text-anchor="middle" class="zh c" style="fill:#15803d">憑證</text>
+  <text x="903" y="313" text-anchor="middle" class="zh c" style="fill:#15803d">加密傳送</text>
+  <rect x="498" y="556" width="436" height="32" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="716" y="577" text-anchor="middle" class="zh t"><tspan style="font-weight:700;fill:#0f172a">共 3 次往返</tspan>收到網頁，比 TLS 1.2 少 1 次</text>
+  <rect x="14" y="616" width="932" height="34" rx="8" fill="#105a75"/>
+  <text x="480" y="639" text-anchor="middle" class="zh row">再次連線（使用上次連線留下的資料恢復連線）</text>
+  <rect x="14" y="660" width="460" height="440" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="244" y="687" text-anchor="middle" class="zh h">TLS 1.2（Session ID／Session Ticket）</text>
+  <text x="126" y="716" text-anchor="middle" class="zh r">瀏覽器</text>
+  <text x="386" y="716" text-anchor="middle" class="zh r">伺服器</text>
+  <rect x="126" y="738" width="260" height="100" fill="#f1f5f9"/>
+  <text x="114" y="785" text-anchor="end" class="zh p" style="fill:#64748b">TCP 連線</text>
+  <text x="114" y="803" text-anchor="end" class="zh s">1 次往返</text>
+  <line x1="26" y1="838" x2="386" y2="838" stroke="#94a3b8" stroke-dasharray="5 4"/>
+  <rect x="126" y="838" width="260" height="100" fill="#e0f2fe"/>
+  <text x="114" y="885" text-anchor="end" class="zh p" style="fill:#105a75">TLS 交握</text>
+  <text x="114" y="903" text-anchor="end" class="zh s">1 次往返</text>
+  <line x1="26" y1="938" x2="386" y2="938" stroke="#94a3b8" stroke-dasharray="5 4"/>
+  <rect x="126" y="938" width="260" height="100" fill="#dcfce7"/>
+  <text x="114" y="985" text-anchor="end" class="zh p" style="fill:#15803d">HTTP 傳輸</text>
+  <text x="114" y="1003" text-anchor="end" class="zh s">1 次往返</text>
+  <line x1="26" y1="1038" x2="386" y2="1038" stroke="#94a3b8" stroke-dasharray="5 4"/>
+  <line x1="126" y1="726" x2="126" y2="1050" stroke="#334155" stroke-width="2"/>
+  <line x1="386" y1="726" x2="386" y2="1050" stroke="#334155" stroke-width="2"/>
+  <line x1="128" y1="751" x2="382" y2="781" stroke="#64748b" stroke-width="2.2" marker-end="url(#tcp)"/>
+  <line x1="384" y1="801" x2="130" y2="831" stroke="#64748b" stroke-width="2.2" marker-end="url(#tcp)"/>
+  <line x1="128" y1="851" x2="382" y2="881" stroke="#105a75" stroke-width="2.2" marker-end="url(#tls)"/>
+  <text x="270" y="862.615" text-anchor="middle" class="zh m" transform="rotate(6.58 270 862.615)">ClientHello＋Session ID 或 Ticket</text>
+  <line x1="384" y1="901" x2="130" y2="931" stroke="#105a75" stroke-width="2.2" marker-end="url(#tls)"/>
+  <text x="242" y="912.615" text-anchor="middle" class="zh m" transform="rotate(-6.58 242 912.615)">ServerHello＋Finished</text>
+  <line x1="128" y1="951" x2="382" y2="981" stroke="#15803d" stroke-width="2.2" marker-end="url(#http)"/>
+  <text x="270" y="962.615" text-anchor="middle" class="zh m" transform="rotate(6.58 270 962.615)">Finished＋HTTP 請求</text>
+  <line x1="384" y1="1001" x2="130" y2="1031" stroke="#15803d" stroke-width="2.2" marker-end="url(#http)"/>
+  <text x="242" y="1012.62" text-anchor="middle" class="zh m" transform="rotate(-6.58 242 1012.62)">HTTP 回應</text>
+  <rect x="396" y="881" width="70" height="42" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="1.3"/>
+  <text x="431" y="898" text-anchor="middle" class="zh c" style="fill:#64748b">憑證</text>
+  <text x="431" y="915" text-anchor="middle" class="zh c" style="fill:#64748b">不必再送</text>
+  <rect x="26" y="1058" width="436" height="32" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="244" y="1079" text-anchor="middle" class="zh t"><tspan style="font-weight:700;fill:#0f172a">共 3 次往返</tspan>收到網頁</text>
+  <rect x="486" y="660" width="460" height="440" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="716" y="687" text-anchor="middle" class="zh h">TLS 1.3（Ticket＋0-RTT）</text>
+  <text x="598" y="716" text-anchor="middle" class="zh r">瀏覽器</text>
+  <text x="858" y="716" text-anchor="middle" class="zh r">伺服器</text>
+  <rect x="598" y="738" width="260" height="100" fill="#f1f5f9"/>
+  <text x="586" y="785" text-anchor="end" class="zh p" style="fill:#64748b">TCP 連線</text>
+  <text x="586" y="803" text-anchor="end" class="zh s">1 次往返</text>
+  <line x1="498" y1="838" x2="858" y2="838" stroke="#94a3b8" stroke-dasharray="5 4"/>
+  <rect x="598" y="838" width="260" height="100" fill="#e0f2fe"/>
+  <text x="586" y="885" text-anchor="end" class="zh p" style="fill:#105a75">TLS 交握</text>
+  <text x="586" y="903" text-anchor="end" class="zh s">＋HTTP 傳輸</text>
+  <text x="586" y="920" text-anchor="end" class="zh s">1 次往返</text>
+  <line x1="498" y1="938" x2="858" y2="938" stroke="#94a3b8" stroke-dasharray="5 4"/>
+  <line x1="598" y1="726" x2="598" y2="1050" stroke="#334155" stroke-width="2"/>
+  <line x1="858" y1="726" x2="858" y2="1050" stroke="#334155" stroke-width="2"/>
+  <line x1="600" y1="751" x2="854" y2="781" stroke="#64748b" stroke-width="2.2" marker-end="url(#tcp)"/>
+  <line x1="856" y1="801" x2="602" y2="831" stroke="#64748b" stroke-width="2.2" marker-end="url(#tcp)"/>
+  <line x1="600" y1="851" x2="854" y2="881" stroke="#105a75" stroke-width="2.2" marker-end="url(#tls)"/>
+  <line x1="600" y1="856" x2="844" y2="885" stroke="#15803d" stroke-width="2.2"/>
+  <text x="742" y="862.615" text-anchor="middle" class="zh m" transform="rotate(6.58 742 862.615)">ClientHello＋Ticket＋HTTP 請求</text>
+  <line x1="856" y1="901" x2="602" y2="931" stroke="#105a75" stroke-width="2.2" marker-end="url(#tls)"/>
+  <line x1="856" y1="906" x2="612" y2="935" stroke="#15803d" stroke-width="2.2"/>
+  <text x="714" y="912.615" text-anchor="middle" class="zh m" transform="rotate(-6.58 714 912.615)">ServerHello＋Finished＋HTTP 回應</text>
+  <rect x="868" y="881" width="70" height="42" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="1.3"/>
+  <text x="903" y="898" text-anchor="middle" class="zh c" style="fill:#64748b">憑證</text>
+  <text x="903" y="915" text-anchor="middle" class="zh c" style="fill:#64748b">不必再送</text>
+  <rect x="498" y="1058" width="436" height="32" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="716" y="1079" text-anchor="middle" class="zh t"><tspan style="font-weight:700;fill:#0f172a">共 2 次往返</tspan>收到網頁，比 TLS 1.2 少 1 次</text>
+  <text x="480" y="1124" text-anchor="middle" class="zh s">0-RTT 需要伺服器啟用；沒有使用 0-RTT 時，TLS 1.3 再次連線也是 3 次往返。圖中省略了部分訊息。</text>
+</svg>
