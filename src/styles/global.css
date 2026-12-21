@@ -407,8 +407,17 @@ body {
   border: 1px solid #e2e8f0; /* slate-200 */
   border-radius: 0.375rem;
 }
+/* 段落縮成圖片的寬度並置中，讓「放大圖片」按鈕對齊圖片右下角，而不是內文欄位的右邊 */
 .column-body p:has(> img) {
+  width: fit-content;
+  max-width: 100%;
   margin-top: 1.25rem;
+  margin-inline: auto;
+}
+/* 兩倍解析度的截圖：限制顯示寬度，避免在大螢幕上放得太大（圖檔解析度不變）。
+   限制要設在段落上；設在 img 上的話，段落仍會照圖檔原寬撐開，按鈕就對不齊 */
+.column-body p:has(> img[src*='devtools-timing-ssl']) {
+  max-width: min(100%, 35rem);
 }
 /* 圖片放大檢視（src/components/ImageZoom.astro）：圖下方的開啟按鈕，與檢視畫面內的按鈕 */
 .column-body .image-zoom-open {

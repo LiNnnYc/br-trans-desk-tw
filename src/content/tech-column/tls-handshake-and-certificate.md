@@ -263,7 +263,12 @@ IIS 在一般的 HTTPS 繫結上，預設就會自動執行 OCSP 裝訂；但繫
 
 ### 怎麼量測 TLS 交握花了多少時間？
 
-- **瀏覽器的開發人員工具**：先關閉所有無痕視窗，再開啟一個新的無痕視窗，按 F12 切到 Network 分頁後，才輸入網址連線。點選第一個請求，在 Timing 的「Connection start」中，可以看到 `Initial connection`（建立連線，包含 TCP 連線與 TLS 交握）與其中的 `SSL`（TLS 交握）各花了多少時間。這兩項只有在建立新連線時才會出現；如果是重新整理網頁，瀏覽器會重複使用已建立的連線，就看不到這兩項，這也代表沒有重新進行 TLS 交握。
+- **瀏覽器的開發人員工具**：先關閉所有無痕視窗，再開啟一個新的無痕視窗，按 F12 切到 Network 分頁後，才輸入網址連線。點選網頁本身的請求（如果有兩個同名的請求，請選第二個），在 Timing 的「Connection start」中，可以看到 `Initial connection`（建立連線，包含 TCP 連線與 TLS 交握）與其中的 `SSL`（TLS 交握）各花了多少時間。這兩項只有在建立新連線時才會出現；如果是重新整理網頁，瀏覽器會重複使用已建立的連線，就看不到這兩項，這也代表沒有重新進行 TLS 交握。
+
+  ![Chrome 開發人員工具的 Network 分頁，標示三個重點：一、在左側清單點選網頁的請求 tls.brdesk.tw；二、切換到 Timing 頁籤；三、在 Connection start 區塊查看 Initial connection 為 120.31 ms，是 TCP 連線加上 TLS 交握的時間，其中 SSL 為 63.78 ms，是 TLS 交握的時間。整個請求共花費 204.57 ms](../../assets/tech-column/tls-handshake-and-certificate/devtools-timing-ssl.png)
+
+  <small>圖：以本站首頁為例，在 Chrome 開發人員工具查看 TLS 交握時間。清單中有兩個同名的請求時，第一個是瀏覽器把 `http://` 自動改成 `https://` 的轉址，請點選第二個</small>
+
 - **curl 指令**：
 
   ```bash
