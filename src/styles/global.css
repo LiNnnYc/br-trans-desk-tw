@@ -407,7 +407,12 @@ body {
   border: 1px solid #e2e8f0; /* slate-200 */
   border-radius: 0.375rem;
 }
-/* 段落縮成圖片的寬度並置中，讓「放大圖片」按鈕對齊圖片右下角，而不是內文欄位的右邊 */
+/* 內文裡過長的網址或程式碼（行內 <code>）可以換行，避免在手機上把頁面撐寬（例如 tls-on-the-mail 的 autodiscover 網址）。
+   用 break-word 而不是 anywhere，表格欄寬的計算才不會受影響；程式碼區塊（pre）維持橫向捲動 */
+.column-body :not(pre) > code {
+  overflow-wrap: break-word;
+}
+/* 段落縮成圖片的寬度並置中，讓沒有圖說時的「放大圖片」按鈕對齊圖片右下角，而不是內文欄位的右邊 */
 .column-body p:has(> img) {
   width: fit-content;
   max-width: 100%;
@@ -431,6 +436,13 @@ body {
   text-decoration-color: #cbd5e1; /* slate-300 */
   text-underline-offset: 2px;
   cursor: pointer;
+}
+/* 有圖說時接在圖說文字後面，不另占一行，圖與圖說才不會隔太開 */
+.column-body .image-zoom-open-inline {
+  display: inline-block;
+  margin: 0 0 0 0.375rem;
+  padding: 0.25rem;
+  white-space: nowrap;
 }
 .column-body .image-zoom-open:hover {
   text-decoration-color: currentColor;

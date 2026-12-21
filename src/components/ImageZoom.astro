@@ -1,6 +1,8 @@
 ---
 // 技術專欄圖片的「放大圖片」全螢幕檢視（2026-12-21 使用者要求：手機上看不清楚圖中文字）。
 // - 內文每張圖（.column-body p > img）下方由 script 加上「放大圖片」按鈕；點圖片本身也能開啟。
+//   圖下有 <small> 圖說時，按鈕接在圖說文字後面，不另占一行（2026-12-22 使用者反映圖與圖說的間距太大）；
+//   沒有圖說時才放在圖片右下角。
 //   按鈕放在圖的下方而不是疊在圖上，避免蓋住圖中的文字；沒有 JS 時不會出現無作用的按鈕。
 // - 圖片多半是 900px 以上的寬圖，在直式手機上「符合螢幕」等於沒有放大，所以開啟時至少用原尺寸，
 //   並以點擊的位置為中心，再拖曳看其他部分。
@@ -138,7 +140,13 @@
       btn.className = 'image-zoom-open';
       btn.textContent = '放大圖片';
       btn.addEventListener('click', () => open(img, 0, 0));
-      img.after(btn);
+      const next = img.parentElement?.nextElementSibling;
+      if (next?.matches('p:has(> small:first-child)')) {
+        btn.classList.add('image-zoom-open-inline');
+        next.append(btn);
+      } else {
+        img.after(btn);
+      }
     }
 
     dialog.addEventListener('close', () => {
