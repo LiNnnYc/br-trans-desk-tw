@@ -1,0 +1,257 @@
+---
+// 技術專欄圖片的「放大圖片」全螢幕檢視（2026-12-21 使用者要求：手機上看不清楚圖中文字）。
+// - 內文每張圖（.column-body p > img）下方由 script 加上「放大圖片」按鈕；點圖片本身也能開啟。
+//   按鈕放在圖的下方而不是疊在圖上，避免蓋住圖中的文字；沒有 JS 時不會出現無作用的按鈕。
+// - 圖片多半是 900px 以上的寬圖，在直式手機上「符合螢幕」等於沒有放大，所以開啟時至少用原尺寸，
+//   並以點擊的位置為中心，再拖曳看其他部分。
+// - 縮放是直接改 <img> 的寬度（不用 transform: scale），SVG 放大後文字才會保持銳利。
+---
+
+<dialog
+  id="image-zoom"
+  aria-label="放大圖片"
+  data-pagefind-ignore="all"
+  class="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-hidden bg-slate-900 text-white print:hidden"
+>
+  <div class="flex h-full flex-col">
+    <div class="flex items-center justify-between gap-3 py-1.5 pl-4 pr-2">
+      <p class="text-sm text-slate-300">
+        <span class="hidden pointer-coarse:inline">拖曳移動，雙指縮放</span>
+        <span class="pointer-coarse:hidden">拖曳移動，滾輪縮放</span>
+      </p>
+      <button type="button" data-zoom="close" class="image-zoom-btn">關閉 ✕</button>
+    </div>
+
+    <div
+      data-zoom-stage
+      class="relative min-h-0 flex-1 cursor-grab touch-none select-none overflow-hidden active:cursor-grabbing"
+    >
+      <img
+        alt=""
+        draggable="false"
+        class="absolute left-0 top-0 h-auto max-w-none origin-top-left bg-white"
+      />
+    </div>
+
+    <div class="flex items-center justify-center gap-2 py-2">
+      <button type="button" data-zoom="out" aria-label="縮小" class="image-zoom-btn">－</button>
+      <button type="button" data-zoom="fit" class="image-zoom-btn">符合寬度</button>
+      <button type="button" data-zoom="in" aria-label="放大" class="image-zoom-btn">＋</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#image-zoom');
+  const stage = dialog?.querySelector<HTMLElement>('[data-zoom-stage]');
+  const view = stage?.querySelector('img');
+  const sources = document.querySelectorAll<HTMLImageElement>('.column-body p > img');
+
+  if (dialog && stage && view && sources.length > 0) {
+    const PAD = 12; // 圖片邊緣與檢視區之間的留白（px）
+    const MAX_SCALE = 3;
+    const TAP_SLOP = 8; // 位移在此以內算點擊，不算拖曳
+    const DOUBLE_TAP_MS = 300;
+
+    // 圖片原尺寸；scale 為相對原尺寸的倍率；x、y 為圖片左上角在檢視區內的座標
+    let naturalW = 1;
+    let naturalH = 1;
+    let isSvg = false;
+    let scale = 1;
+    let x = 0;
+    let y = 0;
+
+    /** 整張圖放進檢視區的倍率。點陣圖不放大超過原尺寸，以免模糊 */
+    const fitScale = () =>
+      Math.min(
+        (stage.clientWidth - PAD * 2) / naturalW,
+        (stage.clientHeight - PAD * 2) / naturalH,
+        isSvg ? 2 : 1,
+      );
+    /** 「符合寬度」的倍率：較高的圖可能超出上下，再拖曳看。點陣圖同樣不超過原尺寸 */
+    const widthScale = () =>
+      Math.min((stage.clientWidth - PAD * 2) / naturalW, isSvg ? MAX_SCALE : 1);
+    /** 開啟時的倍率：螢幕夠大就顯示全圖，否則至少用原尺寸，確保文字看得清楚 */
+    const readScale = () => Math.max(fitScale(), 1);
+
+    /** 自由拖曳的範圍：圖片至少要有一半（圖比檢視區大時，至少半個檢視區）留在畫面內 */
+    const keepVisible = (pos: number, size: number, room: number) => {
+      const keep = Math.min(size, room) / 2;
+      return Math.min(room - keep, Math.max(keep - size, pos));
+    };
+    /** 對齊畫面：圖比檢視區小就置中，比較大就不在邊緣留下空白 */
+    const align = (pos: number, size: number, room: number) =>
+      size + PAD * 2 <= room ? (room - size) / 2 : Math.min(PAD, Math.max(room - size - PAD, pos));
+
+    const draw = (limit = keepVisible) => {
+      x = limit(x, naturalW * scale, stage.clientWidth);
+      y = limit(y, naturalH * scale, stage.clientHeight);
+      view.style.width = `${naturalW * scale}px`;
+      view.style.transform = `translate(${x}px, ${y}px)`;
+    };
+
+    /** 縮放到 next 倍，並讓檢視區座標 (cx, cy) 底下的內容留在原位 */
+    const zoomAt = (next: number, cx = stage.clientWidth / 2, cy = stage.clientHeight / 2) => {
+      const to = Math.min(MAX_SCALE, Math.max(fitScale(), next));
+      x = cx - ((cx - x) * to) / scale;
+      y = cy - ((cy - y) * to) / scale;
+      scale = to;
+      // 回到全圖時重新置中；雙指縮放途中不置中，以免圖片跳動
+      draw(to === fitScale() && pointers.size === 0 ? align : keepVisible);
+    };
+
+    const fitWidth = () => {
+      zoomAt(widthScale());
+      draw(align);
+    };
+
+    const stagePoint = (e: { clientX: number; clientY: number }) => {
+      const r = stage.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    };
+
+    let openedAt = 0;
+    /** fx、fy：要放在畫面中央的位置（佔圖片寬、高的比例） */
+    const open = (img: HTMLImageElement, fx: number, fy: number) => {
+      naturalW = Number(img.getAttribute('width')) || img.naturalWidth || 1;
+      naturalH = Number(img.getAttribute('height')) || img.naturalHeight || 1;
+      view.src = img.currentSrc || img.src;
+      view.alt = img.alt;
+      isSvg = /\.svg($|\?)/.test(view.src);
+      document.documentElement.style.overflow = 'hidden';
+      dialog.showModal();
+      openedAt = performance.now();
+      scale = readScale();
+      x = stage.clientWidth / 2 - fx * naturalW * scale;
+      y = stage.clientHeight / 2 - fy * naturalH * scale;
+      draw(align);
+    };
+
+    for (const img of sources) {
+      img.classList.add('cursor-zoom-in');
+      img.addEventListener('click', (e) => {
+        const r = img.getBoundingClientRect();
+        open(img, (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+      });
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'image-zoom-open';
+      btn.textContent = '放大圖片';
+      btn.addEventListener('click', () => open(img, 0, 0));
+      img.after(btn);
+    }
+
+    dialog.addEventListener('close', () => {
+      document.documentElement.style.overflow = '';
+      pointers.clear();
+    });
+
+    dialog.addEventListener('click', (e) => {
+      const action = (e.target as Element).closest<HTMLElement>('[data-zoom]')?.dataset.zoom;
+      if (action === 'close') dialog.close();
+      else if (action === 'in') zoomAt(scale * 1.4);
+      else if (action === 'out') zoomAt(scale / 1.4);
+      else if (action === 'fit') fitWidth();
+    });
+
+    // ── 拖曳與雙指縮放 ──
+    const pointers = new Map<number, { x: number; y: number }>();
+    let start = { x: 0, y: 0 };
+    let moved = false;
+
+    /** 目前所有手指的中心點，以及雙指距離（單指時為 0） */
+    const gesture = () => {
+      const [a, b = a] = [...pointers.values()];
+      return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, dist: Math.hypot(a.x - b.x, a.y - b.y) };
+    };
+
+    stage.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || pointers.size >= 2) return;
+      stage.setPointerCapture(e.pointerId);
+      pointers.set(e.pointerId, stagePoint(e));
+      if (pointers.size === 1) {
+        start = stagePoint(e);
+        moved = false;
+      } else {
+        moved = true;
+      }
+    });
+    stage.addEventListener('pointermove', (e) => {
+      if (!pointers.has(e.pointerId)) return;
+      const before = gesture();
+      const p = stagePoint(e);
+      pointers.set(e.pointerId, p);
+      if (Math.hypot(p.x - start.x, p.y - start.y) > TAP_SLOP) moved = true;
+      if (!moved) return;
+      const after = gesture();
+      x += after.x - before.x;
+      y += after.y - before.y;
+      if (before.dist > 0 && after.dist > 0) {
+        zoomAt((scale * after.dist) / before.dist, after.x, after.y);
+      } else {
+        draw();
+      }
+    });
+    const release = (e: PointerEvent) => pointers.delete(e.pointerId);
+    stage.addEventListener('pointerup', release);
+    stage.addEventListener('pointercancel', release);
+    // 不讓瀏覽器把拖曳當成捲動：否則放開後的慣性會吃掉緊接著的第一次點擊（按鈕沒有反應）
+    stage.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
+
+    // ── 點兩下切換大小；點圖片以外的地方關閉 ──
+    let lastTap = 0;
+    stage.addEventListener('click', (e) => {
+      const now = performance.now();
+      // 在文章裡連點兩下圖片時，第二下會落在剛開啟的檢視畫面上，不處理
+      if (moved || now - openedAt < 400) return;
+      const p = stagePoint(e);
+      const inside =
+        p.x >= x && p.x <= x + naturalW * scale && p.y >= y && p.y <= y + naturalH * scale;
+      if (!inside) {
+        dialog.close();
+      } else if (now - lastTap < DOUBLE_TAP_MS) {
+        lastTap = 0;
+        const fit = fitScale();
+        // 全圖 → 可閱讀的大小（全圖本來就夠大時放大 2 倍）；已放大 → 回到全圖
+        const enlarged = readScale() > fit * 1.05 ? readScale() : fit * 2;
+        zoomAt(scale > fit * 1.05 ? fit : enlarged, p.x, p.y);
+      } else {
+        lastTap = now;
+      }
+    });
+
+    stage.addEventListener(
+      'wheel',
+      (e) => {
+        e.preventDefault();
+        const p = stagePoint(e);
+        const delta = e.deltaMode === WheelEvent.DOM_DELTA_LINE ? e.deltaY * 30 : e.deltaY;
+        zoomAt(scale * Math.exp(-delta * 0.002), p.x, p.y);
+      },
+      { passive: false },
+    );
+
+    // Esc 由 <dialog> 內建處理
+    dialog.addEventListener('keydown', (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const STEP = 80;
+      if (e.key === 'ArrowLeft') x += STEP;
+      else if (e.key === 'ArrowRight') x -= STEP;
+      else if (e.key === 'ArrowUp') y += STEP;
+      else if (e.key === 'ArrowDown') y -= STEP;
+      else if (e.key === '+' || e.key === '=') return zoomAt(scale * 1.4);
+      else if (e.key === '-') return zoomAt(scale / 1.4);
+      else if (e.key === '0') return fitWidth();
+      else return;
+      e.preventDefault();
+      draw();
+    });
+
+    // 手機轉向或視窗改變大小：維持倍率（但不小於新的全圖倍率），並重新對齊畫面
+    window.addEventListener('resize', () => {
+      if (!dialog.open) return;
+      zoomAt(scale);
+      draw(align);
+    });
+  }
+</script>

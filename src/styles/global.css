@@ -410,6 +410,43 @@ body {
 .column-body p:has(> img) {
   margin-top: 1.25rem;
 }
+/* 圖片放大檢視（src/components/ImageZoom.astro）：圖下方的開啟按鈕，與檢視畫面內的按鈕 */
+.column-body .image-zoom-open {
+  display: block;
+  margin: 0.25rem 0 0 auto;
+  padding: 0.375rem 0.25rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--bs-secondary);
+  text-decoration: underline;
+  text-decoration-color: #cbd5e1; /* slate-300 */
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.column-body .image-zoom-open:hover {
+  text-decoration-color: currentColor;
+}
+.image-zoom-btn {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.875rem;
+  border: 1px solid #64748b; /* slate-500 */
+  border-radius: 0.375rem;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+.image-zoom-btn:hover {
+  background: #334155; /* slate-700 */
+}
+.image-zoom-btn:focus-visible {
+  outline: 2px solid var(--bs-primary);
+  outline-offset: 2px;
+}
+@media print {
+  .column-body .image-zoom-open {
+    display: none;
+  }
+}
 /* 圖下方的說明文字：緊接在圖片段落後、以 <small> 開頭的段落 */
 .column-body p:has(> img) + p:has(> small:first-child) {
   margin-top: 0.5rem;

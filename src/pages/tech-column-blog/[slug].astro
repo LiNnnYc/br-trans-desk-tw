@@ -6,6 +6,7 @@
 // <aside class="column-callout">。
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
+import ImageZoom from '../../components/ImageZoom.astro';
 import SplitBeforeReferences from '../../components/SplitBeforeReferences.astro';
 import { getCollection, render } from 'astro:content';
 import { siteConfig } from '../../config/site';
@@ -149,4 +150,6 @@ const linkClass =
       </a>
     </footer>
   </article>
+
+  <ImageZoom />
 </BaseLayout>
