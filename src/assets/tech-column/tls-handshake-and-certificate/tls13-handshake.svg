@@ -66,7 +66,7 @@
   <!-- Server Finished -->
   <text x="480" y="514" text-anchor="middle" class="mono m">Finished</text>
   <line x1="728" y1="524" x2="234" y2="524" stroke="#105a75" stroke-width="2.5" marker-end="url(#ar)"/>
-  <text x="480" y="546" text-anchor="middle" class="zh t">整段交握內容的檢查碼，確認沒有被竄改</text>
+  <text x="480" y="546" text-anchor="middle" class="zh t">整段交握內容的驗證碼（HMAC），確認沒有被竄改</text>
 
   <!-- Client Finished -->
   <text x="480" y="600" text-anchor="middle" class="mono m">Finished</text>
