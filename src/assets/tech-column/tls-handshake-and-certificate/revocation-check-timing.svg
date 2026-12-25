@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-labelledby="t d">
-  <title id="t">CRL、OCSP、OCSP 裝訂與瀏覽器內建廢止清單，各在連線前後的哪個時間點運作</title>
-  <desc id="d">四種檢查憑證是否已被廢止的方式。一、瀏覽器內建的憑證廢止清單（Chrome、Edge 的 CRLSet，Firefox 的 CRLite）：連線之前，瀏覽器廠商在背景收集各 CA 的 CRL，彙整後定期推送到瀏覽器；交握驗證憑證時只查詢瀏覽器儲存的廢止清單，不必連網，不增加連線時間。二、OCSP 裝訂：連線之前，伺服器定期向 CA 取得 OCSP 回應訊息並快取；交握時 OCSP 回應訊息跟憑證一起附在 Certificate 訊息中送來，瀏覽器只要驗證簽章，不必另外連線。三、客戶端自己查詢 OCSP：交握驗證憑證時，暫停驗證，先連到 CA 的 OCSP 伺服器詢問這張憑證的廢止狀態，多一次連線，也會讓 CA 知道使用者造訪了哪個網站；主流瀏覽器大多已不再這樣做。四、客戶端下載 CRL：CA 定期發布 CRL，存放在憑證所載的 CRL 網址；交握驗證憑證時，下載或讀取快取紀錄中的 CRL 檔案比對序號，檔案可能很大，常見於 Windows 上的應用程式。</desc>
+  <title id="t">CRL、OCSP、OCSP Stapling與瀏覽器內建廢止清單，各在連線前後的哪個時間點運作</title>
+  <desc id="d">四種檢查憑證是否已被廢止的方式。一、瀏覽器內建的憑證廢止清單（Chrome、Edge 的 CRLSet，Firefox 的 CRLite）：連線之前，瀏覽器廠商在背景收集各 CA 的 CRL，彙整後定期推送到瀏覽器；交握驗證憑證時只查詢瀏覽器儲存的廢止清單，不必連網，不增加連線時間。二、OCSP Stapling：連線之前，伺服器定期向 CA 取得 OCSP 回應訊息並快取；交握時 OCSP 回應訊息跟憑證一起附在 Certificate 訊息中送來，瀏覽器只要驗證簽章，不必另外連線。三、客戶端自己查詢 OCSP：交握驗證憑證時，暫停驗證，先連到 CA 的 OCSP 伺服器詢問這張憑證的廢止狀態，多一次連線，也會讓 CA 知道使用者造訪了哪個網站；主流瀏覽器大多已不再這樣做。四、客戶端下載 CRL：CA 定期發布 CRL，存放在憑證所載的 CRL 網址；交握驗證憑證時，下載或讀取快取紀錄中的 CRL 檔案比對序號，檔案可能很大，常見於 Windows 上的應用程式。</desc>
   <defs>
     <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0 0 L10 5 L0 10 z" fill="#105a75"/>
@@ -40,9 +40,8 @@
 
   <!-- 2 OCSP stapling -->
   <rect x="14" y="200" width="932" height="112" rx="10" fill="#f0fdf4" stroke="#86efac"/>
-  <text x="28" y="232" class="zh m">OCSP 裝訂</text>
-  <text x="28" y="256" class="zh t">（OCSP Stapling）</text>
-  <text x="28" y="280" class="zh s">需要憑證裡有 OCSP 網址</text>
+  <text x="28" y="232" class="zh m">OCSP Stapling</text>
+  <text x="28" y="256" class="zh s">需要憑證裡有 OCSP 網址</text>
   <rect x="250" y="214" width="290" height="84" rx="8" fill="#ffffff" stroke="#94a3b8"/>
   <text x="264" y="240" class="zh t">伺服器定期向 CA 的 OCSP 伺服器</text>
   <text x="264" y="262" class="zh t">取得自己憑證的 OCSP 回應訊息，</text>

@@ -42,7 +42,7 @@ updated: 2026-12-22
 
 TLS 1.3 是目前主流瀏覽器與伺服器優先使用的版本。一次完整的 TLS 1.3 交握內容如下：
 
-![TLS 1.3 完整交握內容：瀏覽器送出明文的 ClientHello 訊息（支援的版本與加密套件、臨時公鑰、SNI、ALPN、是否要附 OCSP 回應訊息）；伺服器回覆明文的 ServerHello 訊息（選定的版本與加密套件、伺服器的臨時公鑰），雙方以 ECDHE 演算法算出本連線使用的對稱金鑰，之後的連線全程加密；伺服器接著送出 EncryptedExtensions、Certificate（用戶憑證＋中繼憑證，有 OCSP 裝訂時附上 OCSP 回應訊息）、CertificateVerify（使用私密金鑰對交握內容簽章）、Finished 訊息；瀏覽器驗證憑證鏈、憑證有效期、網域名稱、廢止狀態、憑證透明度紀錄與 CertificateVerify 簽章，驗證通過後送出 Finished 訊息，接著傳送加密的 HTTP 請求與回應；伺服器也會另外送出 NewSessionTicket 供下次連線使用。交握程序只需要一次往返](../../assets/tech-column/tls-handshake-and-certificate/tls13-handshake.svg)
+![TLS 1.3 完整交握內容：瀏覽器送出明文的 ClientHello 訊息（支援的版本與加密套件、臨時公鑰、SNI、ALPN、是否要附 OCSP 回應訊息）；伺服器回覆明文的 ServerHello 訊息（選定的版本與加密套件、伺服器的臨時公鑰），雙方以 ECDHE 演算法算出本連線使用的對稱金鑰，之後的連線全程加密；伺服器接著送出 EncryptedExtensions、Certificate（用戶憑證＋中繼憑證，有 OCSP Stapling 時附上 OCSP 回應訊息）、CertificateVerify（使用私密金鑰對交握內容簽章）、Finished 訊息；瀏覽器驗證憑證鏈、憑證有效期、網域名稱、廢止狀態、憑證透明度紀錄與 CertificateVerify 簽章，驗證通過後送出 Finished 訊息，接著傳送加密的 HTTP 請求與回應；伺服器也會另外送出 NewSessionTicket 供下次連線使用。交握程序只需要一次往返](../../assets/tech-column/tls-handshake-and-certificate/tls13-handshake.svg)
 
 <small>圖：TLS 1.3 交握的完整流程（省略了部分非必要的訊息與欄位）</small>
 
@@ -51,7 +51,7 @@ TLS 1.3 是目前主流瀏覽器與伺服器優先使用的版本。一次完整
 | `ClientHello` | 瀏覽器 → 伺服器 | 否 | 瀏覽器支援的 TLS 版本與加密套件、本次連線專用的瀏覽器臨時公鑰（`key_share`）、欲連線的網域名稱（SNI）、想使用的 HTTP 版本（ALPN），以及請求伺服器附上 OCSP 回應訊息（`status_request`） |
 | `ServerHello` | 伺服器 → 瀏覽器 | 否 | 伺服器選擇的 TLS 版本與加密套件、伺服器的臨時公鑰。雙方都拿到對方的臨時公鑰後，各自用「自己的臨時私鑰」和「對方的臨時公鑰」，算出相同的對稱金鑰（交握金鑰），之後的訊息全程加密 |
 | `EncryptedExtensions` | 伺服器 → 瀏覽器 | 是 | 伺服器選擇的 HTTP 版本等其他設定 |
-| `Certificate` | 伺服器 → 瀏覽器 | 是 | **伺服器的憑證鏈**：用戶憑證在第一張，後面接中繼憑證；有 OCSP 裝訂時，OCSP 回應訊息也會附在此次傳輸中 |
+| `Certificate` | 伺服器 → 瀏覽器 | 是 | **伺服器的憑證鏈**：用戶憑證在第一張，後面接中繼憑證；有 OCSP Stapling 時，OCSP 回應訊息也會附在此次傳輸中 |
 | `CertificateVerify` | 伺服器 → 瀏覽器 | 是 | 伺服器使用憑證所對應的**私密金鑰**，對到目前為止雙方的交握內容進行簽章 |
 | `Finished` | 雙向 | 是 | 整段交握內容的驗證碼（HMAC），確認交握過程沒有被竄改 |
 | `NewSessionTicket` | 伺服器 → 瀏覽器 | 是 | 交握完成後才送出的「Ticket」，下次連線時可以用來縮短交握流程 |
@@ -178,7 +178,7 @@ TLS 交握成功之後的問題，多半與憑證無關。最常見的是網頁�
 
 憑證在有效期間內，也可能因為私密金鑰外洩／遭破解、憑證資料有誤等原因被 CA 廢止。客戶端要知道一張憑證有沒有被廢止，有以下幾種檢查方式；這些檢查都發生在**TLS 交握「驗證憑證」這一步**，或者在連線之前的背景作業中：
 
-![四種廢止檢查方式的時間點：一、瀏覽器內建憑證廢止清單（Chrome、Edge 的 CRLSet，Firefox 的 CRLite）：瀏覽器廠商收集各 CA 發布的 CRL 並定期推送到客戶端，瀏覽器在驗證憑證時只查詢瀏覽器儲存的廢止清單，不增加連線時間、不洩漏造訪紀錄；二、OCSP 裝訂：伺服器事先向 CA 取得 OCSP 回應訊息並暫存起來，交握時跟憑證一起附在 Certificate 訊息中，瀏覽器只要驗證 CA 的簽章，不必另外連線；三、客戶端自己查詢 OCSP：驗證憑證時先暫停並連到 CA 的 OCSP 伺服器詢問這張憑證的廢止狀態，多一次連線，CA 也會知道使用者造訪了哪個網站，目前主流瀏覽器大多已不再這樣做；四、客戶端下載 CRL：CA 定期發布 CRL，驗證憑證時下載或讀取快取紀錄中的 CRL 比對序號，第一次下載會比較慢，網址被擋住時會等到逾時，常見於 Windows 上的應用程式](../../assets/tech-column/tls-handshake-and-certificate/revocation-check-timing.svg)
+![四種廢止檢查方式的時間點：一、瀏覽器內建憑證廢止清單（Chrome、Edge 的 CRLSet，Firefox 的 CRLite）：瀏覽器廠商收集各 CA 發布的 CRL 並定期推送到客戶端，瀏覽器在驗證憑證時只查詢瀏覽器儲存的廢止清單，不增加連線時間、不洩漏造訪紀錄；二、OCSP Stapling：伺服器事先向 CA 取得 OCSP 回應訊息並暫存起來，交握時跟憑證一起附在 Certificate 訊息中，瀏覽器只要驗證 CA 的簽章，不必另外連線；三、客戶端自己查詢 OCSP：驗證憑證時先暫停並連到 CA 的 OCSP 伺服器詢問這張憑證的廢止狀態，多一次連線，CA 也會知道使用者造訪了哪個網站，目前主流瀏覽器大多已不再這樣做；四、客戶端下載 CRL：CA 定期發布 CRL，驗證憑證時下載或讀取快取紀錄中的 CRL 比對序號，第一次下載會比較慢，網址被擋住時會等到逾時，常見於 Windows 上的應用程式](../../assets/tech-column/tls-handshake-and-certificate/revocation-check-timing.svg)
 
 <small>圖：四種廢止檢查方式，分別在連線前後的哪個時間點運作</small>
 
@@ -191,13 +191,13 @@ TLS 交握成功之後的問題，多半與憑證無關。最常見的是網頁�
 
 ### OCSP Stapling（OCSP 裝訂）：由伺服器代為查詢憑證廢止狀態
 
-[OCSP 裝訂](/glossary/ocsp-stapling/)（OCSP Stapling）把查詢的工作改由伺服器負責：
+[OCSP Stapling](/glossary/ocsp-stapling/) 把查詢的工作改由伺服器負責：
 
 1. **連線之前**：伺服器會定期向 CA 的 OCSP 伺服器取得「自己這張憑證」的廢止狀態回應訊息，並暫存起來。OCSP 回應訊息附有 CA 的簽章與有效期限，伺服器無法竄改。
 2. **TLS 交握時**：瀏覽器在 `ClientHello` 訊息中以 `status_request` 表示「請附上 OCSP 回應訊息」，伺服器就會把暫存的 OCSP 回應訊息附在 `Certificate` 訊息中（TLS 1.2 是獨立的 `CertificateStatus` 訊息），跟憑證一起回傳給瀏覽器。
 3. **驗證憑證時**：瀏覽器只要驗證 OCSP 回應訊息上 CA 的簽章與有效期限，不必另外連線。
 
-IIS 在一般的 HTTPS 繫結上，預設就會自動執行 OCSP 裝訂；但繫結若勾選了「需要伺服器名稱指示」（SNI）或使用集中式憑證存放區，則預設不啟用，需要另外修改登錄檔（EnableOcspStaplingForSni）才能使用。Nginx（`ssl_stapling`）、Apache（`SSLUseStapling`）則需要手動啟用。不過，OCSP 裝訂有一個前提：**憑證需要記載 OCSP 伺服器的網址**。這也是近年改變最大的地方。
+IIS 在一般的 HTTPS 繫結上，預設就會自動執行 OCSP Stapling；但繫結若勾選了「需要伺服器名稱指示」（SNI）或使用集中式憑證存放區，則預設不啟用，需要另外修改登錄檔（EnableOcspStaplingForSni）才能使用。Nginx（`ssl_stapling`）、Apache（`SSLUseStapling`）則需要手動啟用。不過，OCSP Stapling 有一個前提：**憑證需要記載 OCSP 伺服器的網址**。這也是近年改變最大的地方。
 
 ### 現況：OCSP 逐漸退場，瀏覽器改用內建的廢止清單
 
@@ -208,7 +208,7 @@ IIS 在一般的 HTTPS 繫結上，預設就會自動執行 OCSP 裝訂；但繫
   - **Firefox**：自 Firefox 137 起在桌面版啟用 **CRLite**，把所有公開信賴憑證的廢止狀態壓縮成很小的資料，定期在背景更新；Firefox 142 起，驗證 DV 憑證時不再查詢 OCSP 伺服器。
   - **Safari／Apple 裝置**：同樣由 Apple 彙整各 CA 的憑證廢止資訊，定期推送到裝置上。
 
-也就是說，對主流瀏覽器而言，**憑證廢止檢查已經變成「查詢本機儲存的廢止清單」**，於 TLS 交握的驗證步驟中完成，而且幾乎不增加連線時間。如果憑證沒有記載 OCSP 網址，伺服器自然也無法做 OCSP 裝訂；Nginx 可能會在設定 OCSP 裝訂時出現 `"ssl_stapling" ignored, no OCSP responder URL in the certificate` 的警告，此時把 `ssl_stapling` 設定拿掉即可，不影響瀏覽器上的憑證廢止檢查。
+也就是說，對主流瀏覽器而言，**憑證廢止檢查已經變成「查詢本機儲存的廢止清單」**，於 TLS 交握的驗證步驟中完成，而且幾乎不增加連線時間。如果憑證沒有記載 OCSP 網址，伺服器自然也無法做 OCSP Stapling；Nginx 可能會在設定 OCSP Stapling 時出現 `"ssl_stapling" ignored, no OCSP responder URL in the certificate` 的警告，此時把 `ssl_stapling` 設定拿掉即可，不影響瀏覽器上的憑證廢止檢查。
 
 ### 瀏覽器以外的程式，仍可能進行線上檢查
 
@@ -225,7 +225,7 @@ IIS 在一般的 HTTPS 繫結上，預設就會自動執行 OCSP 裝訂；但繫
 
   如果第一行沒有輸出，代表憑證裡沒有 OCSP 網址。
 
-- **伺服器是否提供 OCSP 裝訂功能**：
+- **伺服器是否提供 OCSP Stapling 功能**：
 
   ```bash
   openssl s_client -connect www.example.com:443 -servername www.example.com -status </dev/null
@@ -255,7 +255,7 @@ IIS 在一般的 HTTPS 繫結上，預設就會自動執行 OCSP 裝訂；但繫
 1. **漏裝中繼憑證**：電腦版瀏覽器會自己依 AIA 網址下載中繼憑證來補齊憑證鏈，等於交握過程中又多了一次對外下載；而手機 App 與應用程式則會直接顯示連線失敗。請參考〈[憑證鏈是什麼，不裝不行嗎？](/tech-column-blog/what-is-cert-chain/)〉。
 2. **伺服器沒有支援 TLS 1.3**：只支援 TLS 1.2 時，每次建立新連線都要多一次網路往返。Windows Server 2022 以後（含 2022）的 IIS、近年版本的 Nginx 與 Apache 都支援 TLS 1.3；Windows Server 2019 以前的 IIS 則不支援，最高只到 TLS 1.2。
 3. **沒有重複使用已建立的連線**：伺服器或負載平衡器關閉了 keep-alive，或者連線逾時設得太短，每個 HTTP 請求都要重新建立連線與 TLS 交握。
-4. **無法恢復已建立的連線**：當網站有多台伺服器做負載平衡，伺服器之間也不共用工作階段快取或 Ticket 金鑰；如果使用者在下一次連線被分配到別台伺服器的話，就會無法恢復已建立的連線，只能重新執行完整的 TLS 交握。可以從 SSL Labs 檢測報告中的「Session resumption」一項做確認。
+4. **無法恢復已建立的連線**：當網站有多台伺服器做負載平衡，伺服器之間也設定成不共用工作階段快取或 Ticket 金鑰；這時使用者如果在下一次連線被分配到別台伺服器的話，就會無法恢復已建立的連線，只能重新執行完整的 TLS 交握。可以從 SSL Labs 檢測報告中的「Session resumption」一項做確認。
 5. **轉址太多次**：例如 `http://example.com` → `https://example.com` → `https://www.example.com`，每一次轉址都可能要建立新的連線。建議一次就轉到最終網址，並考慮啟用 HSTS，讓瀏覽器之後直接使用 HTTPS 連線。
 6. **憑證鏈送太多**：多送了根憑證或用不到的中繼憑證，會讓 `Certificate` 訊息變大；超過 TCP 初始連線一次能送的量（約 14 KB）時，就要多等一次往返。ECC 憑證的金鑰與簽章比 RSA 小，伺服器做簽章的速度也比較快。
 7. **客戶端線上檢查憑證廢止狀態被擋住**：如第五節所述，Windows 上的應用程式可能會因為連不到 CRL 或 OCSP 網址而等到逾時。
